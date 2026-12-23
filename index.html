@@ -108,6 +108,18 @@ textarea.prompt.multi{min-height:210px}
 .abox p{margin:0; font-size:14px; line-height:1.65; color:var(--ink)}
 .arow{display:flex; gap:8px; justify-content:flex-end; margin-top:18px}
 
+/* ---- 의도 시트 구역 머리 ---- */
+.iqSec{display:flex; align-items:baseline; gap:8px; margin:18px 0 2px; padding-top:14px; border-top:1px solid var(--line)}
+.iqSec:first-child{margin-top:4px; padding-top:0; border-top:0}
+.iqSec b{font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--brand)}
+.iqSec span{font-size:12px; color:var(--ink-3)}
+
+/* ---- 복사하고 바로 열기 ---- */
+.aiGo{display:inline-flex; gap:6px; flex-wrap:wrap; align-items:center; margin-left:8px}
+.aiGo .lead{font-size:12px; color:var(--ink-3); margin-right:2px}
+.aiGo .btn{padding:5px 9px; font-size:12px}
+@media (max-width:620px){ .aiGo{margin-left:0; margin-top:8px; width:100%} }
+
 /* ---- 초청 코드 게이트 ---- */
 #gate{position:fixed; inset:0; z-index:400; background:var(--bg); padding:28px 20px;
   display:none; align-items:center; justify-content:center; overflow-y:auto}
@@ -345,6 +357,21 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
 
 <!-- ======== 1 CHARACTER ======== -->
 <section class="panel" id="p1" role="tabpanel">
+  <div class="card" id="intentCard">
+    <h2 data-i18n="iq.title">의도 시트</h2>
+    <p class="hint" data-i18n="iq.hint"></p>
+    <div class="why" data-i18n-html="iq.why"></div>
+    <div class="lock"><span data-i18n="iq.count">채운 질문</span><span class="bar"><i id="iqBar"></i></span><b id="iqTxt">0 / 9</b></div>
+    <div id="iqWrap"></div>
+    <div class="row" style="margin-top:12px">
+      <label class="kv"><input type="checkbox" id="iqOn" checked> <span data-i18n="iq.on">의도 질문 먼저</span></label>
+      <span class="spacer"></span>
+      <button class="btn sm" id="btnIqPush" data-i18n="iq.push">금지어와 잠금 적용</button>
+      <button class="btn sm" id="btnIqClear" data-i18n="iq.clear">의도 시트 비우기</button>
+    </div>
+    <div class="why warn" id="iqMsg" style="margin-top:12px;display:none"></div>
+  </div>
+
   <div class="card">
     <h2 data-i18n="c.card">캐릭터 설정 카드</h2>
     <p class="hint" data-i18n="c.cardHint">눈으로 확인 가능한 항목만 적습니다. 비워 둔 칸은 AI가 매번 다르게 만듭니다.</p>
@@ -808,6 +835,53 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <textarea id="whyPick" style="min-height:64px"></textarea></label>
   </div>
 </section>
+
+<section class="panel" id="p5" role="tabpanel">
+  <div class="card">
+    <h2 data-i18n="v.specT">작품 사양</h2>
+    <p class="hint" data-i18n="v.specH"></p>
+    <div class="why" data-i18n-html="v.why"></div>
+    <div class="lock"><span data-i18n="v.ready">생성 준비</span><span class="bar"><i id="vBar"></i></span><b id="vTxt">0 / 0</b></div>
+    <div id="vSpec"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="v.styleT">화풍 고정</h2>
+    <p class="hint tight" data-i18n="v.styleH"></p>
+    <div id="vStyle"></div>
+    <textarea class="prompt" id="vStylePrompt" spellcheck="false" style="margin-top:12px"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnVStyleCopy" data-i18n="b.copy">프롬프트만 복사</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="v.shotT">샷 카드</h2>
+    <p class="hint tight" data-i18n="v.shotH"></p>
+    <div class="row" style="margin-top:10px">
+      <select id="vShotSel" style="max-width:220px"></select>
+      <span class="spacer"></span>
+      <button class="btn sm" id="btnVShotAdd" data-i18n="v.shotAdd">+ 샷 추가</button>
+      <button class="btn sm" id="btnVShotDel" data-i18n="v.shotDel">이 샷 삭제</button>
+    </div>
+    <div id="vShot"></div>
+  </div>
+
+  <div class="card" id="vOutCard">
+    <h2 data-i18n="v.outT">영상 프롬프트 — 세 문장</h2>
+    <p class="hint tight" data-i18n="v.outH"></p>
+    <textarea class="prompt" id="vPrompt" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnVCopy" data-i18n="b.copy">프롬프트만 복사</button>
+    </div>
+  </div>
+  <div class="why warn" id="vMsg" style="display:none"></div>
+
+  <div class="card">
+    <h2 data-i18n="v.qaT">검수</h2>
+    <div class="why" data-i18n-html="v.qa"></div>
+  </div>
+</section>
 </main>
 
 <aside class="gal">
@@ -862,8 +936,8 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
    다시 막힙니다.
    ============================================================ */
 const GATE_CODES=[
- /* 코드: DT5002-W9   ·  2027-02-28 까지 */
- {h:"9195ed84c23e387e", until:"2027-02-28", note:"DT5002 students"},
+ /* 코드: 2027 · 2027-02-28 까지 */
+ {h:"27d3032dd943199a", until:"2027-02-28", note:"DT5002 students"},
  /* 코드: JINNY-ADMIN ·  만료 없음 (교수자용) */
  {h:"5998af3d99123267", until:"",           note:"instructor"}
 ];
@@ -1242,7 +1316,22 @@ const T={
 "app.sub":["AI 캐릭터·배경 개발 실습 도구 · Nano Banana","A studio tool for AI character & environment development · Nano Banana"],
 "app.foot":["AI는 제안을 하고, 결정은 내가 합니다. 무엇을 고정했고 무엇을 바꿨고 왜 이 버전을 골랐는지를 기록하세요.","The AI proposes. You decide. Record what you locked, what you changed, and why you chose this version."],
 "m.made":["생성","Made"],"m.cost":["예상 비용","Est. cost"],
-"nav.0":["설정","Setup"],"nav.1":["캐릭터 카드","Character"],"nav.2":["같은 인물 유지","Consistency"],"nav.3":["공간 · 합성","Environment"],"nav.4":["시트 · 기록","Sheet & log"],
+"nav.0":["설정","Setup"],"nav.1":["캐릭터 카드","Character"],"nav.2":["같은 인물 유지","Consistency"],"nav.3":["공간 · 합성","Environment"],"nav.4":["시트 · 기록","Sheet & log"],"nav.5":["영상","Video"],
+"v.specT":["작품 사양","Film spec"],
+"v.specH":["영상을 만들기 전에 먼저 정해야 하는 것들입니다. 여기가 비어 있으면 아래 프롬프트가 열리지 않습니다.","Settle these before any video is generated. The prompt below stays locked until they are filled."],
+"v.why":["<b>왜 먼저 묻는가.</b> 영상 생성은 이미지보다 비싸고 느립니다. 한 번 돌리고 보는 방식으로는 학습도 작품도 남지 않습니다. 샷을 글로 먼저 확정하면, 틀렸을 때 무엇이 틀렸는지 알 수 있습니다.","<b>Why ask first.</b> Video is slower and costlier than stills. Generate-then-look leaves you with neither learning nor a film. Settle the shot in words first, and when it comes back wrong you can say what was wrong."],
+"v.ready":["생성 준비","Ready"],
+"v.styleT":["화풍 고정","Style lock"],
+"v.styleH":["한 번 정하고 모든 컷에 그대로 붙입니다. 컷마다 말을 바꾸면 화풍이 흔들립니다.","Settle once and attach verbatim to every shot. Rewording per shot is what makes the style drift."],
+"v.shotT":["샷 카드","Shot card"],
+"v.shotH":["4~5초로 생성해 2~3초만 씁니다. 그러니 주요 동작은 앞 3초 안에 일어나야 합니다.","Generate 4–5s, keep 2–3s. So the main action has to happen inside the first three seconds."],
+"v.shotAdd":["+ 샷 추가","+ Add shot"],
+"v.shotDel":["이 샷 삭제","Delete shot"],
+"v.outT":["영상 프롬프트 — 세 문장","Video prompt — three sentences"],
+"v.outH":["동작 · 소리 · 유지. 이 셋만 씁니다. 더 쓰면 모델이 화풍을 바꿉니다.","Action, sound, consistency. Only these three — more text is what makes the model redraw your style."],
+"v.gate":["아직 열 수 없습니다. 작품 사양과 화풍 고정을 채우고, 이 샷의 동작·소리까지 적어 주세요.","Not open yet. Fill the film spec and style lock, then this shot's action and sound."],
+"v.qaT":["검수","Check it"],
+"v.qa":["<p>생성된 컷은 보고 넘기지 말고 뜯어봅니다.</p><ul><li><b>0.4초마다 한 프레임</b>을 뽑아 한 장으로 붙입니다. 인과가 맞는지, 소품 개수가 그대로인지, 방향이 뒤집히지 않았는지, 얼굴이 같은 사람인지.</li><li>틀렸으면 영상을 다시 돌리기 전에 <b>첫 프레임부터</b> 다시 그립니다. 대개 원인은 첫 프레임에 있습니다.</li><li>새 버전은 <b>새 파일</b>로. 덮어쓰면 무엇이 나아졌는지 비교할 수 없습니다.</li><li>이미지에 문자를 넣지 않습니다. 상하 여백을 남기고, 16:9로 자를 때 인물이 잘리지 않게 합니다.</li></ul><p class=\"hint\">파이프라인 참고: Eian(@EianLu)이 공개한 2D 핸드드로운 단편 제작 과정.</p>","<p>Don't just watch the clip — take it apart.</p><ul><li>Pull <b>one frame every 0.4s</b> and tile them into a single sheet. Check causality, prop counts, screen direction, and whether it is still the same face.</li><li>When it is wrong, redraw the <b>first frame</b> before re-rolling the video. The cause is usually there.</li><li>Save each version as a <b>new file</b>. Overwrite and you cannot tell what improved.</li><li>No text inside the image. Leave head and foot room so a 16:9 crop does not cut the figure.</li></ul><p class=\"hint\">Pipeline reference: the 2D hand-drawn short workflow shared by Eian (@EianLu).</p>"],
 "b.gen":["이미지 생성","Generate"],"b.copy":["프롬프트만 복사","Copy prompt only"],"b.batch":["선택한 것 한 번에 생성","Generate all selected"],
 "b.none":["선택 해제","Clear selection"],
 "b.copyAll":["프롬프트 복사","Copy prompts"],
@@ -1284,6 +1373,25 @@ const T={
 "set.apiKey":["API 키","API key"],"set.save":["키 저장","Save key"],"set.test":["연결 테스트","Test connection"],"set.del":["키 삭제","Delete key"],
 "set.model":["모델과 출력","Model & output"],"set.modelL":["모델","Model"],"set.aspect":["화면비","Aspect ratio"],"set.size":["해상도","Resolution"],
 "set.n":["한 번에 만들 장수","Images per request"],"set.api":["API 방식","API mode"],"set.auto":["자동","Auto"],
+"iq.title":["의도 시트","Intent sheet"],
+"iq.hint":["생성 전에 아홉 가지를 먼저 정합니다. 여기서 쓴 답이 아래 설정 카드와 기준 프롬프트로 흘러 들어갑니다.","Nine things to settle before generating. What you write here flows into the setup card and the base prompt below."],
+"iq.why":["<b>왜 먼저 묻는가.</b> 설정 카드는 외형을 묻습니다 — AI가 지어낼 수 있는 것들입니다. 의도 시트는 AI가 지어낼 수 없는 것만 묻습니다. 순서를 바꾸면 결과가 달라집니다.","<b>Why ask first.</b> The setup card asks about appearance — the things AI can invent. The intent sheet asks only for what it cannot. Changing the order changes the result."],
+"iq.on":["의도 질문 먼저 (끄면 기존 방식)","Intent questions first (off = original flow)"],
+"iq.count":["채운 질문","Answered"],
+"iq.push":["금지어와 잠금 적용","Apply forbidden + lock"],
+"iq.pushed":["금지 항목과 유지 항목에 반영했습니다.","Applied to the negative prompt and the keep list."],
+"iq.gate":["의도 시트를 먼저 채우세요. 내면 둘과 다리까지 답하면 설정 카드가 열립니다.","Fill the intent sheet first. The setup card opens once the two internal questions and the bridge are answered."],
+"iq.clear":["의도 시트 비우기","Clear intent sheet"],
+"iq.sec.in":["내면","Internal"],
+"iq.sec.inE":["AI가 지어낼 수 없는 것","what the tool cannot invent"],
+"iq.sec.br":["다리","Bridge"],
+"iq.sec.brE":["내면이 몸으로 드러나는 자리 — 캐릭터 디자인의 실제 결정","where the inside surfaces on the body — the actual design decision"],
+"iq.sec.ex":["외형","External"],
+"iq.sec.exE":["움직일 몸","a body that has to move"],
+"iq.sec.me":["경계","Boundary"],
+"iq.sec.meE":["내 것과 도구의 몫","what is mine, what is the tool's"],
+"ai.lead":["복사하고 열기 →","Copy & open →"],
+"ai.tip":["프롬프트를 복사한 뒤 이 툴을 새 탭에서 엽니다. 붙여넣기만 하면 됩니다.","Copies the prompt, then opens this tool in a new tab. Just paste."],
 "set.neg":["금지 항목","Negative prompt"],"set.negLite":["— 모든 프롬프트 끝에 붙습니다","— appended to every prompt"],
 "set.negReset":["기본값으로","Reset to default"],
 "set.negTip":["손이 자꾸 이상하면 natural hands, five fingers 를 여기 말고 본문 앞쪽에 넣으세요.","If hands keep failing, put natural hands, five fingers near the FRONT of the main prompt, not here."],
@@ -1741,11 +1849,273 @@ const cap=s=>{ s=String(s||"").trim().replace(/[.,;]+$/,""); return s?s[0].toUpp
 const sentences=a=>a.filter(x=>x&&String(x).trim()).map(cap).join(". ")+".";
 const clause=a=>a.filter(x=>x&&String(x).trim()).map(s=>String(s).trim().replace(/[.,]+$/,"")).join(", ");
 
+/* ============================================================
+   의도 시트 — 생성 앞에 세우는 아홉 개의 질문
+   픽사의 internal / external 리서치 순서를 따릅니다.
+   내면 → 다리 → 외형 → 경계. 다리가 둘을 잇는 실제 디자인 결정입니다.
+   ============================================================ */
+const LS_IQ="cm.intent";
+const noArt=s=>String(s||"").trim().replace(/^(a|an|the)\s+/i,"");
+const IQ=[
+ {s:"in", k:"lack",  tag:["결핍","Lack"],
+  q:["이 캐릭터가 원하지만 가질 수 없는 것은?","What does this character want but cannot have?"],
+  h:["물건이 아니라 상태로. “돌아갈 집”은 좋고 “돈”은 약합니다.","A condition, not an object. “A home to return to” works; “money” does not."],
+  cl:v=>"visibly wanting "+v+" without having it, readable in the eyes and the posture"},
+ {s:"in", k:"lie",   tag:["거짓말","The lie"],
+  q:["보이고 싶은 모습과 실제 사이의 차이는?","The gap between how they want to be seen and what they are?"],
+  h:["“유능해 보이고 싶지만 매일 늦는다”처럼 두 쪽을 다.","Write both sides: “wants to look capable, is late every day.”"],
+  cl:v=>"reading one way at first glance and another underneath — "+v},
+
+ {s:"br", k:"bridge",tag:["다리","The bridge"],
+  q:["위의 내면 중 하나를, 몸의 어느 한 군데가 드러냅니까?","Which one part of the body carries one of those inner things?"],
+  h:["결핍이든 거짓말이든 하나만 고르고, 그것이 드러나는 몸의 한 군데를 적으세요. 이 한 줄이 캐릭터 디자인의 실제 결정입니다.","Pick one — the lack or the lie — and name the single place on the body that shows it. This line is the actual design decision."],
+  cl:v=>"the inner life surfaces in one place: "+v+" — put the meaning there, not in the costume"},
+
+ {s:"ex", k:"mark",  tag:["몸에 남은 흔적","Body history"],
+  q:["살아온 방식이 몸에 남긴 흔적 하나는?","One mark this character's life has left on their body?"],
+  h:["굳은살, 기운 어깨, 닳은 뒤축. 구체적인 한 군데만.","Callus, a shoulder that sits lower, a worn heel. One specific place."],
+  cl:v=>"with "+v+", worn and lived-in, not new or symmetrical"},
+ {s:"ex", k:"sil",   tag:["실루엣","Silhouette"],
+  q:["10% 크기로 줄여도 알아볼 형태를 한 단어로.","One word for a shape still readable at 10% size."],
+  h:["wedge, spindle, barrel, hook, column — 형용사 말고 형태의 이름으로.","wedge, spindle, barrel, hook, column — a shape name, not an adjective."],
+  cl:v=>"a "+noArt(v)+" silhouette that stays readable at thumbnail size"},
+ {s:"ex", k:"weight",tag:["무게","Weight"],
+  q:["움직이기 시작할 때 몸의 어디가 먼저 갑니까?","When they start to move, what goes first?"],
+  h:["턱, 손목, 뒤꿈치, 어깨. 그 부위가 먼저 간다면 정지 포즈는 어떤 모양일까요.","Chin, wrist, heel, shoulder — then what must the resting pose look like?"],
+  cl:v=>"weight leading from the "+noArt(v)},
+
+ {s:"me", k:"avoid", tag:["금지어","Forbidden"],
+  q:["이 캐릭터에 절대 쓰지 않을 상투어 셋.","Three clichés you refuse to use about this character."],
+  h:["cute, cool, mysterious, quirky — 쉼표로 구분. 금지 항목으로 그대로 들어갑니다.","cute, cool, mysterious, quirky — comma separated. Goes straight into the negative prompt."],
+  cl:null},
+ {s:"me", k:"lock",  tag:["잠금","The lock"],
+  q:["AI가 절대 건드리면 안 되는 것 하나.","One thing the AI must never touch."],
+  h:["눈 간격, 턱선, 왼손의 그 선. 유지 항목으로 들어갑니다.","Eye spacing, the jaw line, that one line. Goes into the keep list."],
+  cl:null},
+ {s:"me", k:"pred",  tag:["예측","Prediction"],
+  q:["AI가 무엇을 틀릴 것 같습니까?","What do you think the AI will get wrong?"],
+  h:["결과를 보기 전에 쓰는 것이 전부입니다. 프롬프트에는 안 들어가고 A/B 시트의 기준선이 됩니다.","Write it before you look. It never reaches the tool — it is the baseline for the A/B sheet."],
+  cl:null}
+];
+const iq=()=>lsGet(LS_IQ,{});
+function iqSet(k,v){ const o=iq(); o[k]=v; lsSet(LS_IQ,o); }
+const iqOn=()=>{ const el=$("#iqOn"); return el?el.checked:true; };
+const IQ_GATE=3;   // 내면 둘과 다리를 지나야 외형(설정 카드)이 열립니다
+
+function iqRender(){
+  const wrap=$("#iqWrap"); if(!wrap) return;
+  const o=iq(), L=LI(); let seen="";
+  wrap.innerHTML=IQ.map((d,i)=>{
+    let head="";
+    if(d.s!==seen){ seen=d.s;
+      head='<div class="iqSec"><b>'+esc(t("iq.sec."+d.s))+'</b><span>'+esc(t("iq.sec."+d.s+"E"))+'</span></div>'; }
+    return head+'<label class="f" style="margin-top:12px"><span class="lb">'+
+      '<span>'+esc((i+1)+". "+d.q[L])+'</span> <em>'+esc(d.tag[L])+'</em></span>'+
+      '<input type="text" class="iqf" data-iq="'+d.k+'" placeholder="'+esc(d.h[L])+'">'+
+    '</label>';
+  }).join("");
+  $$(".iqf").forEach(el=>{
+    el.value=o[el.dataset.iq]||"";
+    el.addEventListener("input",()=>{ iqSet(el.dataset.iq,el.value); iqMeter(); iqGate(); secRenderAll&&secRenderAll(false); });
+  });
+  iqMeter(); iqGate();
+}
+function iqMeter(){
+  const o=iq(), n=IQ.filter(d=>(o[d.k]||"").trim()).length;
+  const b=$("#iqBar"), x=$("#iqTxt");
+  if(b) b.style.width=Math.round(n/IQ.length*100)+"%";
+  if(x) x.textContent=n+" / "+IQ.length;
+  return n;
+}
+function iqGate(){
+  const o=iq(), card2=$("#intentCard")&&$("#intentCard").nextElementSibling;
+  if(!card2) return;
+  const answered=IQ.slice(0,IQ_GATE).filter(d=>(o[d.k]||"").trim()).length;
+  const open=!iqOn()||answered>=IQ_GATE;
+  card2.style.opacity=open?"":"0.45";
+  card2.style.pointerEvents=open?"":"none";
+  const m=$("#iqMsg");
+  if(m){ m.style.display=open?"none":"block"; m.textContent=t("iq.gate"); }
+}
+/* 금지어를 하나씩 "no …"로 바꿉니다. 그대로 이어 붙이면 금지가 아니라 요청으로 읽힙니다. */
+const noList=v=>String(v||"").split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean)
+  .map(x=>/^(no|without|not)\s/i.test(x)?x:"no "+x).join(", ");
+function iqPush(){
+  const o=iq();
+  if((o.avoid||"").trim()){
+    const cur=($("#negIn").value||"").trim(), add=noList(o.avoid);
+    if(cur.indexOf(add)<0){ $("#negIn").value=(cur?cur+", ":"")+add; saveCfg({neg:$("#negIn").value}); }
+  }
+  /* 잠금은 유지 항목을 대신하지 않고 더해집니다. 칸이 비어 있으면 keepAuto()가 넣습니다. */
+  const lk=(o.lock||"").trim(), kp=($("#keepIn").value||"").trim();
+  if(lk&&kp){ const nk=kp===lk?"":(kp.indexOf(lk)<0?kp+", "+lk:kp); $("#keepIn").value=nk; saveCfg({keep:nk}); }
+  syncAll();
+  const m=$("#iqMsg"); if(m){ m.style.display="block"; m.textContent=t("iq.pushed");
+    setTimeout(()=>{ iqGate(); },2600); }
+}
+function iqInit(){
+  const on=lsGet("cm.iqOn",true);
+  if($("#iqOn")) $("#iqOn").checked=!!on;
+  iqRender();
+  if($("#iqOn")) $("#iqOn").addEventListener("change",()=>{ lsSet("cm.iqOn",$("#iqOn").checked); iqGate(); secRenderAll&&secRenderAll(false); });
+  if($("#btnIqPush")) $("#btnIqPush").onclick=iqPush;
+  if($("#btnIqClear")) $("#btnIqClear").onclick=()=>{ lsSet(LS_IQ,{}); iqRender(); secRenderAll&&secRenderAll(false); };
+}
+function iqClauses(){
+  if(!iqOn()) return [];
+  const o=iq();
+  return IQ.filter(d=>d.cl&&(o[d.k]||"").trim()).map(d=>d.cl(o[d.k].trim()));
+}
+
+/* ============================================================
+   복사하고 바로 열기 — 복사 버튼 옆에 툴 바로가기를 답니다.
+   기존 복사 버튼을 그대로 눌러 주므로 어느 프롬프트가 복사되는지는
+   원래 로직이 그대로 결정합니다. 여기서는 탭만 엽니다.
+   ============================================================ */
+const AI_TOOLS=[
+ {t:["제미나이","Gemini"],    u:"https://gemini.google.com/app"},
+ {t:["ChatGPT","ChatGPT"],    u:"https://chatgpt.com/"},
+ {t:["파이어플라이","Firefly"],u:"https://firefly.adobe.com/generate/images"},
+ {t:["플로우","Flow"],        u:"https://labs.google/fx/tools/flow"}
+];
+function aiGoRows(){
+  $$(".aiGo").forEach(n=>n.remove());
+  $$('button[id*="Copy"]').forEach(btn=>{
+    if(!btn.parentNode) return;
+    const row=document.createElement("span");
+    row.className="aiGo";
+    const lead=document.createElement("span");
+    lead.className="lead"; lead.textContent=t("ai.lead");
+    row.appendChild(lead);
+    AI_TOOLS.forEach(a=>{
+      const b=document.createElement("button");
+      b.type="button"; b.className="btn sm";
+      b.textContent=a.t[LI()]; b.title=t("ai.tip");
+      b.addEventListener("click",()=>{
+        try{ btn.click(); }catch(e){}
+        window.open(a.u,"_blank","noopener");
+      });
+      row.appendChild(b);
+    });
+    btn.parentNode.insertBefore(row,btn.nextSibling);
+  });
+}
+
+/* ============================================================
+   5 영상 — 생성 앞에 샷을 글로 확정합니다.
+   사양 → 화풍 고정 → 샷 카드 → 세 문장 프롬프트 → 검수.
+   ============================================================ */
+const LS_V="cm.video";
+const VSPEC=[
+ {k:"story", l:["한 줄 이야기","One-line story"],   p:["누가 무엇을 하다 무엇이 되는가. 한 문장.","Who does what and becomes what. One sentence."]},
+ {k:"len",   l:["길이 (초)","Length (sec)"],        p:["48","48"]},
+ {k:"ratio", l:["화면비","Aspect"],                 p:["16:9","16:9"]},
+ {k:"fps",   l:["프레임레이트","Frame rate"],        p:["24fps","24fps"]},
+ {k:"voice", l:["대사 · 자막","Dialogue · subtitles"],p:["없음","None"]},
+ {k:"music", l:["음악","Music"],                    p:["곡 하나. Mixkit 등 상업 이용 가능한 것으로.","One track, cleared for commercial use (e.g. Mixkit)."]}
+];
+const VSTYLE=[
+ {k:"line", l:["선","Line"],            p:["굵기, 떨림, 외곽선 유무","Weight, wobble, whether there is an outline"]},
+ {k:"color",l:["채색","Colouring"],      p:["플랫, 수채, 과슈, 음영 처리 방식","Flat, watercolour, gouache, how shadows are handled"]},
+ {k:"bg",   l:["배경","Background"],     p:["밀도, 디테일 수준, 인물과의 대비","Density, level of detail, contrast against the figure"]},
+ {k:"pal",  l:["배색","Palette"],        p:["주조색 둘과 강조색 하나","Two dominant colours and one accent"]},
+ {k:"ban",  l:["금지 항목","Prohibited"],p:["3D, 실사, 문자, 로고, 워터마크","3D, photoreal, text, logos, watermarks"]}
+];
+const VSHOT=[
+ {k:"size", l:["화면 크기","Shot size"],        p:["롱 / 미디엄 / 클로즈업","Long / medium / close-up"]},
+ {k:"move", l:["카메라 움직임","Camera move"],  p:["고정 / 팬 / 트랙 인 / 틸트 업","Locked / pan / track in / tilt up"]},
+ {k:"who",  l:["누가 어디서 무엇을","Who, where, what"],p:["한 문장으로","One sentence"]},
+ {k:"first",l:["첫 프레임","First frame"],      p:["멈춰 있는 그림 한 장으로 설명","Describe it as one still picture"]},
+ {k:"act",  l:["동작 — 무엇이 일으키는가","Action — what causes it"],p:["바람이 민다 / 그가 민다. 주어를 분명히.","The wind pushes it / he pushes it. Name the agent."]},
+ {k:"hands",l:["손은 어디에","Where the hands are"],p:["손을 안 적으면 모델이 지어냅니다.","Leave hands out and the model invents them."]},
+ {k:"keep", l:["건드리면 안 되는 것","Must not be touched"],p:["화면에 있지만 움직이면 안 되는 것","In frame but must not move"]},
+ {k:"sfx",  l:["음향","Sound"],                 p:["무슨 소리가 나는가. 음악과 대사는 뺍니다.","What is heard. Music and speech are excluded."]}
+];
+const vd=()=>{ const o=lsGet(LS_V,null); if(o&&o.shots&&o.shots.length) return o;
+  return {spec:{},style:{},shots:[{}],cur:0}; };
+function vSave(o){ lsSet(LS_V,o); }
+const V_REQ_SHOT=["act","sfx"];
+
+function vFields(host,defs,bag,onChange){
+  const L=LI();
+  host.innerHTML=defs.map(d=>
+    '<label class="f" style="margin-top:10px"><span class="lb"><span>'+esc(d.l[L])+'</span></span>'+
+    '<input type="text" data-vk="'+d.k+'" placeholder="'+esc(d.p[L])+'"></label>').join("");
+  host.querySelectorAll("input[data-vk]").forEach(el=>{
+    el.value=bag[el.dataset.vk]||"";
+    el.addEventListener("input",()=>{ bag[el.dataset.vk]=el.value; onChange(); });
+  });
+}
+function vShotList(){
+  const o=vd(), sel=$("#vShotSel"); if(!sel) return;
+  sel.innerHTML=o.shots.map((s,i)=>'<option value="'+i+'">'+
+    esc((LI()?"Shot ":"샷 ")+(i+1)+(s.who?" — "+s.who.slice(0,28):""))+'</option>').join("");
+  sel.value=String(Math.min(o.cur,o.shots.length-1));
+}
+function vRender(){
+  if(!$("#vSpec")) return;
+  const o=vd();
+  if(o.cur>=o.shots.length) o.cur=o.shots.length-1;
+  vFields($("#vSpec"), VSPEC, o.spec, ()=>{ vSave(o); vPaint(); });
+  vFields($("#vStyle"),VSTYLE,o.style,()=>{ vSave(o); vPaint(); });
+  vFields($("#vShot"), VSHOT, o.shots[o.cur], ()=>{ vSave(o); vPaint(); vShotList(); });
+  vShotList(); vPaint();
+}
+function vStyleText(){
+  const s=vd().style, L=[];
+  if(s.line)  L.push("line: "+s.line);
+  if(s.color) L.push("colouring: "+s.color);
+  if(s.bg)    L.push("background: "+s.bg);
+  if(s.pal)   L.push("palette: "+s.pal);
+  const head="2D hand-drawn animation. "+L.join("; ")+(L.length?".":"");
+  const ban=s.ban?(" Never: "+s.ban+"."):" Never: 3D, photoreal, text, logos, watermarks.";
+  return (head+ban).trim();
+}
+function vPromptText(){
+  const o=vd(), s=o.shots[o.cur]||{};
+  const bits=[s.act, s.hands?("hands "+s.hands):null, s.keep?("do not touch "+s.keep):null]
+    .filter(Boolean).join(", ");
+  const one="Action: "+bits+".";
+  const two="Sound: "+(s.sfx||"")+". No music, no dialogue.";
+  const three="Keep the first frame's 2D hand-drawn style, line work and colour unchanged; "+
+    "keep the character's face and clothing unchanged; do not turn it 3D or photoreal; no text anywhere.";
+  return [one,two,three].join("\n");
+}
+function vReady(){
+  const o=vd(), s=o.shots[o.cur]||{};
+  const need=VSPEC.length+VSTYLE.length+V_REQ_SHOT.length;
+  const got=VSPEC.filter(d=>(o.spec[d.k]||"").trim()).length
+          + VSTYLE.filter(d=>(o.style[d.k]||"").trim()).length
+          + V_REQ_SHOT.filter(k=>(s[k]||"").trim()).length;
+  return {got:got, need:need, ok:got>=need};
+}
+function vPaint(){
+  const r=vReady();
+  if($("#vBar")) $("#vBar").style.width=Math.round(r.got/r.need*100)+"%";
+  if($("#vTxt")) $("#vTxt").textContent=r.got+" / "+r.need;
+  if($("#vStylePrompt")) $("#vStylePrompt").value=vStyleText();
+  const card=$("#vOutCard"), msg=$("#vMsg");
+  if(card){ card.style.opacity=r.ok?"":"0.45"; card.style.pointerEvents=r.ok?"":"none"; }
+  if(msg){ msg.style.display=r.ok?"none":"block"; msg.textContent=t("v.gate"); }
+  if($("#vPrompt")) $("#vPrompt").value=r.ok?vPromptText():"";
+}
+function vInit(){
+  if(!$("#vSpec")) return;
+  vRender();
+  $("#vShotSel").addEventListener("change",()=>{ const o=vd(); o.cur=+$("#vShotSel").value; vSave(o); vRender(); });
+  $("#btnVShotAdd").onclick=()=>{ const o=vd(); o.shots.push({}); o.cur=o.shots.length-1; vSave(o); vRender(); };
+  $("#btnVShotDel").onclick=()=>{ const o=vd(); if(o.shots.length<2) return;
+    o.shots.splice(o.cur,1); o.cur=Math.max(0,o.cur-1); vSave(o); vRender(); };
+  $("#btnVCopy").onclick=()=>copy($("#vPrompt").value);
+  $("#btnVStyleCopy").onclick=()=>copy($("#vStylePrompt").value);
+}
+
 function composeBase(){
   const c=card(), pf=$("#propFirst").checked;
   const head=pf&&c.prop?[c.prop]:[];
   return clause(head.concat([
-    c.who,c.build,c.hair,c.top,c.bottom,c.shoes,c.eyes, pf?null:c.prop,
+    c.who,c.build,c.hair,c.top,c.bottom,c.shoes,c.eyes, pf?null:c.prop
+  ]).concat(iqClauses()).concat([
     pick("styleSel"), pick("szSel"), pick("vwSel"), ($("#poseIn").value||"").trim(),
     pick("agSel"), pick("lnSel"), pick("dfSel"), pick("ltSel"), pick("bgSel"), neg()
   ]))+".";
@@ -1754,6 +2124,7 @@ function keepAuto(){
   const c=card(), b=["same face","same hair"];
   if(c.top)  b.push("the same "+String(c.top).replace(/^(a|an|the)\s+/i,""));
   if(c.prop) b.push("the same "+String(c.prop).replace(/^(a|an|the)\s+/i,""));
+  const lk=iqOn()?(iq().lock||"").trim():""; if(lk) b.push(lk);
   return b.join(", ");
 }
 const keepNow=()=>($("#keepIn").value||"").trim()||keepAuto();
@@ -2610,7 +2981,7 @@ function wireDrop(ds,is,h){ const d=$(ds),i=$(is);
 /* ============================================================
    탭 · 언어
    ============================================================ */
-const TABS=["p0","p1","p2","p3","p4"];
+const TABS=["p0","p1","p2","p3","p4","p5"];
 function showTab(i){ $$("#tabs button").forEach((b,j)=>b.setAttribute("aria-selected",String(i===j)));
   TABS.forEach((p,j)=>$("#"+p).classList.toggle("on",i===j));
   saveCfg({tab:i}); window.scrollTo({top:0,behavior:"smooth"}); }
@@ -2654,6 +3025,9 @@ function applyLang(){
   $$("[data-i18n-html]").forEach(e=>{ const v=T[e.dataset.i18nHtml]; if(v) e.innerHTML=v[LI()]; });
   $("#langKo").setAttribute("aria-pressed",String(lang==="ko"));
   $("#langEn").setAttribute("aria-pressed",String(lang==="en"));
+  if($("#iqWrap")) iqRender();
+  if($("#vSpec")) vRender();
+  aiGoRows();
   $("#howtoBody").innerHTML=HOWTO[LI()];
   $("#patternBody").innerHTML=PATTERNS[LI()];
   const sel=$("#model"), cur=sel.value; sel.innerHTML="";
@@ -2741,6 +3115,8 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
   if(c0.keep) $("#keepIn").value=c0.keep;
   const sk=lsGet(LS.key,""); if(sk) $("#apiKey").value=sk;
   paintCards(); paintLog(); paintMeter();
+  iqInit();
+  vInit();
   applyLang();
   if(c0.model){ const o=$$("#model option").find(x=>x.value===c0.model); if(o) $("#model").value=c0.model; }
   ["styleSel","szSel","vwSel","agSel","lnSel","dfSel","ltSel","bgSel"].forEach(id=>{
