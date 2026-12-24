@@ -80,6 +80,9 @@ input[type=text], input[type=password], textarea, select{width:100%; background:
 input:focus, textarea:focus, select:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,188,184,.18)}
 textarea{resize:vertical; min-height:72px}
 textarea.prompt{font-family:var(--mono); font-size:12.5px; line-height:1.55; min-height:130px}
+.bi textarea.prompt{min-height:240px}
+#trState.bad{color:#c2185b; font-weight:600}
+#basePromptKo{font-family:inherit; font-size:13px}
 textarea.prompt.multi{min-height:210px}
 .req-empty{border-color:var(--magenta) !important}
 .custom-in{margin-top:6px; display:none}
@@ -378,7 +381,7 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <div class="why" data-i18n-html="c.why"></div>
     <div class="lock"><span data-i18n="c.lock">고정도</span><span class="bar"><i id="lockBar"></i></span><b id="lockTxt">0 / 9</b></div>
     <div class="grid g2">
-      <label class="f"><span class="lb"><span data-i18n="c.who">나이 · 성별</span> <em>A 10-year-old girl</em></span><input type="text" class="cc" data-k="who"></label>
+      <label class="f"><span class="lb"><span data-i18n="c.who">나이 · 성별</span> <em data-i18n="c.whoE">10세 소녀</em></span><input type="text" class="cc" data-k="who"></label>
       <label class="f"><span class="lb"><span data-i18n="c.build">체형 · 키</span> <em data-i18n="c.buildE">비교로 적기</em></span><input type="text" class="cc" data-k="build"></label>
       <label class="f"><span class="lb"><span data-i18n="c.hair">헤어</span> <em data-i18n="c.hairE">길이 + 모양 + 색 이름</em></span><input type="text" class="cc" data-k="hair"></label>
       <label class="f"><span class="lb"><span data-i18n="c.eyes">눈</span> <em data-i18n="c.eyesE">모양 + 색</em></span><input type="text" class="cc" data-k="eyes"></label>
@@ -419,9 +422,19 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
   </div>
 
   <div class="card">
-    <h2 data-i18n="c.base">기준 프롬프트</h2>
+    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-24 v2</small></h2>
     <p class="hint tight" data-i18n="c.baseHint">카드 내용이 자동 조립됩니다. 직접 고치면 고친 내용이 전송됩니다.</p>
-    <textarea class="prompt" id="basePrompt" spellcheck="false"></textarea>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt" id="basePromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="basePrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight" id="trState" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" id="btnTr" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
     <div class="row" style="margin-top:10px">
       <button class="btn pri" id="btnGen1" data-i18n="b.gen">이미지 생성</button>
       <button class="btn" id="btnCopy1" data-i18n="b.copy">프롬프트만 복사</button>
@@ -1401,7 +1414,7 @@ const T={
 "c.cardHint":["눈으로 확인 가능한 항목만 적습니다. 비워 둔 칸은 AI가 매번 다르게 만듭니다.","Write only what a viewer could point at. Anything you leave blank, the AI will reinvent every time."],
 "c.why":["<b>왜 이미지보다 카드가 먼저인가.</b> \"귀여운 여자아이\"는 AI에게 정보가 거의 없는 문장입니다. 매번 다른 사람이 나오는 건 툴 문제가 아니라 <b>아직 캐릭터를 정하지 않았기 때문</b>입니다.","<b>Why the card comes before the image.</b> \"A cute girl\" carries almost no information. If you get a different person every time, that is not the tool failing — it means <b>you have not decided on the character yet</b>."],
 "c.lock":["고정도","Locked"],
-"c.who":["나이 · 성별","Age & gender"],"c.build":["체형 · 키","Build & height"],"c.buildE":["비교로 적기","write it as a comparison"],
+"c.who":["나이 · 성별","Age & gender"],"c.whoE":["10세 소녀","A 10-year-old girl"],"c.build":["체형 · 키","Build & height"],"c.buildE":["비교로 적기","write it as a comparison"],
 "c.hair":["헤어","Hair"],"c.hairE":["길이 + 모양 + 색 이름","length + shape + a colour name"],
 "c.eyes":["눈","Eyes"],"c.eyesE":["모양 + 색","shape + colour"],
 "c.top":["상의","Top"],"c.topE":["종류 + 색 + 상태","item + colour + condition"],
@@ -1420,7 +1433,17 @@ const T={
 "c.example":["예시 채우기","Fill with the example"],"c.clear":["비우기","Clear"],
 "c.orderWhy":["<b>생성 모델은 문장 앞쪽 단어에 더 크게 반응합니다.</b> 소품이나 옷 색이 계속 무시되면 위 체크박스를 켜고 다시 생성해 보세요. 결과가 달라지는 걸 직접 확인하는 게 이 단계의 과제입니다.","<b>These models weight the front of the sentence more heavily.</b> If the prop or a costume colour keeps getting ignored, tick the box above and generate again. Seeing that difference for yourself is the exercise."],
 "c.base":["기준 프롬프트","Base prompt"],
-"c.baseHint":["카드 내용이 자동 조립됩니다. 직접 고치면 고친 내용이 전송됩니다.","Assembled from your card. Edit it freely — what you see is what gets sent."],
+"c.baseHint":["한국어로 쓰면 국문과 영문 프롬프트가 함께 만들어집니다. 전송과 복사는 영문 칸의 내용으로 합니다.","Type in Korean and both versions are written together. The English box is what gets sent and copied."],
+"tl.ko":["국문","Korean"],"tl.koE":["확인용 · 고치면 영문도 바뀝니다","for checking · edits update the English"],
+"tl.en":["영문","English"],"tl.enE":["AI에 보내는 프롬프트","the prompt that is sent"],
+"tl.now":["영어로 옮기기","Translate to English"],
+"tl.busy":["영어로 옮기는 중…","Translating…"],
+"tl.load":["번역 기능을 내려받는 중입니다. 처음 한 번만 걸립니다.","Downloading the translator. This happens only once."],
+"tl.done":["영문을 확인하세요. 뜻이 다르면 영문 칸을 직접 고칠 수 있습니다.","Check the English. If the meaning is off, edit the English box directly."],
+"tl.web":["영문은 MyMemory 무료 번역으로 옮겼습니다. 입력한 글이 그 서비스로 전송되므로 실명이나 연락처는 쓰지 마세요.","Translated with the free MyMemory service. Your text is sent there, so leave out real names and contact details."],
+"tl.quota":["오늘 쓸 수 있는 무료 번역량을 다 썼습니다. 컴퓨터의 Chrome이나 Edge로 열거나, 0 설정에 API 키를 넣으세요.","Today's free translation limit is used up. Open this in desktop Chrome or Edge, or add an API key in 0 Setup."],
+"tl.fail":["번역하지 못했습니다. [영어로 옮기기]를 다시 눌러 주세요.","Translation failed. Press [Translate to English] again."],
+"tl.wait":["아직 영어로 옮기는 중입니다. 잠시 뒤 다시 눌러 주세요.","Still translating. Try again in a moment."],
 "c.l1done":["<b>Level 1 완료 기준.</b> 가장 잘 나온 정면 전신 1장을 골라 갤러리에서 <b>[기준]</b>으로 지정하세요. 얼굴·의상·소품이 가장 선명한 것을 고릅니다. 이 1장이 앞으로 모든 생성의 기준이 됩니다.","<b>To finish Level 1</b>, pick your best full-body front image and mark it <b>[Anchor]</b> in the gallery. Choose the one where the face, costume and prop read most clearly. Everything from here starts from that single image."],
 "c.sketch":["내 사진 · 스케치에서 시작하기","Start from your own drawing or photo"],
 "c.sketchHint":["직접 그린 스케치나 본인 사진을 올려 캐릭터로 옮깁니다.","Upload a sketch you drew, or a photo of yourself, and carry it into a character."],
@@ -1767,7 +1790,143 @@ function nextName(kind,tag,track){
   S.seq[slot]=(S.seq[slot]||0)+1; saveCfg();
   return K+"01_"+tg+tk+"_v"+S.seq[slot]+".png";
 }
-function neg(){ const v=($("#negIn").value||"").trim(); return v||DEF_NEG; }
+const negRaw=()=>($("#negIn").value||"").trim()||DEF_NEG;
+/* 금지 항목은 하나씩 옮깁니다 — "no 큰 눈" → "no big eyes" */
+function neg(){ return negRaw().split(/[,，、\n]/).map(x=>x.trim()).filter(Boolean)
+  .map(x=>{ const m=x.match(/^(no|without|not)\s+(.*)$/i); return m?m[1]+" "+enOf(m[2]):enOf(x); }).join(", "); }
+
+/* ============================================================
+   국문 → 영문
+   학생이 쓴 값만 옮기고, 문장 틀과 선택 항목은 이미 있는 영문을 그대로 씁니다.
+   API 키가 있으면 Gemini, 없으면 브라우저에 든 번역기(컴퓨터의 Chrome·Edge)를 씁니다.
+   둘 다 없으면(iPhone·iPad·Safari 등) MyMemory 무료 번역으로 보냅니다.
+   MyMemory 는 한 번에 500바이트, 인터넷 주소 하나당 하루 약 5,000자까지입니다.
+   한 번 옮긴 말은 이 브라우저에 기억해 같은 말을 다시 보내지 않습니다.
+   ============================================================ */
+const LS_TR="cm.tr", TR_MAX=300, TR_WAIT=900;
+const TR_MODELS=["gemini-3.5-flash-lite","gemini-3.1-flash-lite"];
+const hasKo=v=>/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(String(v||""));
+const TR={map:new Map(lsGet(LS_TR,[])), miss:new Set(), timer:null, running:false, again:false, native:null, making:null, web:false, lastEn:"", lastKo:"", whole:""};
+/* 옮긴 말이 있으면 영어를, 없으면 원문을 돌려주고 번역 대기에 올립니다 */
+function enOf(v){
+  const x=String(v||"").trim();
+  if(!x||!hasKo(x)) return x;
+  if(TR.map.has(x)) return TR.map.get(x);
+  TR.miss.add(x); return x;
+}
+const cardEn=()=>{ const c=card(), o={}; Object.keys(c).forEach(k=>o[k]=k==="identity"?c[k]:enOf(c[k])); return o; };
+const pickEn=id=>enOf(pick(id));
+const trPending=()=>!!TR.timer||TR.running;
+function trState(k,extra){ const e=$("#trState"); if(!e) return;
+  e.textContent=k?t(k)+(extra||"")+(k==="tl.done"&&TR.web?" "+t("tl.web"):""):"";
+  e.classList.toggle("bad",k==="tl.fail"||k==="tl.quota"); }
+function trTidy(x,whole){ x=String(x||"").trim(); if(whole) return x;
+  x=x.replace(/[.。]+$/,""); return /^[A-Z][a-z]/.test(x)?x[0].toLowerCase()+x.slice(1):x; }
+
+async function trGemini(list){
+  const ask="You translate notes from a Korean animation student's character design sheet into English for an image prompt. "+
+    "Translate each item faithfully into short, natural English. Do not add, drop or improve any detail. No closing period on fragments. "+
+    "The items all describe one character"+(card().who?" ("+card().who+")":"")+", so use matching pronouns. "+
+    "Return only a JSON array of strings, one per item, in the same order.\n\n"+JSON.stringify(list);
+  let err=null;
+  for(const m of TR_MODELS){
+    try{
+      const res=await fetch(BASE+"/models/"+m+":generateContent",{method:"POST",
+        headers:{"Content-Type":"application/json","x-goog-api-key":apiKey()},
+        body:JSON.stringify({contents:[{parts:[{text:ask}]}],generationConfig:{responseMimeType:"application/json",temperature:0}})});
+      if(!res.ok) throw new Error("HTTP"+res.status);
+      const j=await res.json();
+      const out=JSON.parse(((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join(""));
+      if(!Array.isArray(out)||out.length!==list.length||out.some(x=>typeof x!=="string"||!x.trim())) throw new Error("shape");
+      return out;
+    }catch(e){ err=e; }
+  }
+  throw err;
+}
+const timeLimit=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),ms))]);
+async function trNative(list){
+  if(!("Translator" in self)) throw new Error("none");
+  if(!TR.native){
+    const pair={sourceLanguage:"ko",targetLanguage:"en"};
+    if(await timeLimit(Translator.availability(pair),3000)==="unavailable") throw new Error("none");
+    /* 내려받기가 길어지면 이번에는 다른 방법으로 옮기고, 다 받은 뒤부터 이 번역기를 씁니다 */
+    if(!TR.making) TR.making=Translator.create(Object.assign({monitor(m){
+      m.addEventListener("downloadprogress",e=>{ if(e.loaded<1&&TR.running) trState("tl.load"," "+Math.round(e.loaded*100)+"%"); }); }},pair))
+      .then(x=>TR.native=x).catch(e=>{ TR.making=null; throw e; });
+    await timeLimit(TR.making,6000);
+  }
+  const out=[];
+  for(const x of list) out.push(await timeLimit(TR.native.translate(x),15000));
+  return out;
+}
+const byteLen=x=>new TextEncoder().encode(x).length;
+/* 500바이트를 넘는 글은 줄, 쉼표, 띄어쓰기 순으로 나눕니다 */
+function trSplit(x,seps){
+  if(byteLen(x)<=480) return [x];
+  seps=seps||["\n",", "," "];
+  if(!seps.length){ const h=Math.floor(x.length/2); return trSplit(x.slice(0,h),[]).concat(trSplit(x.slice(h),[])); }
+  const sep=seps[0], out=[]; let cur="";
+  x.split(sep).forEach(p=>{ const n=cur?cur+sep+p:p;
+    if(cur&&byteLen(n)>480){ out.push(cur); cur=p; } else cur=n; });
+  if(cur) out.push(cur);
+  return out.reduce((a,p)=>a.concat(byteLen(p)>480?trSplit(p,seps.slice(1)):[p]),[]);
+}
+const unEsc=x=>{ const e=document.createElement("textarea"); e.innerHTML=x; return e.value; };
+async function trWebOne(x){
+  const got=[];
+  for(const part of trSplit(x)){
+    const res=await timeLimit(fetch("https://api.mymemory.translated.net/get?langpair="+encodeURIComponent("ko|en")+"&q="+encodeURIComponent(part)),12000);
+    if(res.status===429) throw new Error("quota");
+    const j=await res.json(), y=String((j.responseData||{}).translatedText||"").trim();
+    if(j.quotaFinished===true||/^MYMEMORY WARNING/i.test(y)||String(j.responseStatus)==="429") throw new Error("quota");
+    if(!res.ok||String(j.responseStatus)!=="200"||!y||hasKo(y)) throw new Error("web");
+    got.push(unEsc(y));
+  }
+  return got.join(x.indexOf("\n")>=0?"\n":" ");
+}
+/* 일부만 되면 된 것만 돌려줍니다 (안 된 자리는 null) */
+async function trWeb(list){
+  const out=[]; let err=null;
+  for(let i=0;i<list.length;i+=5)
+    out.push(...await Promise.all(list.slice(i,i+5).map(x=>trWebOne(x).catch(e=>{ if(!err||e.message==="quota") err=e; return null; }))));
+  if(out.every(x=>x===null)) throw err;
+  return out;
+}
+function trSchedule(){
+  clearTimeout(TR.timer); TR.timer=null;
+  if(!TR.miss.size&&!TR.whole){ if(!TR.running) trState(hasKo($("#basePromptKo").value)&&TR.map.size?"tl.done":""); return; }
+  trState("tl.busy"); TR.timer=setTimeout(trRun,apiKey()||TR.native?TR_WAIT:TR_WAIT*2);
+}
+async function trRun(){
+  clearTimeout(TR.timer); TR.timer=null;
+  if(TR.running){ TR.again=true; return; }
+  const whole=TR.whole, list=whole?[whole]:Array.from(TR.miss).slice(0,40);
+  if(!list.length) return;
+  TR.running=true; trState("tl.busy");
+  let out=null, why="tl.fail";
+  TR.web=false;
+  if(apiKey()){ try{ out=await timeLimit(trGemini(list),20000); }catch(e){} }
+  if(!out){ try{ out=await trNative(list); }catch(e){} }
+  if(!out){ try{ out=await trWeb(list); TR.web=true; }catch(e){ if(e&&e.message==="quota") why="tl.quota"; } }
+  TR.running=false;
+  if(!out){ trState(why); if(TR.again){ TR.again=false; trSchedule(); } return; }
+  TR.again=false;
+  if(whole){
+    if(TR.whole===whole){ TR.whole=""; $("#basePrompt").value=trTidy(out[0],true); trState("tl.done"); }
+    else trSchedule();
+    return;
+  }
+  const left=out.some(x=>x===null);
+  list.forEach((x,i)=>{ if(out[i]===null) return; TR.miss.delete(x); TR.map.set(x,trTidy(out[i])); });
+  while(TR.map.size>TR_MAX) TR.map.delete(TR.map.keys().next().value);
+  lsSet(LS_TR,Array.from(TR.map));
+  /* 기다리는 사이 학생이 프롬프트를 직접 고쳤다면 덮어쓰지 않습니다 */
+  const en=$("#basePrompt").value, ko=$("#basePromptKo").value, own=en!==TR.lastEn||ko!==TR.lastKo;
+  syncAll(); fixApply();
+  if(own){ $("#basePrompt").value=en; $("#basePromptKo").value=ko; }
+  /* 남은 말을 끝없이 다시 보내지 않도록, 일부가 실패하면 멈추고 버튼을 안내합니다 */
+  if(left){ clearTimeout(TR.timer); TR.timer=null; trState("tl.fail"); }
+}
 
 /* ============================================================
    선택 UI 빌더
@@ -1860,29 +2019,35 @@ const IQ=[
  {s:"in", k:"lack",  tag:["결핍","Lack"],
   q:["이 캐릭터가 원하지만 가질 수 없는 것은?","What does this character want but cannot have?"],
   h:["물건이 아니라 상태로. “돌아갈 집”은 좋고 “돈”은 약합니다.","A condition, not an object. “A home to return to” works; “money” does not."],
-  cl:v=>"visibly wanting "+v+" without having it, readable in the eyes and the posture"},
+  cl:v=>"visibly wanting "+v+" without having it, readable in the eyes and the posture",
+  ko:v=>"원하지만 가질 수 없는 것: "+v+" (눈과 자세에서 읽히게)"},
  {s:"in", k:"lie",   tag:["거짓말","The lie"],
   q:["보이고 싶은 모습과 실제 사이의 차이는?","The gap between how they want to be seen and what they are?"],
   h:["“유능해 보이고 싶지만 매일 늦는다”처럼 두 쪽을 다.","Write both sides: “wants to look capable, is late every day.”"],
-  cl:v=>"reading one way at first glance and another underneath — "+v},
+  cl:v=>"reading one way at first glance and another underneath — "+v,
+  ko:v=>"보이는 모습과 실제의 차이: "+v},
 
  {s:"br", k:"bridge",tag:["다리","The bridge"],
   q:["위의 내면 중 하나를, 몸의 어느 한 군데가 드러냅니까?","Which one part of the body carries one of those inner things?"],
   h:["결핍이든 거짓말이든 하나만 고르고, 그것이 드러나는 몸의 한 군데를 적으세요. 이 한 줄이 캐릭터 디자인의 실제 결정입니다.","Pick one — the lack or the lie — and name the single place on the body that shows it. This line is the actual design decision."],
-  cl:v=>"the inner life surfaces in one place: "+v+" — put the meaning there, not in the costume"},
+  cl:v=>"the inner life surfaces in one place: "+v+" — put the meaning there, not in the costume",
+  ko:v=>"내면이 드러나는 몸의 한 군데: "+v+" (의미를 의상이 아니라 여기에)"},
 
  {s:"ex", k:"mark",  tag:["몸에 남은 흔적","Body history"],
   q:["살아온 방식이 몸에 남긴 흔적 하나는?","One mark this character's life has left on their body?"],
   h:["굳은살, 기운 어깨, 닳은 뒤축. 구체적인 한 군데만.","Callus, a shoulder that sits lower, a worn heel. One specific place."],
-  cl:v=>"with "+v+", worn and lived-in, not new or symmetrical"},
+  cl:v=>"with "+v+", worn and lived-in, not new or symmetrical",
+  ko:v=>"몸에 남은 흔적: "+v+" (새것처럼 말끔하거나 대칭이지 않게)"},
  {s:"ex", k:"sil",   tag:["실루엣","Silhouette"],
   q:["10% 크기로 줄여도 알아볼 형태를 한 단어로.","One word for a shape still readable at 10% size."],
   h:["wedge, spindle, barrel, hook, column — 형용사 말고 형태의 이름으로.","wedge, spindle, barrel, hook, column — a shape name, not an adjective."],
-  cl:v=>"a "+noArt(v)+" silhouette that stays readable at thumbnail size"},
+  cl:v=>"a "+noArt(v)+" silhouette that stays readable at thumbnail size",
+  ko:v=>"실루엣: "+v+" (작게 줄여도 알아볼 수 있게)"},
  {s:"ex", k:"weight",tag:["무게","Weight"],
   q:["움직이기 시작할 때 몸의 어디가 먼저 갑니까?","When they start to move, what goes first?"],
   h:["턱, 손목, 뒤꿈치, 어깨. 그 부위가 먼저 간다면 정지 포즈는 어떤 모양일까요.","Chin, wrist, heel, shoulder — then what must the resting pose look like?"],
-  cl:v=>"weight leading from the "+noArt(v)},
+  cl:v=>"weight leading from the "+noArt(v),
+  ko:v=>"먼저 움직이는 곳: "+v},
 
  {s:"me", k:"avoid", tag:["금지어","Forbidden"],
   q:["이 캐릭터에 절대 쓰지 않을 상투어 셋.","Three clichés you refuse to use about this character."],
@@ -1916,7 +2081,7 @@ function iqRender(){
   }).join("");
   $$(".iqf").forEach(el=>{
     el.value=o[el.dataset.iq]||"";
-    el.addEventListener("input",()=>{ iqSet(el.dataset.iq,el.value); iqMeter(); iqGate(); secRenderAll&&secRenderAll(false); });
+    el.addEventListener("input",()=>{ iqSet(el.dataset.iq,el.value); iqMeter(); iqGate(); syncAll(); });
   });
   iqMeter(); iqGate();
 }
@@ -1957,14 +2122,19 @@ function iqInit(){
   const on=lsGet("cm.iqOn",true);
   if($("#iqOn")) $("#iqOn").checked=!!on;
   iqRender();
-  if($("#iqOn")) $("#iqOn").addEventListener("change",()=>{ lsSet("cm.iqOn",$("#iqOn").checked); iqGate(); secRenderAll&&secRenderAll(false); });
+  if($("#iqOn")) $("#iqOn").addEventListener("change",()=>{ lsSet("cm.iqOn",$("#iqOn").checked); iqGate(); syncAll(); });
   if($("#btnIqPush")) $("#btnIqPush").onclick=iqPush;
-  if($("#btnIqClear")) $("#btnIqClear").onclick=()=>{ lsSet(LS_IQ,{}); iqRender(); secRenderAll&&secRenderAll(false); };
+  if($("#btnIqClear")) $("#btnIqClear").onclick=()=>{ lsSet(LS_IQ,{}); iqRender(); syncAll(); };
 }
 function iqClauses(){
   if(!iqOn()) return [];
   const o=iq();
-  return IQ.filter(d=>d.cl&&(o[d.k]||"").trim()).map(d=>d.cl(o[d.k].trim()));
+  return IQ.filter(d=>d.cl&&(o[d.k]||"").trim()).map(d=>d.cl(enOf(o[d.k])));
+}
+function iqClausesKo(){
+  if(!iqOn()) return [];
+  const o=iq();
+  return IQ.filter(d=>d.ko&&(o[d.k]||"").trim()).map(d=>d.ko(o[d.k].trim()));
 }
 
 /* ============================================================
@@ -1992,6 +2162,7 @@ function aiGoRows(){
       b.type="button"; b.className="btn sm";
       b.textContent=a.t[LI()]; b.title=t("ai.tip");
       b.addEventListener("click",()=>{
+        if(btn.id==="btnCopy1"&&trPending()){ say(t("tl.wait"),{err:true}); return; }
         try{ btn.click(); }catch(e){}
         window.open(a.u,"_blank","noopener");
       });
@@ -2111,24 +2282,46 @@ function vInit(){
 }
 
 function composeBase(){
-  const c=card(), pf=$("#propFirst").checked;
+  const c=cardEn(), pf=$("#propFirst").checked;
   const head=pf&&c.prop?[c.prop]:[];
   return clause(head.concat([
     c.who,c.build,c.hair,c.top,c.bottom,c.shoes,c.eyes, pf?null:c.prop
   ]).concat(iqClauses()).concat([
-    pick("styleSel"), pick("szSel"), pick("vwSel"), ($("#poseIn").value||"").trim(),
-    pick("agSel"), pick("lnSel"), pick("dfSel"), pick("ltSel"), pick("bgSel"), neg()
+    pickEn("styleSel"), pickEn("szSel"), pickEn("vwSel"), enOf($("#poseIn").value),
+    pickEn("agSel"), pickEn("lnSel"), pickEn("dfSel"), pickEn("ltSel"), pickEn("bgSel"), neg()
   ]))+".";
 }
+/* 국문판 — 학생이 쓴 말은 그대로, 선택 항목은 화면의 한국어 이름으로 */
+function pickKo(id){
+  const v=pick(id); if(!v||$("#"+id).value==="__custom__") return v;
+  if(id==="vwSel"){ const w=VIEWS.find(x=>x[1]===v); return w?w[2]:v; }
+  const tbl={styleSel:STYLES,szSel:SHOTSIZE,agSel:ANGLES,lnSel:LENSES,dfSel:DOF,ltSel:LIGHTS,bgSel:BGS}[id]||[];
+  for(const g of tbl){ const it=g[2].find(x=>x[0]===v); if(it) return it[1]; }
+  return v;
+}
+const NEG_KO={text:"글자",watermark:"워터마크",logo:"로고"};
+function composeBaseKo(){
+  const c=card(), pf=$("#propFirst").checked;
+  const row=(name,id)=>{ const v=pickKo(id); return v?name+": "+v:null; };
+  const looks=clause([pf?c.prop:null,c.who,c.build,c.hair,c.top,c.bottom,c.shoes,c.eyes,pf?null:c.prop]);
+  const pose=($("#poseIn").value||"").trim();
+  const no=negRaw().split(/[,，、\n]/).map(x=>x.trim().replace(/^(no|without|not)\s+/i,"")).filter(Boolean)
+    .map(x=>NEG_KO[x.toLowerCase()]||x).join(", ");
+  return [looks].concat(iqClausesKo()).concat([
+    row("스타일","styleSel"),row("숏 크기","szSel"),row("방향","vwSel"),pose?"포즈: "+pose:null,
+    row("앵글","agSel"),row("렌즈","lnSel"),row("심도","dfSel"),row("조명","ltSel"),row("배경","bgSel"),
+    no?"넣지 않을 것: "+no:null
+  ]).filter(Boolean).join("\n");
+}
 function keepAuto(){
-  const c=card(), b=["same face","same hair"];
+  const c=cardEn(), b=["same face","same hair"];
   if(c.top)  b.push("the same "+String(c.top).replace(/^(a|an|the)\s+/i,""));
   if(c.prop) b.push("the same "+String(c.prop).replace(/^(a|an|the)\s+/i,""));
-  const lk=iqOn()?(iq().lock||"").trim():""; if(lk) b.push(lk);
+  const lk=iqOn()?enOf(iq().lock):""; if(lk) b.push(lk);
   return b.join(", ");
 }
-const keepNow=()=>($("#keepIn").value||"").trim()||keepAuto();
-const styleTail=()=>{ const s=pick("styleSel"); return s?", "+s:""; };
+const keepNow=()=>enOf($("#keepIn").value)||keepAuto();
+const styleTail=()=>{ const s=pickEn("styleSel"); return s?", "+s:""; };
 const KEEP_ALL="Keep everything else identical — same costume, same props, same drawing style, same background, same lighting.";
 const negS=()=>cap(neg())+".";                                  // 문장 끝에 붙을 때는 대문자로
 const BR=(ko,en)=>"["+(lang==="en"?en:ko)+"]";                   // 학생이 채울 빈칸 — 보는 언어로만
@@ -2141,7 +2334,7 @@ function pExpr(p){
 function pPose(p){ return "Keep this exact character — "+keepNow()+". Only change the pose: "+p+
   ". Same costume, same props, same drawing style, same plain background, same lighting"+styleTail()+". Full body, the whole pose inside the frame. "+negS(); }
 function shapeKeep(){
-  const c=card(), b=["same proportions and height"];
+  const c=cardEn(), b=["same proportions and height"];
   if(c.hair) b.push("the same hair shape");
   if(c.top||c.bottom) b.push("the same costume shape");
   if(c.prop) b.push("the same "+String(c.prop).replace(/^(a|an|the)\s+/i,"")+" readable in the outline");
@@ -2159,11 +2352,11 @@ const FIXTEXT={
  only:()=>"Only change "+BR("바꿀 것 하나","the one thing to change")+". "+KEEP_ALL,
  face:()=>"The face is not the same person any more. Go back to the reference image: same eye shape and spacing, same nose, same jaw line, same face length. "+KEEP_ALL,
  hair:()=>"The hair changed. Restore the exact hair from the reference image — same length, same shape, same colour, same parting. "+KEEP_ALL,
- colour:()=>{ const c=card(); return "The costume colour changed. Go back to the exact colour from the reference image"+(c.top?" ("+c.top+")":"")+". "+KEEP_ALL; },
- prop:()=>{ const c=card(); return "The character is missing "+(c.prop||""+BR("고정 소품","the signature prop")+"")+". Add it back exactly as in the reference image, clearly visible and in the same place. "+KEEP_ALL; },
+ colour:()=>{ const c=cardEn(); return "The costume colour changed. Go back to the exact colour from the reference image"+(c.top?" ("+c.top+")":"")+". "+KEEP_ALL; },
+ prop:()=>{ const c=cardEn(); return "The character is missing "+(c.prop||""+BR("고정 소품","the signature prop")+"")+". Add it back exactly as in the reference image, clearly visible and in the same place. "+KEEP_ALL; },
  age:()=>"The character reads as the wrong age. Go back to the reference image: same head-to-body ratio, same facial proportions, same build. "+KEEP_ALL,
  proportion:()=>"The proportions changed. Restore the reference image's head-to-body ratio, limb length and overall height. "+KEEP_ALL,
- style:()=>"The drawing style drifted. Go back to the reference image's exact rendering"+(pick("styleSel")?" ("+pick("styleSel")+")":"")+" — same line weight, same colour treatment, same level of detail. "+KEEP_ALL,
+ style:()=>"The drawing style drifted. Go back to the reference image's exact rendering"+(pickEn("styleSel")?" ("+pickEn("styleSel")+")":"")+" — same line weight, same colour treatment, same level of detail. "+KEEP_ALL,
  bg:()=>"The background changed. Restore the plain background from the reference image, with nothing else in it. Keep the character exactly as it is now.",
  lightdir:()=>"The light is coming from the wrong direction. The key light must come from "+BR("빛이 오는 방향","the direction")+", exactly as in the reference image. Keep everything else identical.",
  flip:()=>"The image got mirrored. "+BR("기준점 문장","your fixed-reference sentence")+". This is a hard requirement — do not mirror or flip anything. Keep everything else identical.",
@@ -2198,7 +2391,7 @@ function composeLoc(){
     l.structure?"An empty "+String(l.structure).trim().replace(/^(an?|the)\s+/i,""):"An empty interior",
     l.era,l.wear,l.trace,l.light,l.anchorline,
     $("#noPeople").checked?"No people":null,
-    "wide shot, eye level, 35mm lens", pick("styleSel"), neg()
+    "wide shot, eye level, 35mm lens", pickEn("styleSel"), neg()
   ]);
 }
 const roomKeep=()=>"same wallpaper and walls, same furniture, same window position, same lighting";
@@ -2210,7 +2403,7 @@ const SHOTS={
  flip:()=>(loc().anchorline?cap(loc().anchorline)+".":"The window must be on the right side of the frame, not the left.")+" This is a hard requirement — do not mirror or flip the room. Keep everything else identical."
 };
 const COMBO={
- place:()=>{ const c=card(), a=($("#comboAction").value||"").trim()||"standing in the middle of the room, turned slightly away from the camera, not looking at the camera";
+ place:()=>{ const c=cardEn(), a=($("#comboAction").value||"").trim()||"standing in the middle of the room, turned slightly away from the camera, not looking at the camera";
    return "Image 1 is the character. Image 2 is the room. Place this exact character inside this exact room. Keep the character's face, hair, "+
    (c.top||"costume")+(c.prop?" and "+c.prop:"")+" exactly as in image 1. Keep the room's walls, furniture, window position and lighting exactly as in image 2. The character is "+a+
    ". Medium shot, eye level, 50mm lens. The light on the character must come from the same direction as the light in the room. "+negS(); },
@@ -2236,14 +2429,21 @@ function refreshLock(){ const c=card(); let n=0;
   $$(".cc").forEach(i=>{ if(LOCK_KEYS.indexOf(i.dataset.k)>=0) i.classList.toggle("req-empty",!i.value.trim()); });
 }
 function syncAll(){ readCards(); refreshLock();
-  $("#basePrompt").value=composeBase(); $("#locPrompt").value=composeLoc();
+  TR.miss.clear(); TR.whole="";
+  $("#basePrompt").value=TR.lastEn=composeBase(); $("#basePromptKo").value=TR.lastKo=composeBaseKo();
+  $("#locPrompt").value=composeLoc();
   $("#keepIn").placeholder=keepAuto();   // 카드를 고치면 "유지할 것" 제안도 따라 바뀜
   if(typeof secRenderAll==="function") secRenderAll(false);   // 섹션 미리보기도 최신 카드로
+  trSchedule();
   paintChecklist(); }
 
 const EX_CARD={who:"A 10-year-old girl",build:"small for her age, slender",hair:"short bob haircut in dark brown",
   eyes:"round dark eyes",top:"oversized mustard-yellow hoodie with frayed cuffs",bottom:"navy knee-length skirt",
   shoes:"worn white sneakers",prop:"a red hair tie always on her left wrist",identity:"학교에서 제일 늦게 집에 가는 아이"};
+/* 한국어 화면에서는 예시도 한국어로 채웁니다. 짝이 되는 영어는 위의 EX_CARD 를 그대로 씁니다. */
+const EX_CARD_KO={who:"10세 소녀",build:"나이에 비해 작고 마른 체형",hair:"짙은 갈색의 짧은 단발",
+  eyes:"둥글고 짙은 눈",top:"소맷단이 해진 헐렁한 겨자색 후드티",bottom:"무릎까지 오는 남색 치마",
+  shoes:"낡은 흰 운동화",prop:"왼쪽 손목에 늘 차고 있는 빨간 머리끈",identity:EX_CARD.identity};
 const EX_LOC={structure:"a 1980s Korean apartment kitchen, around 10 square meters, one door and one window",
   era:"1980s, pale yellow wallpaper, worn linoleum floor, a small wooden dining table with four mismatched chairs, an old white refrigerator with magnets",
   wear:"water stains near the ceiling, scuffed floor by the table, lived-in and slightly cluttered",
@@ -2407,7 +2607,7 @@ function logMd(){
   let o=(lang==="en"?"# Revision log":"# 수정 이력")+"\n\n"+stamp()+"\n\n## "+(lang==="en"?"Character card":"캐릭터 설정 카드")+"\n\n| | |\n|---|---|\n";
   CARD_KEYS.forEach((k,i)=>{ o+="| "+t(KL[i])+" | "+(c[k]||"—")+" |\n"; });
   o+="| "+t("c.styleSec")+" | "+(pick("styleSel")||"—")+" |\n";
-  o+="\n## "+(lang==="en"?"Base prompt":"기준 프롬프트")+"\n\n```\n"+($("#basePrompt").value||"")+"\n```\n";
+  o+="\n## "+(lang==="en"?"Base prompt":"기준 프롬프트")+"\n\n```\n"+($("#basePromptKo").value||"")+"\n```\n\n```\n"+($("#basePrompt").value||"")+"\n```\n";
   o+="\n## "+t("l.card")+"\n\n| | |\n|---|---|\n";
   ["structure","wear","era","light","trace","anchorline"].forEach(k=>{ o+="| "+k+" | "+(l[k]||"—")+" |\n"; });
   o+="\n## "+t("e.rubric")+"\n\n| | |\n|---|---|\n";
@@ -3050,7 +3250,7 @@ function applyLang(){
   buildOptList("cosList",COSTUMES,"cos");
   buildTabs(); buildRubric(); paintTrack(); paintGallery(); paintChecklist(); rfPaint();
   $("#keyState").textContent=apiKey()?t("set.keySaved"):t("set.keyNone");
-  $("#poseIn").placeholder=lang==="en"?"standing straight, arms relaxed at the sides":"standing straight, arms relaxed at her sides";
+  $("#poseIn").placeholder=lang==="en"?"standing straight, arms relaxed at the sides":"똑바로 서서 팔을 편하게 내린 자세";
   $("#sheetTitle").placeholder=lang==="en"?"Character model sheet":"캐릭터 모델 시트";
   $("#keepIn").placeholder=keepAuto();
   $("#comboAction").placeholder="sitting at the dining table, turned slightly toward the window";
@@ -3148,7 +3348,9 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
   $("#noPeople").addEventListener("change",syncAll);
   $("#propFirst").addEventListener("change",()=>{ saveCfg({propFirst:$("#propFirst").checked}); syncAll(); });
   /* 예시는 카드와 선택칸을 함께 채웁니다 — 반쪽만 채우면 프롬프트가 어중간해집니다 */
-  $("#btnExample").onclick=()=>{ lsSet(LS.card,Object.assign({},card(),EX_CARD));
+  $("#btnExample").onclick=()=>{ const ko=lang!=="en";
+    if(ko) Object.keys(EX_CARD_KO).forEach(k=>{ if(k!=="identity") TR.map.set(EX_CARD_KO[k],EX_CARD[k]); });
+    lsSet(LS.card,Object.assign({},card(),ko?EX_CARD_KO:EX_CARD));
     Object.keys(EX_PICKS).forEach(id=>{ const s=$("#"+id); if(!s||!EX_PICKS[id]) return;
       if($$("option",s).some(o=>o.value===EX_PICKS[id])) s.value=EX_PICKS[id]; });
     paintCards(); syncAll(); };
@@ -3159,9 +3361,14 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
   $("#whyPick").addEventListener("input",()=>{ saveCfg({whyPick:$("#whyPick").value}); paintChecklist(); });
   $("#rubricNote").addEventListener("input",()=>{ const s=lsGet(LS.rub,{}); s.note=$("#rubricNote").value; lsSet(LS.rub,s); });
 
-  $("#btnGen1").onclick=()=>generate({prompt:$("#basePrompt").value,step:t("st.l1"),tag:"front",kind:"C"});
-  $("#btnCopy1").onclick=()=>copy($("#basePrompt").value);
-  $("#btnSaveTxt").onclick=()=>saveText($("#basePrompt").value,"character_base.txt");
+  $("#basePromptKo").addEventListener("input",()=>{ TR.miss.clear();
+    TR.whole=hasKo($("#basePromptKo").value)?$("#basePromptKo").value.trim():"";
+    if(!TR.whole) $("#basePrompt").value=$("#basePromptKo").value;
+    trSchedule(); });
+  $("#btnTr").onclick=()=>{ if(!TR.miss.size&&!TR.whole){ trSchedule(); return; } trRun(); };
+  $("#btnGen1").onclick=()=>trPending()?say(t("tl.wait"),{err:true}):generate({prompt:$("#basePrompt").value,step:t("st.l1"),tag:"front",kind:"C"});
+  $("#btnCopy1").onclick=()=>trPending()?say(t("tl.wait"),{err:true}):copy($("#basePrompt").value);
+  $("#btnSaveTxt").onclick=()=>saveText("[국문]\n"+$("#basePromptKo").value+"\n\n[English]\n"+$("#basePrompt").value+"\n","character_base.txt");
 
   wireDrop("#dropSketch","#fileSketch",async files=>{
     for(const f of files){ try{ const r=await readImageFile(f); r.id="k"+Date.now()+Math.random().toString(36).slice(2,6); S.sketches.push(r); }
