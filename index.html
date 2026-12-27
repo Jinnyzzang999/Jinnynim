@@ -103,18 +103,32 @@ textarea.prompt.multi{min-height:210px}
 .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
 
 /* ---- 동작·표정 조합 ---- */
-:root{--act:#7a35b0}
-@media (prefers-color-scheme:dark){ :root{--act:#c08cf0} }
-.actWrap{display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:18px; align-items:start; margin-top:14px}
+:root{--act:#ff8a00}
+.actWrap{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:18px; align-items:start; margin-top:14px}
 #actList{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px}
 #actList .optgrp{grid-column:1/-1}
 .actP{min-width:0}
+.actP label.f > span.lb{font-size:12px; margin-bottom:2px}
+.actP select,.actP input,#actName{font-size:12.5px; padding:5px 8px}
+.actFaces{grid-column:1/-1}
+.actFaces > b{display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:5px}
+#actFaces{display:grid; grid-template-columns:repeat(auto-fill,minmax(66px,1fr)); gap:6px}
+#actFaces button{border:1px solid var(--line); border-radius:9px; background:#fbf7ea; color:#4a4438; padding:4px 2px 5px; font-size:11.5px; line-height:1.3}
+#actFaces svg{display:block; width:52px; height:auto; margin:0 auto 1px}
+#actFaces button:hover{border-color:var(--teal)}
+#actFaces button[aria-pressed="true"]{border-color:var(--teal); box-shadow:0 0 0 2px var(--teal)}
+#actPv,#actFace{background:#fbf7ea}
+#actPv{border-radius:9px 9px 0 0} #actFace{border-radius:0 0 9px 9px}
+.actGrp{margin-top:8px}
+.actGrp > b{display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:5px}
+.actGrp .chip small{font-size:11px; color:var(--ink-3); margin-left:4px}
+.actGrp .chip[aria-pressed="true"] small{color:#fff}
 .actP select:disabled{opacity:.45}
 .actP.set select{border-color:var(--teal)}
 .actNote{display:block; font-size:12px; color:var(--ink-3)}
 .actSide{position:sticky; top:104px; border:1px solid var(--line); border-radius:10px; background:var(--bg); padding:10px 12px 12px}
 .actSide svg{display:block; width:100%; height:auto}
-#actFace{width:92px; margin:0 auto}
+#actFace{padding:0 0 8px} #actFace svg{width:130px; margin:0 auto}
 #actSum{font-size:13px; margin:8px 0 0}
 .actKeyline{font-size:12px; color:var(--ink-3); margin:6px 0 0}
 .actKeyline i{display:inline-block; width:14px; height:4px; border-radius:2px; vertical-align:middle; margin-right:4px}
@@ -123,7 +137,7 @@ textarea.prompt.multi{min-height:210px}
 .actItem .chip:last-child{border-radius:0 999px 999px 0}
 #actSaved:not(:empty){margin-top:10px}
 @media (max-width:660px){ .actWrap{grid-template-columns:minmax(0,1fr)}
-  .actSide{order:-1; position:static} #actPv{max-width:260px; margin:0 auto} }
+  .actSide{order:-1; position:static} #actPv{max-width:300px; margin:0 auto} }
 @media (max-width:430px){ #actList{grid-template-columns:minmax(0,1fr)} }
 
 /* ---- 확인 창 ---- */
@@ -204,6 +218,31 @@ body.wk #wkBar{display:block; border-top:1px solid var(--line); background:var(-
   color:var(--ink-3); flex:none; opacity:0}
 .opt:hover .go{opacity:1}
 .opt .go:hover{border-color:var(--teal); color:var(--ink)}
+.opt:has(input:checked) .go{opacity:1}
+@media (hover:none){ .opt .go{display:none} .opt:has(input:checked) .go{display:block; opacity:1} }
+.optlist .dup{display:none} .optlist.showdup .dup,.optlist .dup:has(input:checked){display:flex}
+.dupBtn{margin-top:8px}
+.noq .pvw{display:none}
+#p2 select,#p2 input[type=text]{font-size:13px}
+#p2 .actP select,#p2 .actP input,#p2 #actName{font-size:12.5px}
+.jump{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.jump a{border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:5px 12px; font-size:12.5px; color:var(--ink-2); text-decoration:none}
+.jump a:hover{border-color:var(--teal); color:var(--ink)}
+.card.fold{position:relative; scroll-margin-top:120px}
+.fold > h2{cursor:pointer; padding-right:84px}
+.foldBtn{position:absolute; top:12px; right:14px; border:1px solid var(--line); background:var(--bg); border-radius:7px; padding:4px 11px; font-size:12px; color:var(--ink-2); cursor:pointer}
+.foldBtn:hover{border-color:var(--teal); color:var(--ink)}
+.fold.shut > *:not(h2):not(.foldBtn):not(.hint:nth-child(3)){display:none}
+.fold.shut > .hint{margin-bottom:0}
+.blanks:not(:empty){display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+@media (max-width:660px){ .blanks:not(:empty){grid-template-columns:1fr} }
+.fixPick{display:flex; flex-wrap:wrap; gap:8px}
+.fixPick button{border:2px solid var(--line); border-radius:9px; padding:3px; background:var(--bg); width:92px; color:var(--ink-3); font-size:10.5px; cursor:pointer}
+.fixPick img{display:block; width:100%; height:92px; object-fit:contain; border-radius:6px}
+.fixPick span{display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:3px}
+.fixPick button[aria-pressed="true"]{border-color:var(--teal); color:var(--ink)}
+.fixPick p{margin:0; font-size:12.5px; color:var(--ink-3)}
+.drop.slim{padding:8px; margin-top:8px}
 .selbar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
 .selbar .cnt{font-size:12.5px; color:var(--ink-2)}
 .selbar .cnt b{color:var(--teal-d); font-variant-numeric:tabular-nums}
@@ -446,7 +485,7 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
   </div>
 
   <div class="card">
-    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-28 v6</small></h2>
+    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-28 v9</small></h2>
     <p class="hint tight" data-i18n="c.baseHint">카드 내용이 자동 조립됩니다. 직접 고치면 고친 내용이 전송됩니다.</p>
     <div class="grid g2 bi">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
@@ -491,7 +530,9 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
 
 <!-- ======== 2 CONSISTENCY ======== -->
 <section class="panel" id="p2" role="tabpanel">
-  <div class="card">
+  <nav class="jump" id="p2Jump"></nav>
+  <div class="card fold" data-fold="anchor" id="fold_anchor">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.anchor">기준 이미지</h2>
     <p class="hint tight" data-i18n="e.anchorHint">갤러리에서 고르거나 직접 올립니다. 앞으로 모든 생성이 이 1장에서 출발합니다.</p>
     <div class="drop" id="dropAnchor"><input type="file" id="fileAnchor" accept="image/*">
@@ -506,21 +547,22 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     </div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="view" id="fold_view">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.turn">턴어라운드</h2>
     <div class="why" data-i18n-html="e.editWhy"></div>
     <div class="optlist" id="viewList"></div>
     <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.viewFree">직접 쓰는 뷰</span> <em data-i18n="e.viewFreeE">한글로 써도 됩니다 — 예: 30도 돌아서서 바닥을 내려다본다</em></span>
       <input type="text" id="viewFree"></label>
-        <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <div class="grid g2 bi">
+        <h3 class="sec pvw" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight pvw" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi pvw">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
         <textarea class="prompt promptKo" id="viewPromptKo" spellcheck="false"></textarea></label>
       <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
         <textarea class="prompt" id="viewPrompt" spellcheck="false"></textarea></label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row pvw" style="margin-top:8px">
       <span class="hint tight trSec" data-sec="view" role="status" style="margin:0"></span>
       <span class="spacer"></span>
       <button class="btn sm" data-koc="view" data-i18n="tl.koCopy">국문 복사</button>
@@ -531,24 +573,25 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <button class="btn pri sm" id="btnViewBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
       <button class="btn sm" id="btnViewAll" data-i18n="e.view4">4뷰 전체 선택</button>
       <button class="btn sm" id="btnViewCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="view" data-i18n="p2.undo" hidden></button>
       <button class="btn sm" id="btnViewNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="act" id="fold_act">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="act.title">동작 · 표정 조합</h2>
     <p class="hint tight" data-i18n="act.hint"></p>
     <h3 class="sec" data-i18n="act.pre">성격에서 시작하기</h3>
-    <div class="chips" id="actPre"></div>
+    <div id="actPre"></div>
     <div class="actWrap">
       <div id="actList"></div>
       <div class="actSide">
         <div id="actPv"></div>
         <div id="actFace"></div>
         <p id="actSum" aria-live="polite"></p>
-        <p class="actKeyline"><i style="background:#e0ac70"></i><span data-i18n="act.kSet">내가 정한 부위</span> <b id="actNum">0</b><br>
-          <i style="background:#ddd5ca; outline:1px solid #aaa094"></i><span data-i18n="act.kFree">정하지 않은 부위</span><br>
-          <i style="background:var(--act)"></i><span data-i18n="act.kLine">동작선</span></p>
+        <p class="actKeyline"><span data-i18n="act.kSet">내가 정한 부위</span> <b id="actNum">0</b><br>
+          <label><input type="checkbox" id="actLn"> <span data-i18n="act.kLine">동작선 보기</span></label></p>
         <p class="actKeyline" id="actOwn" data-i18n="act.own"></p>
       </div>
     </div>
@@ -557,15 +600,15 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <button class="btn sm" id="btnActAdd" data-i18n="act.add">이 조합 담기</button>
     </div>
     <div class="chips" id="actSaved"></div>
-    <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="act.prevHint"></p>
-    <div class="grid g2 bi">
+    <h3 class="sec pvw" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight pvw" data-i18n="act.prevHint"></p>
+    <div class="grid g2 bi pvw">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
         <textarea class="prompt promptKo" id="actPromptKo" spellcheck="false"></textarea></label>
       <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
         <textarea class="prompt" id="actPrompt" spellcheck="false"></textarea></label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row pvw" style="margin-top:8px">
       <span class="hint tight trSec" data-sec="act" role="status" style="margin:0"></span>
       <span class="spacer"></span>
       <button class="btn sm" data-koc="act" data-i18n="tl.koCopy">국문 복사</button>
@@ -574,26 +617,29 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <div class="selbar">
       <button class="btn pri sm" id="btnActBatch" data-i18n="act.gen">이 동작으로 생성</button>
       <button class="btn sm" id="btnActCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="act" data-i18n="p2.undo" hidden></button>
       <button class="btn sm" id="btnActNone" data-i18n="act.clear">부위 비우기</button>
     </div>
     <div class="why" style="margin-top:12px" data-i18n-html="act.why"></div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="expr" id="fold_expr">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.expr">표정</h2>
     <p class="hint tight" data-i18n="e.exprHint">감정 단어가 아니라 몸의 상태로 적혀 있습니다. 그대로 쓰거나 아래에서 직접 쓰세요.</p>
     <div class="optlist" id="exprList"></div>
+    <button type="button" class="btn sm dupBtn" data-dup="exprList"></button>
     <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.exprFree">직접 쓰는 표정</span> <em data-i18n="e.exprFreeE">한글로 써도 됩니다. 몸의 상태로 — 예: 웃음을 참느라 한쪽 눈썹이 떨린다</em></span>
       <input type="text" id="exprFree"></label>
-        <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <div class="grid g2 bi">
+        <h3 class="sec pvw" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight pvw" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi pvw">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
         <textarea class="prompt promptKo" id="exprPromptKo" spellcheck="false"></textarea></label>
       <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
         <textarea class="prompt" id="exprPrompt" spellcheck="false"></textarea></label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row pvw" style="margin-top:8px">
       <span class="hint tight trSec" data-sec="expr" role="status" style="margin:0"></span>
       <span class="spacer"></span>
       <button class="btn sm" data-koc="expr" data-i18n="tl.koCopy">국문 복사</button>
@@ -603,26 +649,29 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="exprCnt">0</b></span>
       <button class="btn pri sm" id="btnExprBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
       <button class="btn sm" id="btnExprCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="expr" data-i18n="p2.undo" hidden></button>
       <button class="btn sm" id="btnExprNone" data-i18n="b.none">선택 해제</button>
     </div>
     <div class="why" style="margin-top:12px" data-i18n-html="e.exprWhy"></div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="pose" id="fold_pose">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.pose">액션 포즈 시트</h2>
     <p class="hint tight" data-i18n="e.poseHint">의상·소품·그림체는 그대로 두고 포즈만 바꿉니다. 실루엣이 무너지는 지점이 여기서 드러납니다.</p>
     <div class="optlist" id="poseList"></div>
+    <button type="button" class="btn sm dupBtn" data-dup="poseList"></button>
     <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.poseFree">직접 쓰는 포즈</span> <em data-i18n="e.poseFreeE">한글로 써도 됩니다 — 예: 무릎을 꿇고 신발끈을 묶는다</em></span>
       <input type="text" id="poseFree"></label>
-        <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <div class="grid g2 bi">
+        <h3 class="sec pvw" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight pvw" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi pvw">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
         <textarea class="prompt promptKo" id="posePromptKo" spellcheck="false"></textarea></label>
       <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
         <textarea class="prompt" id="posePrompt" spellcheck="false"></textarea></label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row pvw" style="margin-top:8px">
       <span class="hint tight trSec" data-sec="pose" role="status" style="margin:0"></span>
       <span class="spacer"></span>
       <button class="btn sm" data-koc="pose" data-i18n="tl.koCopy">국문 복사</button>
@@ -632,23 +681,25 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="poseCnt">0</b></span>
       <button class="btn pri sm" id="btnPoseBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
       <button class="btn sm" id="btnPoseCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="pose" data-i18n="p2.undo" hidden></button>
       <button class="btn sm" id="btnPoseNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="sil" id="fold_sil">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.sil">실루엣 테스트</h2>
     <div class="why" data-i18n-html="e.silWhy"></div>
     <div class="optlist" id="silList"></div>
-        <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <div class="grid g2 bi">
+        <h3 class="sec pvw" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight pvw" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi pvw">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
         <textarea class="prompt promptKo" id="silPromptKo" spellcheck="false"></textarea></label>
       <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
         <textarea class="prompt" id="silPrompt" spellcheck="false"></textarea></label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row pvw" style="margin-top:8px">
       <span class="hint tight trSec" data-sec="sil" role="status" style="margin:0"></span>
       <span class="spacer"></span>
       <button class="btn sm" data-koc="sil" data-i18n="tl.koCopy">국문 복사</button>
@@ -658,11 +709,13 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="silCnt">0</b></span>
       <button class="btn pri sm" id="btnSilBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
       <button class="btn sm" id="btnSilCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="sil" data-i18n="p2.undo" hidden></button>
       <button class="btn sm" id="btnSilNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="cos" id="fold_cos">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.cos">의상 · 소품 베리에이션</h2>
     <p class="hint tight" data-i18n="e.cosHint">옷이 바뀌어도 같은 사람으로 보이는지, 고정 소품이 살아남는지 확인합니다.</p>
     <div class="optlist" id="cosList"></div>
@@ -674,15 +727,15 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
         <em data-i18n="e.cosSeasonE">한글로 써도 됩니다 — 예: 긴 겨울 뒤 처음으로 따뜻한 날이다</em></span>
         <input type="text" id="cosSeasonFree"></label>
     </div>
-        <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <div class="grid g2 bi">
+        <h3 class="sec pvw" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight pvw" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi pvw">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
         <textarea class="prompt promptKo" id="cosPromptKo" spellcheck="false"></textarea></label>
       <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
         <textarea class="prompt" id="cosPrompt" spellcheck="false"></textarea></label>
     </div>
-    <div class="row" style="margin-top:8px">
+    <div class="row pvw" style="margin-top:8px">
       <span class="hint tight trSec" data-sec="cos" role="status" style="margin:0"></span>
       <span class="spacer"></span>
       <button class="btn sm" data-koc="cos" data-i18n="tl.koCopy">국문 복사</button>
@@ -692,11 +745,13 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="cosCnt">0</b></span>
       <button class="btn pri sm" id="btnCosBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
       <button class="btn sm" id="btnCosCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="cos" data-i18n="p2.undo" hidden></button>
       <button class="btn sm" id="btnCosNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="ref" id="fold_ref">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="r.title">참조 이미지로 수정하기</h2>
     <p class="hint tight" data-i18n="r.hint">갤러리에서 [참조]로 담거나 직접 올린 이미지를 함께 보냅니다. 기준 이미지가 1번, 참조가 2번부터입니다.</p>
     <div class="why warn" data-i18n-html="r.warn"></div>
@@ -709,31 +764,63 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     </div>
     <h3 class="sec" data-i18n="r.what">무엇을 가져올까</h3>
     <select id="refSel"></select>
-    <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint"></p>
-    <textarea class="prompt" id="refPrompt" spellcheck="false"></textarea>
-    <div class="row" style="margin-top:10px">
-      <button class="btn pri" id="btnRefGen" data-i18n="b.gen">이미지 생성</button>
-      <button class="btn" id="btnRefCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+    <div class="blanks" id="refBlanks"></div>
+    <h3 class="sec pvw" data-i18n="e.preview"></h3>
+    <p class="hint tight pvw" data-i18n="e.previewHint"></p>
+    <div class="grid g2 bi pvw">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE"></em></span>
+        <textarea class="prompt promptKo" id="refPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE"></em></span>
+        <textarea class="prompt" id="refPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row pvw" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="ref" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="ref" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
+    <div class="selbar">
+      <button class="btn pri sm" id="btnRefGen" data-i18n="b.gen">이미지 생성</button>
+      <button class="btn sm" id="btnRefCopy" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="ref" data-i18n="p2.undo" hidden></button>
     </div>
     <div class="why" style="margin-top:14px" data-i18n-html="r.why"></div>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="fix" id="fold_fix">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.fix">수정 · 되돌리기</h2>
     <p class="hint tight" data-i18n="e.fixHint">증상을 고르면 그 증상에 맞는 지시문이 들어갑니다. 대괄호는 내 내용으로 바꿔야 생성됩니다.</p>
+    <h3 class="sec" data-i18n="fx.pick"></h3>
+    <div class="fixPick" id="fixPick"></div>
+    <div class="drop slim" id="dropFix"><input type="file" id="fileFix" accept="image/*"><b data-i18n="fx.up"></b></div>
+    <h3 class="sec" data-i18n="fx.what"></h3>
     <select id="fixSel"></select>
-    <textarea class="prompt" id="editPrompt" spellcheck="false" style="margin-top:10px"></textarea>
-    <div class="row" style="margin-top:10px">
-      <button class="btn pri" id="btnGen2" data-i18n="b.gen">이미지 생성</button>
-      <button class="btn" id="btnCopy2" data-i18n="b.copy">프롬프트만 복사</button>
+    <div class="blanks" id="fixBlanks"></div>
+    <h3 class="sec pvw" data-i18n="e.preview"></h3>
+    <p class="hint tight pvw" data-i18n="fx.prev"></p>
+    <div class="grid g2 bi pvw">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE"></em></span>
+        <textarea class="prompt promptKo" id="editPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE"></em></span>
+        <textarea class="prompt" id="editPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row pvw" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="fix" role="status" style="margin:0"></span>
       <span class="spacer"></span>
-      <button class="btn sm" id="btnBlank" data-i18n="e.blank">빈 양식</button>
+      <button class="btn sm" data-koc="fix" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
+    <div class="selbar">
+      <button class="btn pri sm" id="btnGen2" data-i18n="b.gen">이미지 생성</button>
+      <button class="btn sm" id="btnCopy2" data-i18n="tl.enCopy">영문 복사</button>
+      <button class="btn sm secUndo" data-undo="fix" data-i18n="p2.undo" hidden></button>
     </div>
     <details class="help"><summary data-i18n="e.patterns">꼭 익혀 둘 영어 패턴 5개</summary><div class="body" id="patternBody"></div></details>
   </div>
 
-  <div class="card">
+  <div class="card fold" data-fold="rub" id="fold_rub">
+    <button type="button" class="foldBtn" aria-expanded="true"></button>
     <h2 data-i18n="e.rubric">자가 채점</h2>
     <p class="hint" data-i18n="e.rubricHint">시트를 한 화면에 모은 뒤 1~5점으로 채점합니다. 점수는 기록에 함께 저장됩니다.</p>
     <div id="rubric"></div>
@@ -1589,10 +1676,12 @@ const T={
 "e.view4":["4뷰 전체 선택","Select the 4 core views"],
 "act.title":["동작 · 표정 조합","Acting builder"],
 "act.hint":["캐릭터는 그대로 두고, 몸과 얼굴을 부위별로 골라 하나의 동작을 만듭니다. 4~5곳부터 시작하고, 더 고를수록 구체적인 연기가 됩니다.","The character stays the same. Choose the body and face part by part to build one pose. Start with four or five; the more you choose, the more specific the acting."],
-"act.pre":["성격에서 시작하기","Start from a personality"],
+"act.pre":["성격·감정·동작에서 시작하기","Start from a personality, emotion or pose"],
+"act.preA":["성격","Personality"],"act.preC":["기본 동작","Everyday poses"],
+"act.faces":["표정에서 고르기 · 얼굴만 바뀌고 몸은 그대로입니다","Pick an expression · only the face changes, the body stays"],"act.preB":["섞인 감정 (두 감정이 겹칠 때)","Mixed emotions (when two overlap)"],
 "act.pv":["고른 부위로 만든 동작 미리보기","Preview of the pose you built"],
 "act.empty":["먼저 부위를 하나 이상 고르세요.","Choose at least one part first."],
-"act.kSet":["내가 정한 부위","Decided by you"],"act.kFree":["정하지 않은 부위","Left to the AI"],"act.kLine":["동작선","Line of action"],
+"act.kSet":["내가 정한 부위","Decided by you"],"act.kLine":["동작선 보기","Show the line of action"],
 "act.own":["직접 쓴 부위는 이 그림에 나타나지 않지만 프롬프트에는 들어갑니다.","Parts you wrote yourself are not drawn here, but they are in the prompt."],
 "act.ownPh":["예: 소매 끝을 만지작거린다","e.g. fiddling with the cuff of the sleeve"],
 "act.namePh":["조합 이름 (선택)","Name this pose (optional)"],
@@ -1604,9 +1693,9 @@ const T={
 "act.offHand":["두 손을 함께 쓰는 동작이라 쉽니다.","Off: both hands are already in use."],
 "act.offWt":["이 다리 자세에서는 따로 정하지 않습니다.","Off: this leg position already sets the weight."],
 "act.offGaze":["눈을 감아 시선이 보이지 않습니다.","Off: the eyes are shut."],
-"act.why":["<b>성격은 단어가 아니라 몸에서 보입니다.</b> 성격 버튼은 네 부위만 채우는 시작점입니다. 한 부위만 반대로 바꿔 보세요. 가슴은 폈는데 발끝을 모으면, 자신 있는 척하는 사람이 됩니다.","<b>Personality shows in the body, not in the adjective.</b> The buttons fill only four parts to get you started. Now flip just one of them. Open the chest but turn the toes in, and you get someone who is only acting confident."],
+"act.why":["<b>성격은 단어가 아니라 몸에서 보입니다.</b> 성격 버튼은 네다섯 부위, 섞인 감정 버튼은 얼굴까지 여섯 부위 안팎을 채우는 시작점입니다. 한 부위만 반대로 바꿔 보세요. 가슴은 폈는데 발끝을 모으면, 자신 있는 척하는 사람이 됩니다.","<b>Personality shows in the body, not in the adjective.</b> Personality buttons fill four or five parts; mixed-emotion buttons fill about six, face included. Both are only a start. Now flip just one of them. Open the chest but turn the toes in, and you get someone who is only acting confident."],
 "e.expr":["표정","Expressions"],
-"e.exprHint":["감정 단어가 아니라 몸의 상태로 적혀 있습니다. 그대로 쓰거나 아래에서 직접 쓰세요.","Each one is written as a body state, not an emotion word. Use them as they are, or write your own below."],
+"e.exprHint":["감정 단어가 아니라 몸의 상태로 적혀 있습니다. 그대로 쓰거나 아래에서 직접 쓰세요. 기본 표정은 위의 동작 · 표정 조합에서 고르는 편이 자세합니다.","Each one is written as a body state, not an emotion word. Use them as they are, or write your own below. For basic expressions, the acting builder above gives finer control."],
 "e.exprFree":["직접 쓰는 표정","Write your own expression"],
 "e.exprFreeE":["한글로 써도 됩니다. 몸의 상태로 — 예: 웃음을 참느라 한쪽 눈썹이 떨린다","Korean or English, as a body state — e.g. one eyebrow twitching, trying not to smile"],
 "e.exprWhy":["<b>AI는 <code>sad</code>를 해석하지 못하지만 <code>eyes lowered</code>는 그릴 수 있습니다.</b> 이건 AI 기술이 아니라 애니메이션 연기 원리입니다 — 감정은 몸으로만 보입니다.","<b>The model cannot interpret <code>sad</code>, but it can draw <code>eyes lowered</code>.</b> That is not an AI trick — it is animation acting. Emotion is only ever visible as a body."],
@@ -1623,7 +1712,13 @@ const T={
 "e.cosSeason":["직접 쓰는 계절 · 날씨","Write your own season or weather"],
 "e.cosSeasonE":["한글로 써도 됩니다 — 예: 긴 겨울 뒤 처음으로 따뜻한 날이다","Korean or English — e.g. on the first warm day after a long winter"],
 "e.fix":["수정 · 되돌리기","Fixing & restoring"],
-"e.fixHint":["증상을 고르면 그 증상에 맞는 지시문이 들어갑니다. 대괄호는 내 내용으로 바꿔야 생성됩니다.","Pick the symptom and the matching instruction appears. Replace anything in [brackets] before generating."],
+"e.fixHint":["잘못 나온 이미지와 증상을 고르면, 기준 이미지에 맞춰 그 이미지를 고칩니다.","Choose the image that went wrong and its symptom. It is corrected against your anchor image."],
+"fx.pick":["고칠 이미지","The image to correct"],"fx.up":["갤러리에 없으면 여기서 올리기","Not in the gallery? Upload it here"],"fx.none":["갤러리가 비어 있습니다. 먼저 이미지를 만들거나 아래에서 올리세요.","The gallery is empty. Generate an image or upload one below."],
+"fx.need":["고칠 이미지를 먼저 고르세요.","Choose the image to correct first."],"fx.what":["무엇이 잘못됐나","What went wrong"],
+"fx.prev":["AI에는 영문과 함께 기준 이미지(1번), 고칠 이미지(2번)를 보냅니다. 키가 없으면 복사해서 Gemini 앱에 두 이미지를 이 순서로 함께 넣으세요.","The English is sent with your anchor (image 1) and the image to correct (image 2). No key? Copy it into the Gemini app and attach both images in that order."],
+"p2.undo":["직접 고친 프롬프트 되살리기","Bring back my edited prompt"],"p2.undone":["직접 고친 프롬프트를 되살렸습니다.","Your edited prompt is back."],"p2.open":["펼치기","Open"],"p2.shut":["접기","Close"],
+"p2.dupShow":["동작 · 표정 조합과 겹치는 항목 #개 보기","Show # items that overlap with the acting builder"],"p2.dupHide":["겹치는 항목 접기","Hide overlapping items"],
+"act.kept":["직접 입력한 부위는 그대로 두었습니다.","Parts you wrote yourself were kept."],
 "e.blank":["빈 양식","Blank form"],"e.patterns":["꼭 익혀 둘 영어 패턴 5개","Five sentence patterns worth memorising"],
 "e.rubric":["자가 채점","Self-assessment"],
 "e.rubricHint":["시트를 한 화면에 모은 뒤 1~5점으로 채점합니다. 점수는 기록에 함께 저장됩니다.","Lay the sheet out in one view, then score 1–5. Your scores are saved with the log."],
@@ -2068,7 +2163,7 @@ async function trRun(){
   lsSet(LS_TR,Array.from(TR.map));
   /* 기다리는 사이 학생이 프롬프트를 직접 고쳤다면 덮어쓰지 않습니다 */
   const en=$("#basePrompt").value, ko=$("#basePromptKo").value, own=en!==TR.lastEn||ko!==TR.lastKo;
-  syncAll(); fixApply();
+  syncAll();
   if(own){ $("#basePrompt").value=en; $("#basePromptKo").value=ko; }
   /* 남은 말을 끝없이 다시 보내지 않도록, 일부가 실패하면 멈추고 버튼을 안내합니다 */
   if(left){ clearTimeout(TR.timer); TR.timer=null; trState("tl.fail"); }
@@ -2105,13 +2200,20 @@ function wireCustom(id,onChange){
   sync();
 }
 /* 체크박스 목록: groups = [koGrp,enGrp,[[prompt,ko,en],…]] */
+/* 동작·표정 조합에서 고를 수 있는 항목 — 접어 두고 필요할 때 펼칩니다 */
+const DUP=new Set(["무표정 (기본)","옅은 미소","크게 웃음","집중","지침 · 피곤","놀람","충격","참는 울음","우는","터지는 분노","겁먹음","역겨움","민망함","자랑스러움","의심",
+  "편하게 서기","달리기","점프 — 최고점","의자에 앉아 숙이기","바닥에 무릎 안고 앉기","쭈그려 앉아 들여다보기"]);
+function dupPaint(hostId){ const b=$('[data-dup="'+hostId+'"]'), h=$("#"+hostId); if(!b) return;
+  const open=h.classList.contains("showdup"); b.setAttribute("aria-expanded",String(open));
+  b.textContent=open?t("p2.dupHide"):t("p2.dupShow").replace("#",$$(".dup",h).length);
+  b.onclick=()=>{ h.classList.toggle("showdup"); dupPaint(hostId); }; }
 function buildOptList(hostId,groups,key){
-  const host=$("#"+hostId); host.innerHTML="";
+  const host=$("#"+hostId), was=new Set($$("input:checked",host).map(x=>x.id)); host.innerHTML="";
   groups.forEach((g,gi)=>{
     const h=document.createElement("div"); h.className="optgrp"; h.textContent=gl(g); host.appendChild(h);
     g[2].forEach((it,ii)=>{
       const id=key+"_"+gi+"_"+ii;
-      const d=document.createElement("div"); d.className="opt";
+      const d=document.createElement("div"); d.className="opt"+((key==="expr"||key==="pose")&&DUP.has(it[1])?" dup":"");
       /* data-e 는 항상 영문 라벨 — 파일명과 시트 짝짓기에 쓰는 태그가 언어를 따라 바뀌면 안 됩니다 */
       d.innerHTML='<input type="checkbox" id="'+id+'" data-p="'+esc(it[0])+'" data-n="'+esc(lb(it))+'" data-e="'+esc(it[2]||it[1])+'">'+
         '<label class="nm" for="'+id+'">'+esc(lb(it))+'</label>'+
@@ -2119,17 +2221,17 @@ function buildOptList(hostId,groups,key){
       host.appendChild(d);
     });
   });
-  host.addEventListener("change",()=>secRender(key,true));
-  host.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(!b) return;
-    secOnly(key,b.dataset.go); });
-  countSel(hostId,key);
+  $$("input",host).forEach(x=>x.checked=was.has(x.id));
+  host.onchange=()=>secRender(key,true);
+  host.onclick=e=>{ const b=e.target.closest("[data-go]"); if(b) secOnly(key,b.dataset.go); };
+  countSel(hostId,key); dupPaint(hostId);
 }
 function selOf(hostId){ return $$("#"+hostId+" input:checked").map(cb=>({p:cb.dataset.p,n:cb.dataset.n,e:cb.dataset.e||cb.dataset.n})); }
 function countSel(hostId,key){ const el=$("#"+key+"Cnt"); if(el) el.textContent=selOf(hostId).length; }
 function clearSel(hostId,key){ $$("#"+hostId+" input:checked").forEach(cb=>cb.checked=false); countSel(hostId,key); }
 /* 뷰는 체크박스 단일 목록 */
 function buildViewList(){
-  const host=$("#viewList"); host.innerHTML="";
+  const host=$("#viewList"), was=new Set($$("input:checked",host).map(x=>x.id)); host.innerHTML="";
   VIEWS.forEach((v,i)=>{
     const id="vw_"+v[0];
     const d=document.createElement("div"); d.className="opt";
@@ -2138,9 +2240,9 @@ function buildViewList(){
       '<button class="go" data-go="'+id+'">'+esc(t("b.gen"))+'</button>';
     host.appendChild(d);
   });
-  host.addEventListener("change",()=>secRender("view",true));
-  host.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(!b) return;
-    secOnly("view",b.dataset.go); });
+  $$("input",host).forEach(x=>x.checked=was.has(x.id));
+  host.onchange=()=>secRender("view",true);
+  host.onclick=e=>{ const b=e.target.closest("[data-go]"); if(b) secOnly("view",b.dataset.go); };
   countSel("viewList","view");
 }
 
@@ -2325,7 +2427,13 @@ const ACT=[
   ["behind","both hands held behind the back","두 손을 등 뒤로 숨긴다","Both hands behind the back",{a:"behind",b:"behind"},"both"],
   ["sides","both arms straight down at the sides, fists clenched","두 주먹을 꽉 쥐고 내린다","Fists clenched at the sides",{a:"stiff",b:"stiff"},"both"],
   ["wind","both arms swung back behind the body, ready to swing forward","두 팔을 뒤로 당긴다","Both arms swung back",{a:"wind",b:"wind"},"both"],
-  ["headhold","both hands gripping the head","두 손으로 머리를 감싼다","Both hands on the head",{a:"skull",b:"skull"},"both"]]},
+  ["headhold","both hands gripping the head","두 손으로 머리를 감싼다","Both hands on the head",{a:"skull",b:"skull"},"both"],
+  ["wave","one hand raised beside the head, waving hello","손을 들어 인사한다","Waving hello",{a:"wave"}],
+  ["up2","both arms thrown up in the air, fingers spread","두 팔을 활짝 든다","Both arms thrown up",{a:"vup",b:"vup"},"both"],
+  ["cheeks","both hands pressed against the cheeks","두 손으로 볼을 감싼다","Both hands on the cheeks",{a:"cheek",b:"cheek"},"both"],
+  ["thumb","one hand giving a thumbs-up","엄지를 든다","Thumbs up",{a:"thumb"}],
+  ["fists","both fists raised at shoulder height, cheering themselves on","두 주먹을 어깨 높이로 든다","Both fists up",{a:"fists",b:"fists"},"both"],
+  ["knees","both hands resting on the knees","두 손으로 무릎을 짚는다","Hands on the knees",{a:"knees",b:"knees"},"both"]]},
  {k:"hand2",g:"body",l:["다른 손","The other hand"],h:"other hand",o:[
   ["hang","the other arm hanging loose","힘을 빼고 늘어뜨린다","Hanging loose",{b:"hang"}],
   ["hem","the other hand gripping the hem of the top","옷자락을 쥔다","Gripping the hem",{b:"hem"}],
@@ -2373,7 +2481,10 @@ const ACT=[
   ["knit","eyebrows pulled down and together","가운데로 모아 내린다","Down and together",{br:[3,-5,-5,3]}],
   ["high","both eyebrows raised high","양쪽을 높이 올린다","Both raised high",{br:[7,8,8,7]}],
   ["one","one eyebrow raised, the other low","한쪽만 올린다","One raised",{br:[-2,-3,6,8]}],
-  ["flat","eyebrows low and flat","낮고 평평하게 누른다","Low and flat",{br:[-3,-3,-3,-3]}]]},
+  ["flat","eyebrows low and flat","낮고 평평하게 누른다","Low and flat",{br:[-3,-3,-3,-3]}],
+  ["worry","eyebrows drawn together with the inner ends raised, a worried crease between them","안쪽 끝을 올리며 찌푸린다","Drawn together, worried",{br:[-4,8,8,-4]}],
+  ["droop","outer ends of the eyebrows drooping","바깥쪽 끝이 처진다","Outer ends drooping",{br:[-5,2,2,-5]}],
+  ["fierce","eyebrows slammed down into a sharp V","날카로운 V자로 내리꽂는다","Sharp V",{br:[7,-8,-8,7]}]]},
  {k:"lid",g:"face",l:["눈","Eyes"],h:"eyelids",o:[
   ["wide","eyes opened wide","크게 뜬다","Wide open",{eye:"wide"}],
   ["half","eyelids half lowered","반쯤 내려온다","Half lowered",{eye:"half"}],
@@ -2382,7 +2493,13 @@ const ACT=[
   ["smile","eyes curved into crescents by a smile","웃어서 초승달이 된다","Smiling crescents",{eye:"smile"},"shut"],
   ["wet","eyes wet, tears held in","눈물이 고인다","Wet with held-in tears",{wet:1}],
   ["squeeze","eyes squeezed tightly shut","질끈 감는다","Squeezed tightly shut",{eye:"squeeze"},"shut"],
-  ["tears","eyes shut with laughter, tears at the corners","웃다가 눈물이 난다","Laughing to tears",{eye:"smile",joy:1},"shut"]]},
+  ["tears","eyes shut with laughter, tears at the corners","웃다가 눈물이 난다","Laughing to tears",{eye:"smile",joy:1},"shut"],
+  ["wink","one eye winking, the other open","한쪽 눈을 찡긋한다","Winking",{eye:"wink"}],
+  ["one","one eye narrowed, the other open","한쪽 눈만 가늘게 뜬다","One eye narrowed",{eye:"one"}],
+  ["spark","eyes wide and shining with bright highlights","눈이 반짝인다","Shining",{eye:"spark"}],
+  ["sleepy","eyelids heavy, eyes almost closing","눈꺼풀이 무거워 감긴다","Almost closing",{eye:"sleepy"}],
+  ["blank","eyes wide open with tiny pupils","동공이 작아지며 얼어붙는다","Tiny pupils, frozen",{eye:"blank"}],
+  ["cry","eyes shut, tears streaming down the cheeks","눈을 감고 눈물을 쏟는다","Shut, tears streaming",{eye:"cry"},"shut"]]},
  {k:"mouth",g:"face",l:["입","Mouth"],h:"mouth",o:[
   ["soft","mouth closed and soft","편하게 다문다","Closed and soft",{mo:"line"}],
   ["hint","corners of the mouth just barely raised","입꼬리만 살짝 올린다","Corners barely raised",{mo:"arc",c:3}],
@@ -2396,7 +2513,20 @@ const ACT=[
   ["open","mouth wide open","크게 벌린다","Wide open",{mo:"o",c:4}],
   ["bite","biting the lower lip","아랫입술을 깨문다","Biting the lower lip",{mo:"bite"}],
   ["tongue","tongue sticking out","혀를 내민다","Tongue out",{mo:"tongue"}],
-  ["down","corners of the mouth pulled down","입꼬리가 내려간다","Corners pulled down",{mo:"arc",c:-5}]]},
+  ["down","corners of the mouth pulled down","입꼬리가 내려간다","Corners pulled down",{mo:"arc",c:-5}],
+  ["yawn","mouth stretched open in a long yawn","길게 하품한다","Yawning",{mo:"yawn"}],
+  ["worry","mouth half open, corners pulled down, upper teeth showing","입꼬리를 내린 채 반쯤 벌린다","Half open, corners down",{mo:"worry"}],
+  ["scream","mouth stretched open in a scream","비명을 지르듯 벌린다","Screaming",{mo:"scream"}],
+  ["wavy","lips trembling in a wavy line","입술이 물결처럼 떨린다","Trembling",{mo:"wavy"}],
+  ["pout","lips pushed out in a pout","입술을 쭉 내민다","Pouting",{mo:"pout"}]]},
+ {k:"mark",g:"face",l:["얼굴빛 · 땀 · 눈물","Colour, sweat & tears"],h:"face colour, sweat and tears",o:[
+  ["flush","cheeks flushed pink","볼이 발그레하다","Cheeks flushed",{mark:"flush"}],
+  ["red","whole face red with anger, a vein standing out on the temple","얼굴이 붉어지고 핏줄이 선다","Red, vein showing",{mark:"red"}],
+  ["pale","forehead gone pale and bluish, cold sweat running down","이마가 파랗게 질리고 식은땀이 난다","Pale, cold sweat",{mark:"pale"}],
+  ["sweat","a bead of sweat on the temple","관자놀이에 땀방울이 맺힌다","A bead of sweat",{mark:"sweat"}],
+  ["tears","tears streaming down both cheeks","두 볼로 눈물이 흐른다","Tears down the cheeks",{mark:"tears"}],
+  ["bags","dark circles under the eyes","눈 밑이 거뭇하다","Dark circles",{mark:"bags"}],
+  ["wrinkle","nose wrinkled","콧등을 찡그린다","Nose wrinkled",{mark:"wrinkle"}]]},
  {k:"time",g:"tone",l:["순간","Moment"],h:"moment",o:[
   ["before","the anticipation just before the action, the body winding up the opposite way","움직이기 직전 (예비 동작)","Just before (anticipation)",{lean:16,bend:20,pre:1}],
   ["start","the first instant of the action, one part of the body leading and the rest still catching up","한 부위가 먼저 출발한 순간","One part leading",{lean:4}],
@@ -2408,17 +2538,69 @@ const ACT=[
   ["big","pushed and exaggerated, a strong readable silhouette","과장해서 크게","Pushed and exaggerated",{amp:1.3}]]}
 ];
 const ACT_G=[["body","몸","Body"],["face","얼굴","Face"],["tone","연기의 정도","How it is played"]];
-/* 시작점 — 강의 슬라이드처럼 앵커 넷만 채웁니다. 나머지는 학생이 정합니다. */
+/* 시작점 — 성격은 강의 슬라이드처럼 앵커 네다섯만, 섞인 감정은 얼굴까지 채웁니다. 나머지는 학생이 정합니다.
+   [국문, 영문, 부위, 섞인 두 감정] · 감정 번호는 ACT_EMO 순서 */
+const ACT_EMO=[["기쁨","Joy"],["슬픔","Sadness"],["까칠","Disgust"],["소심","Fear"],["버럭","Anger"]];
 const ACT_PRE=[
  ["자신만만한","Confident",{back:"open",hand:"hip",gaze:"front",legs:"wide"}],
  ["소심한","Timid",{back:"hunch",hand:"clasp",gaze:"down",legs:"in"}],
  ["성급한","Impatient",{back:"lean",hand:"reach",gaze:"goal",legs:"step"}],
- ["호기심 많은","Curious",{back:"lean",head:"side",gaze:"goal",legs:"tiptoe"}],
+ ["호기심 많은","Curious",{back:"lean",head:"side",gaze:"goal",legs:"tiptoe",brow:"high"}],
  ["의심 많은","Suspicious",{back:"away",hand:"cross",gaze:"side",legs:"retreat"}],
- ["느긋한","Easy-going",{back:"uneven",hand:"pocket",gaze:"far",legs:"loose"}],
+ ["느긋한","Easy-going",{back:"uneven",hand:"pocket",gaze:"far",legs:"loose",mouth:"hint"}],
  ["지친","Worn out",{back:"slump",head:"down",lid:"half",legs:"sit"}],
- ["들뜬","Overexcited",{back:"open",hand:"fist",gaze:"up",legs:"jump"}]
+ ["들뜬","Overexcited",{back:"open",hand:"fist",gaze:"up",legs:"jump",mouth:"laugh"}],
+ ["고집 센","Stubborn",{head:"pull",hand:"cross",legs:"wide",mouth:"press"}],
+ ["거만한","Arrogant",{back:"away",head:"up",hand:"hip",lid:"half"}],
+ ["장난기 많은","Mischievous",{head:"side",hand:"behind",legs:"ankle",mouth:"tongue"}],
+ ["다정한","Warm",{back:"lean",head:"side",hand:"palms",mouth:"smile"}],
+ ["예민한","On edge",{back:"shrug",hand:"self",gaze:"side",legs:"close"}],
+ ["무심한","Indifferent",{back:"slump",hand:"pocket",hand2:"pocket2",lid:"half"}],
+ ["용감한","Brave",{back:"open",hand:"sides",gaze:"goal",legs:"step"}],
+ ["신중한","Cautious",{back:"lean",hand:"chin",gaze:"down",legs:"close"}],
+ ["황홀","Ecstasy",{back:"open",head:"up",hand:"clasp",legs:"tiptoe",lid:"closed",mouth:"smile"},[0,0]],
+ ["우울","Melancholy",{back:"slump",head:"side",hand:"pocket",gaze:"far",lid:"half",mouth:"hint"},[0,1]],
+ ["흥미","Intrigue",{back:"lean",head:"side",hand:"chin",gaze:"goal",brow:"one",mouth:"half"},[0,2]],
+ ["당황","Flustered",{back:"away",hand:"nape",gaze:"avoid",legs:"in",brow:"inner",mouth:"grin"},[0,2]],
+ ["놀람","Surprise",{back:"away",hand:"palms",legs:"tiptoe",brow:"high",lid:"wide",mouth:"open"},[0,3]],
+ ["정의","Righteousness",{back:"open",head:"up",hand:"point",legs:"wide",brow:"knit",mouth:"press"},[0,4]],
+ ["절망","Despair",{back:"hunch",head:"down",hand:"headhold",legs:"kneel",brow:"inner",lid:"squeeze"},[1,1]],
+ ["자기혐오","Self-loathing",{back:"hunch",head:"turn",hand:"self",gaze:"avoid",brow:"knit",mouth:"bite"},[1,2]],
+ ["불안","Anxiety",{back:"shrug",hand:"clasp",gaze:"side",legs:"in",brow:"inner",mouth:"bite"},[1,3]],
+ ["배신감","Betrayal",{back:"away",hand:"sides",gaze:"front",legs:"retreat",brow:"knit",lid:"wet",mouth:"part"},[1,4]],
+ ["편견","Prejudice",{back:"away",head:"up",hand:"cross",gaze:"side",lid:"narrow",mouth:"down"},[2,2]],
+ ["역겨움","Revulsion",{back:"away",head:"pull",hand:"mouth",legs:"retreat",brow:"knit",lid:"narrow"},[2,3]],
+ ["공포","Dread",{back:"shrug",head:"sink",hand:"mouth",legs:"close",brow:"inner",lid:"wide"},[2,3]],
+ ["혐오","Loathing",{back:"twist",head:"push",hand:"sides",gaze:"front",brow:"knit",lid:"narrow",mouth:"grit"},[2,4]],
+ ["두려움","Terror",{back:"hunch",head:"sink",hand:"headhold",legs:"crouch",lid:"wide",brow:"inner",mouth:"open"},[3,3]],
+ ["증오","Hatred",{back:"shrug",head:"down",hand:"sides",gaze:"front",brow:"knit",lid:"half",mouth:"press"},[3,4]],
+ ["분노","Rage",{back:"lean",hand:"fist",hand2:"fist2",legs:"wide",brow:"knit",lid:"wide",mouth:"grit"},[4,4]]
 ];
+/* 기본 동작 — 캐릭터 시트의 포즈 */
+ACT_PRE.push(
+ ["신남","Thrilled",{hand:"up2",legs:"jump",lid:"smile",mouth:"laugh"},0,1],
+ ["화남","Angry",{hand:"cross",legs:"wide",brow:"fierce",mouth:"down"},0,1],
+ ["인사","Greeting",{hand:"wave",gaze:"front",mouth:"laugh"},0,1],
+ ["생각","Thinking",{hand:"chin",gaze:"up",mouth:"soft"},0,1],
+ ["충격","Shocked",{hand:"cheeks",brow:"high",lid:"wide",mouth:"open"},0,1],
+ ["슬픔","Sad",{back:"slump",head:"down",hand:"mouth",brow:"worry",lid:"cry"},0,1],
+ ["하품","Yawning",{back:"slump",hand:"mouth",lid:"closed",mouth:"yawn"},0,1],
+ ["최고","Thumbs up",{hand:"thumb",hand2:"hip2",gaze:"front",mouth:"laugh"},0,1],
+ ["식은땀","Panicking",{hand:"nape",brow:"worry",mouth:"worry",mark:"pale"},0,1],
+ ["달리기","Running",{back:"lean",hand:"reach",hand2:"swing",gaze:"goal",legs:"run",mouth:"grin"},0,1],
+ ["들여다보기","Peering",{back:"lean",hand:"knees",gaze:"goal",wt:"low",mouth:"hint"},0,1],
+ ["파이팅","You can do it",{hand:"fists",legs:"wide",gaze:"front",mouth:"smile"},0,1],
+ ["겁먹음","Scared",{back:"hunch",hand:"clasp",legs:"in",brow:"worry",gaze:"side",mouth:"worry"},0,1]);
+/* 표정에서 고르기 — 얼굴 부위만 바꾸고 몸은 그대로 둡니다 */
+const ACT_FACE=[
+ ["무표정","Neutral",{brow:"calm",gaze:"front",mouth:"soft"}],["미소","Soft smile",{brow:"calm",gaze:"front",mouth:"hint"}],["기쁨","Happy",{brow:"calm",gaze:"front",mouth:"grin"}],["폭소","Cracking up",{brow:"high",lid:"tears",mouth:"laugh"}],
+ ["뿌듯","Proud",{brow:"calm",lid:"closed",mouth:"smile"}],["설렘","Smitten",{brow:"high",lid:"spark",mouth:"smile",mark:"flush"}],["감동","Moved",{brow:"inner",lid:"wet",mouth:"smile"}],["윙크","Wink",{brow:"one",lid:"wink",mouth:"half"}],
+ ["장난","Playful",{brow:"high",lid:"smile",mouth:"tongue"}],["능글","Smug",{brow:"one",lid:"half",gaze:"side",mouth:"half"}],["궁금","Curious",{brow:"high",gaze:"up",mouth:"part"}],["집중","Focused",{brow:"knit",gaze:"goal",mouth:"press"}],
+ ["의심","Sceptical",{brow:"one",lid:"one",gaze:"side",mouth:"press"}],["놀람","Surprised",{brow:"high",lid:"wide",mouth:"open"}],["경악","Horrified",{brow:"worry",lid:"blank",mouth:"scream",mark:"pale"}],["당황","Flustered",{brow:"worry",gaze:"avoid",mouth:"wavy",mark:"sweat"}],
+ ["민망","Embarrassed",{brow:"inner",gaze:"avoid",mouth:"grin",mark:"flush"}],["걱정","Worried",{brow:"worry",gaze:"down",mouth:"down"}],["울먹임","Tearing up",{brow:"worry",lid:"wet",mouth:"wavy"}],["오열","Sobbing",{brow:"worry",lid:"cry",mouth:"worry"}],
+ ["겁먹음","Scared",{brow:"worry",lid:"wide",gaze:"side",mouth:"worry"}],["삐침","Sulking",{brow:"knit",gaze:"avoid",mouth:"pout"}],["짜증","Annoyed",{brow:"flat",lid:"half",gaze:"up",mouth:"down"}],["분노","Furious",{brow:"fierce",gaze:"front",mouth:"grit",mark:"red"}],
+ ["역겨움","Disgusted",{brow:"knit",lid:"narrow",mouth:"worry",mark:"wrinkle"}],["아픔","In pain",{brow:"worry",lid:"squeeze",mouth:"grit"}],["피곤","Exhausted",{brow:"droop",lid:"half",mouth:"part",mark:"bags"}],["졸림","Sleepy",{brow:"droop",lid:"sleepy",mouth:"yawn"}]];
+const FACE_K=()=>ACT.filter(p=>p.g==="face").map(p=>p.k);
 const actPart=k=>ACT.find(p=>p.k===k);
 /* 저장 모양: {cur:{부위:키 또는 {c:직접 쓴 말}}, name, list:[{name,sel}]} */
 function actSt(){ const o=lsGet(LS_ACT,null)||{}; return {cur:o.cur||{},name:o.name||"",list:Array.isArray(o.list)?o.list:[]}; }
@@ -2458,11 +2640,10 @@ function pAct(sel){
     body.length||tone.length?FULL2():null,NEG2()]).filter(Boolean);
 }
 
-/* ---------- 미리보기 인형 (목각 관절 인형 + 이모티콘 얼굴) ----------
-   각도는 도(°), 0 = 아래, + = 앞(오른쪽). 팔은 손이 닿을 자리를 정하면 팔꿈치가 따라옵니다. */
+/* 미리보기 인형의 관절값. 각도는 도(°), 0 = 아래, + = 앞(오른쪽). 팔은 손이 닿을 자리를 정하면 팔꿈치가 따라옵니다. */
 function actRig(sel){
   const r={lean:0,curl:0,sh:0,skew:0,tw:0,tilt:0,roll:0,push:0,sink:0,turn:0,fy:0,hip:0,rot:0,bend:0,air:0,gx:0,gy:0,amp:1,
-    a:"rest",b:"rest",A:[7,4],B:[-7,-4],br:null,eye:"dot",mo:"line",c:0};
+    a:"rest",b:"rest",A:[7,4],B:[-7,-4],br:null,eye:"dot",mo:"line",c:0,mark:""};
   const sum=["lean","turn","bend"];
   actUsed(sel).forEach(p=>{ const o=actOpt(sel,p.k); if(!o) return;
     Object.keys(o[4]).forEach(k=>{ r[k]=sum.indexOf(k)>=0?r[k]+o[4][k]:o[4][k]; }); });
@@ -2471,56 +2652,34 @@ function actRig(sel){
   if(r.br) r.br=r.br.map(v=>v*r.amp); r.c*=r.amp;
   return r;
 }
+/* ---------- 미리보기 인형 (2D 컷아웃) ----------
+   사용자의 캐릭터 시트를 참고해 머리·몸통·팔·손·다리·신발을 따로 그린 조각입니다. 관절 각도만 바꿔 조립하므로 선이 늘 또렷합니다. */
+let actLn=false;                                                 // 동작선 보기
 const ACTV=(()=>{
-  const D=Math.PI/180, n1=v=>Math.round(v*10)/10, P2=p=>n1(p[0])+" "+n1(p[1]), INK="#4a2f1c";
-  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])||.01;
-  const up=(p,L,a)=>[p[0]+L*Math.sin(a*D),p[1]-L*Math.cos(a*D)], dn=(p,L,a)=>[p[0]+L*Math.sin(a*D),p[1]+L*Math.cos(a*D)];
-  /* 정한 부위는 나무색, 정하지 않은 부위는 옅은 색 [밝음, 중간, 어두움, 선] */
-  const WOOD=["#fbe3c0","#e9bd87","#c98f56","#a26c3a"], PALE=["#fbf8f4","#e6dfd6","#c9c0b5","#aaa094"];
-  let defs=[], uid=0;
-  const lin=(a,b,c)=>{ const id="aw"+(++uid); defs.push('<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+n1(a[0])+'" y1="'+n1(a[1])+'" x2="'+n1(b[0])+'" y2="'+n1(b[1])+
-    '"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".5" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient>'); return "url(#"+id+")"; };
-  const path=(d,f,c,w)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c[3]+'" stroke-width="'+(w||.8)+'" stroke-linejoin="round"/>';
-  const line=(d,c,w,o)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(o?' opacity="'+o+'"':"")+'/>';
-  /* 모서리를 둥글린 다각형 */
-  const poly=(ps,R)=>ps.map((p,i)=>{ const a=ps[(i+ps.length-1)%ps.length],b=ps[(i+1)%ps.length],r=Array.isArray(R)?R[i]:R;
-    return (i?"L":"M")+P2(mix(p,a,Math.min(.5,r/len(p,a))))+" Q"+P2(p)+" "+P2(mix(p,b,Math.min(.5,r/len(p,b)))); }).join(" ")+"Z";
-  const at=(p,a)=>(x,y)=>[p[0]+Math.cos(a*D)*x+Math.sin(a*D)*y,p[1]+Math.sin(a*D)*x-Math.cos(a*D)*y];   // y = 위쪽
-  const ball=(p,r,c)=>{ const id="aw"+(++uid); defs.push('<radialGradient id="'+id+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>');
-    return '<circle cx="'+n1(p[0])+'" cy="'+n1(p[1])+'" r="'+r+'" fill="url(#'+id+')" stroke="'+c[3]+'" stroke-width=".8"/>'; };
-  /* 가운데가 도톰한 나무 토막: a 시작, m 배, b 끝의 반폭 */
-  function seg(p,q,a,m,b,c,s0,s1){ const L=len(p,q),u=[(q[0]-p[0])/L,(q[1]-p[1])/L]; let v=[-u[1],u[0]]; if(v[0]*1+v[1]*.6<0) v=[-v[0],-v[1]];
-    const g=(x,y)=>[p[0]+u[0]*x+v[0]*y,p[1]+u[1]*x+v[1]*y], s=s0,e=L-s1,l=e-s;
-    const d="M"+P2(g(s,-a))+" C"+[g(s+l*.25,-m),g(s+l*.55,-m),g(e,-b)].map(P2).join(" ")+" Q"+P2(g(e+b*.7,0))+" "+P2(g(e,b))+
-      " C"+[g(s+l*.55,m),g(s+l*.25,m),g(s,a)].map(P2).join(" ")+" Q"+P2(g(s-a*.6,0))+" "+P2(g(s,-a))+"Z";
-    return path(d,lin(g(L/2,-m),g(L/2,m),c),c)+line("M"+P2(g(s+l*.16,-m*.25))+" Q"+P2(g(s+l*.5,-m*.5))+" "+P2(g(s+l*.82,-b*.2)),c[3],.5,.35)+line("M"+P2(g(s+l*.3,m*.35))+" L"+P2(g(s+l*.7,m*.3)),c[3],.5,.3); }
-  const slot=(j,a,b,c)=>{ const x=(b[0]-a[0]),y=(b[1]-a[1]),L=Math.hypot(x,y)||1; return line("M"+P2([j[0]-x/L*2.6,j[1]-y/L*2.6])+" L"+P2([j[0]+x/L*2.6,j[1]+y/L*2.6]),c[3],1.3); };
-  function hand(a,c){ const e=a[1],h=a[2],L=len(e,h),u=[(h[0]-e[0])/L,(h[1]-e[1])/L],v=[-u[1],u[0]],g=(x,y)=>[h[0]+u[0]*x+v[0]*y,h[1]+u[1]*x+v[1]*y];
-    return path("M"+P2(g(1,-2))+" C"+[g(5,-6),g(11,-5.2),g(16,0)].map(P2).join(" ")+" C"+[g(11,4.6),g(5,5),g(1,2)].map(P2).join(" ")+"Z",lin(g(6,-6),g(8,6),c),c)+line("M"+P2(g(2.5,-.6))+" Q"+P2(g(9,-2.2))+" "+P2(g(14.5,0)),c[3],.6,.5); }
-  function foot(l,f,c){ const p=l[2],C=Math.cos(f.a*D),S=Math.sin(f.a*D),g=(x,y)=>[p[0]+f.d*(x*C-y*S),p[1]+x*S+y*C];
-    return path("M"+P2(g(-4.5,0))+" C"+[g(-7.5,3),g(-7,8),g(-3.5,8)].map(P2).join(" ")+" L"+P2(g(14,8))+" C"+[g(18.5,8),g(17.5,3.6),g(13,2.2)].map(P2).join(" ")+" C"+[g(8,.5),g(6,-1),g(4,-2.5)].map(P2).join(" ")+" Q"+P2(g(0,-3.5))+" "+P2(g(-4.5,0))+"Z",lin(g(0,-3),g(4,9),c),c)+ball(p,3.4,c); }
-  const arm=(a,c)=>ball(a[0],6,c)+hand(a,c)+ball(a[2],2.7,c)+seg(a[1],a[2],4.2,5.2,2.9,c,3.6,2.6)+ball(a[1],4,c)+slot(a[1],a[0],a[2],c)+seg(a[0],a[1],4.4,5.8,3.9,c,5,3.6);
-  const leg=(l,f,c)=>ball(l[0],5.8,c)+foot(l,f,c)+seg(l[1],l[2],5,6.8,3.4,c,4,3.2)+ball(l[1],4.9,c)+slot(l[1],l[0],l[2],c)+seg(l[0],l[1],5.8,7.9,4.9,c,5,4.2);
+  let uid=0; const D=Math.PI/180,n1=v=>Math.round(v*100)/100,P2=p=>n1(p[0])+" "+n1(p[1]);
+  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])||.01;
+  const up=(p,L,a)=>[p[0]+L*Math.sin(a*D),p[1]-L*Math.cos(a*D)],dn=(p,L,a)=>[p[0]+L*Math.sin(a*D),p[1]+L*Math.cos(a*D)];
   function ik(s,h,l1,l2,bend){ let dx=h[0]-s[0],dy=h[1]-s[1],d=Math.hypot(dx,dy)||1; const m=l1+l2-.6;
     if(d>m){ h=[s[0]+dx/d*m,s[1]+dy/d*m]; dx=h[0]-s[0]; dy=h[1]-s[1]; d=m; }
     const a=(l1*l1-l2*l2+d*d)/(2*d),e=Math.sqrt(Math.max(0,l1*l1-a*a)); return [[s[0]+dx/d*a-bend*dy/d*e,s[1]+dy/d*a+bend*dx/d*e],h]; }
-  const U=27,F=25,TH=39,SN=37;
+  const U=26,F=23,TH=32,SN=31;
 
   function skel(sel){
-    const r=actRig(sel), t1=r.lean+r.rot, t2=t1+r.curl, P=[r.hip,0], mid=up(P,20,t1), ch=up(mid,28,t2), nk=up(ch,6,t2);
-    const sw=(18.5-Math.min(5,Math.abs(t2)*.14))*(1-r.tw), nx=Math.cos(t2*D*.4), ny=Math.sin(t2*D*.3), sy=3-r.sh*.8;
+    const r=actRig(sel), t1=r.lean+r.rot, t2=t1+r.curl, P=[r.hip,0], mid=up(P,24,t1), ch=up(mid,25,t2), nk=up(ch,6,t2);
+    const sw=(16-Math.min(5,Math.abs(t2)*.14))*(1-r.tw), nx=Math.cos(t2*D*.4), ny=Math.sin(t2*D*.3), sy=3-r.sh*.8;
     const SA=[ch[0]+nx*sw,ch[1]+ny*sw+sy+r.skew], SB=[ch[0]-nx*sw,ch[1]-ny*sw+sy-r.skew];
-    const ha=t1*.45+r.curl*.7+r.tilt, H=up(nk,20-r.sink,ha); H[0]+=r.push;
+    const ha=t1*.45+r.curl*.7+r.tilt, H=up(nk,21-r.sink*.8,ha); H[0]+=r.push;
     const S=s=>s>0?SA:SB, c=mix(mid,ch,.5);
-    const spot={ rest:s=>[S(s)[0]+s*6,S(s)[1]+50,-s],hang:s=>[S(s)[0]+s,S(s)[1]+51,-s],stiff:s=>[S(s)[0]+s*9,S(s)[1]+50,-s],
-      hip:s=>[P[0]+s*17,P[1]-9,-s],pocket:s=>[P[0]+s*15,P[1]+1,-s],hem:s=>[P[0]+s*10,P[1]-5,-s],
+    const spot={ rest:s=>[S(s)[0]+s*8,S(s)[1]+47,-s],hang:s=>[S(s)[0]+s*6,S(s)[1]+51,-s],stiff:s=>[S(s)[0]+s*9,S(s)[1]+50,-s],
+      hip:s=>[P[0]+s*21,P[1]-7,-s],pocket:s=>[P[0]+s*19,P[1]-1,-s],hem:s=>[P[0]+s*13,P[1]-5,-s],
       clasp:s=>[c[0]+4+s*6,c[1]+3,0,[S(s)[0]+s*6,S(s)[1]+24]],cross:s=>[c[0]-s*7+2,c[1]+4-s*2,-s],self:s=>[c[0]-s*9,c[1]+6+s*4,-s],
       reach:s=>[S(s)[0]+49,S(s)[1]-6,-1],point:s=>[S(s)[0]+48,S(s)[1]-15,-1],back:s=>[S(s)[0]-42,S(s)[1]+22,-1],wind:s=>[S(s)[0]-46,S(s)[1]+(s>0?22:14),-1],out:s=>[S(s)[0]+s*47,S(s)[1]+8,-s],
-      chin:s=>[H[0]+s*9,H[1]+29,0,[S(s)[0]+s*6,S(s)[1]+25]],mouth:s=>[H[0]+s*9,H[1]+20,0,[S(s)[0]+s*8,S(s)[1]+21]],nape:s=>[H[0]+s*17,H[1]+6,0,[S(s)[0]+s*23,S(s)[1]-10]],high:s=>[S(s)[0]+s*12,S(s)[1]-49,-s],
-      palm:s=>[S(s)[0]+s*32,S(s)[1]+14,0,[S(s)[0]+s*9,S(s)[1]+24]],behind:s=>[P[0]+s*4,P[1]-14,-s],skull:s=>[H[0]+s*19,H[1]-2,s]};
+      chin:s=>[H[0]+s*8,H[1]+31,0,[S(s)[0]+s*6,S(s)[1]+25]],mouth:s=>[H[0]+s*9,H[1]+24,0,[S(s)[0]+s*8,S(s)[1]+21]],nape:s=>[H[0]+s*23,H[1]+7,0,[S(s)[0]+s*27,S(s)[1]-4]],wave:s=>[S(s)[0]+s*25,S(s)[1]-20,0,[S(s)[0]+s*23,S(s)[1]+5]],vup:s=>[S(s)[0]+s*33,S(s)[1]-37,-s],cheek:s=>[H[0]+s*17,H[1]+25,0,[S(s)[0]+s*9,S(s)[1]+23]],thumb:s=>[S(s)[0]+s*24,S(s)[1]-1,0,[S(s)[0]+s*13,S(s)[1]+23]],fists:s=>[S(s)[0]+s*23,S(s)[1]-5,0,[S(s)[0]+s*19,S(s)[1]+18]],knees:s=>[P[0]+15+s*8,P[1]+20,-s],
+      high:s=>[S(s)[0]+s*12,S(s)[1]-49,-s],
+      palm:s=>[S(s)[0]+s*32,S(s)[1]+14,0,[S(s)[0]+s*9,S(s)[1]+24]],behind:s=>[P[0]+s*4,P[1]-14,-s],skull:s=>[H[0]+s*22,H[1]-2,0,[S(s)[0]+s*24,S(s)[1]-10]]};
     const mk=(s,n)=>{ const q=spot[n](s); if(q[3]) return [S(s),q[3],[q[0],q[1]]];
       const z=ik(S(s),[q[0],q[1]],U,F,q[2]); return [S(s),z[0],z[1]]; };
-    const mkL=(o,s)=>{ const h=dn(P,7,t1*.3); h[0]+=s*7.5; const k=dn(h,TH,o[0]-r.rot+r.bend*1.4); return [h,k,dn(k,SN,o[1]-r.rot-r.bend*1.4)]; };
+    const mkL=(o,s)=>{ const h=dn(P,7,t1*.3); h[0]+=s*9.5; const k=dn(h,TH,o[0]-r.rot+r.bend*1.4); return [h,k,dn(k,SN,o[1]-r.rot-r.bend*1.4)]; };
     const J={r,t1,t2,P,mid,ch,nk,H,SA,SB,ha:ha*.6+r.roll,aA:mk(1,r.a),aB:mk(-1,r.b),lA:mkL(r.A,1),lB:mkL(r.B,-1)};
     const ft=(l,s)=>{ const sh=Math.atan2(l[2][0]-l[1][0],l[2][1]-l[1][1])/D;
       return {d:r.toe?-s:!r.bend&&s<0&&(!sel.legs||["wide","close","ankle","loose"].indexOf(sel.legs)>=0)?-1:1, a:r.tip?50:r.soft&&s>0?38:r.heel&&s<0?46:sh<(r.bend?-80:-48)?76:0}; };
@@ -2534,67 +2693,118 @@ const ACTV=(()=>{
     ["P","mid","ch","nk","SA","SB","H"].forEach(k=>J[k]=T(J[k])); ["aA","aB","lA","lB"].forEach(k=>J[k]=J[k].map(T));
     return J;
   }
-  /* 얼굴: 점과 선으로만 그린 이모티콘. 원점은 얼굴 가운데. 눈썹은 골랐을 때만 나옵니다 */
-  function emo(r,ink,W,paper){
-    const g=[], L=(d,w,f)=>'<path d="'+d+'" fill="'+(f||"none")+'" stroke="'+ink+'" stroke-width="'+(w||W)+'" stroke-linecap="round" stroke-linejoin="round"/>';
-    const lim=(v,m)=>Math.max(-m,Math.min(m,v)), tx=lim(r.turn*.45,3), ty=(r.fy||0)*.6;         // 고개를 따라 얼굴 전체가,
-    const ex=lim(tx+r.gx*2.6,4.2), ey=ty+r.gy*2.8-3.5, mx=tx+r.gx*.8, my=ty+r.gy*.9+6.4;        // 시선을 따라 눈이 더 움직입니다
-    [-1,1].forEach((s,i)=>{ const x=ex+s*5.6, y=ey;
-      if(r.eye==="shut") g.push(L("M"+P2([x-2.8,y-.6])+" q2.8 3.8 5.6 0"));
-      else if(r.eye==="smile") g.push(L("M"+P2([x-2.8,y+1.2])+" q2.8 -4.6 5.6 0"));
-      else if(r.eye==="dash") g.push(L("M"+P2([x-2.4,y])+" h4.8"));
-      else if(r.eye==="squeeze") g.push(L("M"+P2([x+s*2.2,y-2.3])+" L"+P2([x-s*2,y])+" L"+P2([x+s*2.2,y+2.3])));
-      else if(r.eye==="half") g.push(L("M"+P2([x-3,y-.9])+" h6")+'<path d="M'+P2([x-1.8,y-.9])+' a1.8 2.3 0 0 0 3.6 0Z" fill="'+ink+'"/>');
-      else if(r.eye==="wide") g.push('<circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="3.7" fill="'+paper+'" stroke="'+ink+'" stroke-width="1.3"/><circle cx="'+n1(x+r.gx*1.4)+'" cy="'+n1(y+r.gy*1.4)+'" r="1.4" fill="'+ink+'"/>');
-      else g.push('<circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="1.75" fill="'+ink+'"/>');
-      const drop=(a,b)=>L("M"+P2([a,b])+" q-2.5 3.9 0 4.8 q2.5 -.9 0 -4.8Z",1.1,"#8fd0f5");
-      if(r.wet) g.push(drop(x+s*1.2,y+3.2)); if(r.joy) g.push(drop(x+s*4.4,y+.8));
-      if(r.br){ const bx=x-ex*.4, by=Math.max(y-5.6,-12), l=r.br[i*2]*.36, q=r.br[i*2+1]*.36; g.push(L("M"+P2([bx-2.6,by-l])+" L"+P2([bx+2.6,by-q]))); } });
-    const k=r.amp>1?1.12:r.amp<1?.85:1, p=(x,y)=>P2([mx+x*k,my+y*k]);
-    const bowl="M"+p(-6.2,-2.4)+" H"+n1(mx+6.2*k)+" C"+p(6.2,6.6)+" "+p(-6.2,6.6)+" "+p(-6.2,-2.4)+"Z";
-    if(r.mo==="arc"){ const h=r.c>5?6.2:4.8, e=my-r.c*.35, f=my+r.c*.7; g.push(L("M"+P2([mx-h,e])+" C"+P2([mx-h*.55,f])+" "+P2([mx+h*.55,f])+" "+P2([mx+h,e]))); }
-    else if(r.mo==="crook") g.push(L("M"+p(-3.6,2.2)+" C"+p(-1,2.4)+" "+p(2.6,1.6)+" "+p(4.6,-2.4)));
-    else if(r.mo==="laugh") g.push(L(bowl,W,paper));
-    else if(r.mo==="grin") g.push(L(bowl,W,paper)+L("M"+p(-2.9,-2.2)+" V"+n1(my+3.2*k)+" M"+p(0,-2.2)+" V"+n1(my+4*k)+" M"+p(2.9,-2.2)+" V"+n1(my+3.2*k),1));
-    else if(r.mo==="grit") g.push(L("M"+p(-5.2,-2)+" H"+n1(mx+5.2*k)+" q1.2 0 1.2 1.2 V"+n1(my+1.4*k)+" q0 1.2 -1.2 1.2 H"+n1(mx-5.2*k)+" q-1.2 0 -1.2 -1.2 V"+n1(my-.8*k)+" q0 -1.2 1.2 -1.2Z",1.5,paper)+L([-3,0,3].map(x=>"M"+p(x,-1.8)+" V"+n1(my+2.3*k)).join(" "),1));
-    else if(r.mo==="press") g.push(L("M"+p(-2.6,0)+" H"+n1(mx+2.6*k),2.4));
-    else if(r.mo==="o") g.push('<ellipse cx="'+n1(mx)+'" cy="'+n1(my+.6)+'" rx="'+n1(1.2+r.c*.42)+'" ry="'+n1(Math.max(1.5,r.c))+'" fill="'+paper+'" stroke="'+ink+'" stroke-width="1.5"/>');
-    else if(r.mo==="bite") g.push(L("M"+p(-4.8,-.8)+" H"+n1(mx+4.8*k))+L("M"+p(-2.6,-.8)+" v2.6 h5.2 v-2.6 M"+p(0,-.8)+" v2.6",1.1,paper));
-    else if(r.mo==="tongue") g.push(L("M"+p(.2,-.8)+" V"+n1(my+2.6*k)+" a2.3 2.3 0 0 0 4.6 0 V"+n1(my-.8*k),1.5,"#f3a6a6")+L("M"+p(-5,-.8)+" H"+n1(mx+5.2*k)));
-    else g.push(L("M"+p(-4.6,0)+" H"+n1(mx+4.6*k)));
-    return g.join("");
-  }
-  /* 머리: 턱으로 좁아지는 달걀 모양 */
-  function skull(c){
-    return path("M-14.8 -5 C-14.8 -25.5 14.8 -25.5 14.8 -5 C14.8 5 10.5 19.5 0 19.5 C-10.5 19.5 -14.8 5 -14.8 -5Z",lin([-13,-14],[14,15],c),c)+
-      '<path d="M-12.6 -5 C-12.6 -18.5 12.6 -18.5 12.6 -5 C12.6 4 8.6 17 0 17 C-8.6 17 -12.6 4 -12.6 -5Z" fill="'+c[0]+'" opacity=".7"/>'+
-      line("M-5 -19 Q0 -21 6 -18.6",c[3],.5,.35); }
-  function body(sel){
-    defs=[]; const J=skel(sel), r=J.r, used=actUsed(sel).map(p=>p.k), on=k=>used.indexOf(k)>=0?WOOD:PALE;
-    const cA=on("hand"), cB=used.indexOf("hand2")>=0||actFlag(sel,"hand","both")?WOOD:PALE, cL=on("legs"), cT=on("back"), cW=on("wt");
-    const face=used.some(k=>["head","gaze","brow","lid","mouth"].indexOf(k)>=0)?WOOD:PALE;
-    const c=at(J.ch,J.t2+r.skew*1.6), p=at(J.P,J.t1), k=1-r.tw*.55, hd=r.sh*.5;
-    const chest=[c(-14*k,4+hd),c(14*k,4+hd),c(15*k,-3),c(10.5*k,-28),c(-10.5*k,-28),c(-15*k,-3)];
-    const trunk=ball(mix(J.nk,J.H,.12),5.2,cT)+seg(up(J.mid,6,J.t2),up(J.P,2,J.t1),8.4,8.8,8.4,cT,0,0)+
-      path(poly([p(-9.6,11),p(9.6,11),p(13,-7),p(10,-11.5),p(-10,-11.5),p(-13,-7)],[3,3,4,5,5,4]),lin(p(-12,6),p(13,-6),cW),cW)+line("M"+P2(p(-6,7))+" Q"+P2(p(-4,0))+" "+P2(p(-7,-6)),cW[3],.5,.35)+line("M"+P2(p(3,8))+" Q"+P2(p(5,0))+" "+P2(p(4,-8)),cW[3],.5,.3)+
-      path(poly(chest,[3,3,3,4,4,3]),lin(c(-14,0),c(14,-22),cT),cT)+path(poly([chest[0],chest[1],c(12.5*k,-4.5),c(-12.5*k,-4.5)],[2.5,2.5,2,2]),cT[0],cT,.5)+
-      line("M"+P2(c(-6*k,-8))+" Q"+P2(c(-4*k,-17))+" "+P2(c(-5*k,-25)),cT[3],.5,.35)+line("M"+P2(c(4*k,-7))+" Q"+P2(c(6*k,-16))+" "+P2(c(4*k,-25)),cT[3],.5,.3);
-    const head='<g transform="translate('+P2(J.H)+') rotate('+n1(J.ha)+')">'+skull(face)+emo(r,INK,1.7,"#fff")+"</g>";
-    const aA=arm(J.aA,cA), aB=arm(J.aB,cB), beh=r.a==="behind", over=n=>["chin","mouth","skull"].indexOf(n)>=0;
-    const front=["clasp","cross","self","skull","palm","hem","hip"].indexOf(r.b)>=0, winds=r.a==="wind";
-    const lo=J.lB[2][1]>J.lA[2][1]+3||J.t1>=8||r.hip<0?J.lB:J.t1<=-6?J.lA:J.lB;
-    const pts=[J.H,J.nk,J.mid,J.P,lo[1],lo[2]];
-    let ln="M"+P2(pts[0]); for(let i=0;i<5;i++){ const a=pts[i-1]||pts[i],q=pts[i],e=pts[i+1],d=pts[i+2]||e;
-      ln+=" C"+P2([q[0]+(e[0]-a[0])/6,q[1]+(e[1]-a[1])/6])+" "+P2([e[0]-(d[0]-q[0])/6,e[1]-(d[1]-q[1])/6])+" "+P2(e); }
-    const fx=[J.lA[2][0],J.lB[2][0],J.P[0]], cx=(Math.min(...fx)+Math.max(...fx))/2, w=(Math.max(...fx)-Math.min(...fx))/2+17, seat=J.P[1]+12;
-    const svg='<ellipse cx="'+n1(cx)+'" cy="209" rx="'+n1(w)+'" ry="4.5" fill="var(--ink)" opacity=".12"/>'+
-      (r.stool?'<path d="M'+n1(J.P[0]-20)+" "+n1(seat)+"h34v5h-34z M"+n1(J.P[0]-17)+" "+n1(seat+5)+"h4V208h-4z M"+n1(J.P[0]+7)+" "+n1(seat+5)+'h4V208h-4z" fill="#b9b2a8"/>':"")+
-      (beh?aA:"")+(front?"":aB)+leg(J.lB,J.fB,cL)+leg(J.lA,J.fA,cL)+trunk+line(ln,"var(--act)",1.8,.75)+(over(r.a)||over(r.b)?head:"")+(front?aB:"")+(beh?"":aA)+(over(r.a)||over(r.b)?"":head);
-    return '<svg viewBox="12 -8 176 224" role="img" aria-label="'+esc(t("act.pv"))+'"><defs>'+defs.join("")+"</defs>"+svg+"</svg>";
-  }
-  function head(sel){ const r=actRig(sel);
-    return '<svg viewBox="-22 -22 44 44" aria-hidden="true"><g transform="rotate('+n1(r.roll*.6)+')"><circle r="20" fill="none" stroke="var(--ink)" stroke-width="1.45"/>'+
-      '<g transform="scale(1.12) translate(0 -.8)">'+emo(r,"var(--ink)",1.35,"var(--bg)")+"</g></g></svg>"; }
+
+  const INK="#17151c",NAVY="#3b4663",NAVY2="#313b55",PINK="#cba5b5",SKIN="#e7ae8c",SKD="#cf8f6d",HAIR="#46331f",HAIR2="#35251a",LW=1.25;
+  const st=(d,c,w,x)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+(x||"")+'/>', fl=(d,c,x)=>'<path d="'+d+'" fill="'+c+'" '+(x||"")+'/>';
+  const shp=(d,c,w)=>fl(d,c,'stroke="'+INK+'" stroke-width="'+(w||LW)+'" stroke-linejoin="round" stroke-linecap="round"'), pts=a=>"M"+a.map(P2).join(" L"), J2=a=>a.map(P2).join(" ");
+  const at=(p,a)=>(x,y)=>[p[0]+Math.cos(a*D)*x+Math.sin(a*D)*y,p[1]+Math.sin(a*D)*x-Math.cos(a*D)*y];
+
+  /* 팔다리 조각: 세 관절을 지나는 휘는 관. ws = 시작, 관절, 끝의 반폭 */
+  function limb(a,b,c,ws){
+    const q1=mix(b,a,.3),q2=mix(b,c,.3),L=[]; for(let i=0;i<8;i++) L.push(mix(a,q1,i/8)); const sharp=((a[0]-b[0])*(c[0]-b[0])+(a[1]-b[1])*(c[1]-b[1]))/len(a,b)/len(c,b)>-.1; for(let i=0;i<24;i++){ const t=i/24; L.push(mix(mix(q1,b,t),mix(b,q2,t),t)); } for(let i=0;i<=8;i++) L.push(mix(q2,c,i/8));
+    const n=L.length-1, N=L.map((p,i)=>{ const u=L[Math.max(0,i-1)],v=L[Math.min(n,i+1)],l=len(u,v); return [-(v[1]-u[1])/l,(v[0]-u[0])/l]; }), hw=i=>{ const t=i/n; return t<.5?ws[0]+(ws[1]-ws[0])*t*2:ws[1]+(ws[2]-ws[1])*(t*2-1); };
+    const side=(f,t0,t1)=>L.map((p,i)=>[p[0]+N[i][0]*hw(i)*f,p[1]+N[i][1]*hw(i)*f]).slice(Math.round((t0||0)*n),Math.round((t1===undefined?1:t1)*n)+1);
+    return {side,sharp,fill:c0=>fl(pts(side(1).concat(side(-1).reverse()))+"Z",c0)+'<circle cx="'+n1(a[0])+'" cy="'+n1(a[1])+'" r="'+ws[0]+'" fill="'+c0+'"/>'}; }
+  const cuff=(p,q,w,h)=>{ const l=len(p,q),u=[(q[0]-p[0])/l,(q[1]-p[1])/l],g=(x,y)=>[q[0]+u[0]*x-u[1]*y,q[1]+u[1]*x+u[0]*y];
+    return shp("M"+P2(g(-h/2,-w*1.08))+" Q"+P2(g(-h/2-1,0))+" "+P2(g(-h/2,w*1.08))+" Q"+P2(g(0,w*1.2))+" "+P2(g(h/2,w*.92))+" Q"+P2(g(h/2+1,0))+" "+P2(g(h/2,-w*.92))+" Q"+P2(g(0,-w*1.2))+" "+P2(g(-h/2,-w*1.08))+"Z",NAVY2,1.1); };
+
+  /* 손 조각: 편 손, 흔드는 손, 주먹, 가리키는 손, 엄지 */
+  const KIND={rest:"hang",hang:"hang",stiff:"fist",high:"fist",fists:"fist",wind:"fist",back:"fist",hem:"fist",clasp:"fist",cross:"flat",self:"flat",hip:"flat",wave:"wide",vup:"wide",palm:"wide",out:"wide",reach:"wide",point:"point",thumb:"thumb",chin:"point2",mouth:"flat",cheek:"flat",nape:"flat",skull:"flat",knees:"flat",pocket:"none",behind:"fist"};
+  function hand(a,n,s){
+    const k=KIND[n]||"hang"; if(k==="none") return "";
+    const e=a[1],h=a[2]; let u=[(h[0]-e[0])/len(e,h),(h[1]-e[1])/len(e,h)];
+    if(n==="hip"){ const q=[-s*.86,.5]; u=q; } if(n==="cheek") u=[-s*.12,-.99]; if(n==="cross"||n==="self") u=[u[0]*.96,u[1]*.6]; if(n==="nape"||n==="skull") u=[-s*.8,-.6]; if(n==="clasp") u=[-s*.35,-.94];
+    const m=Math.abs(u[1])>.55?s*(u[1]>0?1:-1):u[0]>0?-1:1, g=(x,y)=>[h[0]+u[0]*x-u[1]*y*m,h[1]+u[1]*x+u[0]*y*m], cap=(p,w)=>{ const d=p.length===3?"M"+P2(p[0])+" Q"+P2(p[1])+" "+P2(p[2]):"M"+J2(p).replace(/^(\S+ \S+) /,"$1 L"); return st(d,INK,w+1.9)+st(d,SKIN,w); };
+    if(k==="fist"||k==="thumb"){
+      const o=(k==="thumb"?cap([[h[0]+u[0]*4,h[1]+u[1]*4-2],[h[0]+u[0]*4.4-s*.6,h[1]+u[1]*4-7],[h[0]+u[0]*4-s*.2,h[1]+u[1]*4-10.5]],3.1):"");
+      return o+shp("M"+P2(g(-1,-3.4))+" C"+J2([g(2,-5.6),g(8.6,-6),g(9.6,-3)])+" C"+J2([g(10.6,0),g(10.2,3.4),g(8.6,4.6)])+" C"+J2([g(5.5,6),g(1,5),g(-1,3.4)])+"Z",SKIN,1.1)+
+        [-2.2,.2,2.6].map(y=>st("M"+P2(g(9.4,y))+" L"+P2(g(6.4,y)),INK,.7)).join("")+(k==="fist"?st("M"+P2(g(3,4.4))+" Q"+P2(g(6.4,4.2))+" "+P2(g(7,1.4)),INK,.8):""); }
+    const palm="M"+P2(g(-1.5,-3))+" C"+J2([g(1,-4.6),g(4,-5),g(6.4,-4.4)])+" L"+P2(g(6.8,3.6))+" C"+J2([g(4,4.8),g(1,4.4),g(-1.5,3)])+"Z";
+    const F={hang:[[-3.3,10.4,-2.4],[-1.1,11.8,-.6],[1.1,11.6,1.2],[3,10.2,2.4]],flat:[[-3.3,11,-3.4],[-1.1,12.6,-1.2],[1.1,12.6,1.1],[3.1,11.4,3.2]],wide:[[-3.4,11,-6.6],[-1.2,13.4,-2.4],[1.1,13.6,1.9],[3.1,12.2,6]],point:[[-3.2,7.6,-3],[-1.1,8,-1],[1,8,1],[3,14.5,3.2]],point2:[[-3.2,7.6,-3],[-1.1,8,-1],[1,8,1],[3,13,3]]}[k];
+    const T={hang:[[2,3.6],[5,5.6],[7.6,4.6]],flat:[[2,3.4],[4.6,6],[8,6.4]],wide:[[1.4,3],[4,7],[7.2,8.6]],point:[[2,3.4],[5,5],[7,2.6]],point2:[[2,3.4],[5,6],[8,6.6]]}[k].map(p=>g(p[0],p[1]));
+    return cap(T,2.7)+shp(palm,SKIN,1.1)+F.map(f=>cap([g(5,f[0]),g(f[1],f[2])],2.35)).join("")+fl("M"+P2(g(0,-2.8))+" L"+P2(g(5.6,-4))+" L"+P2(g(5.9,3.4))+" L"+P2(g(0,2.8))+"Z",SKIN)+(k==="point"||k==="point2"?"":cap(T,2.7).replace(INK,"none"))+fl("M"+P2(g(.5,-2))+" L"+P2(g(4.4,-2.4))+" L"+P2(g(4.6,3))+" L"+P2(g(.6,3))+"Z",SKIN); }
+  /* 팔 = 손 + 소매 + 줄무늬 + 시보리. 어깨 쪽 선은 비워 몸통과 이어 보이게 합니다 */
+  const arm=(a,n,s)=>{ const w=mix(a[1],a[2],.88),t=limb(a[0],a[1],w,[7.4,6.6,5.2]);
+    return hand(a,n,s)+t.fill(NAVY)+st(pts(t.side(-s*.72,.02,.97)),PINK,1.25)+st(pts(t.side(-s*.42,.02,.97)),PINK,1.25)+st(pts(t.side(-s,0,1)),INK,LW)+st(pts(t.side(s,.2,1)),INK,LW)+
+      (t.sharp?"":'<path d="'+pts(t.side(s*.9,.48,.54))+" L"+P2(t.side(s*.35,.54,.54)[0])+'" fill="none" stroke="'+INK+'" stroke-width=".7" stroke-linecap="round" opacity=".7"/>')+cuff(a[1],mix(a[1],a[2],.92),4.7,5); };
+  function shoe(l,f){ const p=l[2],C=Math.cos(f.a*D),S=Math.sin(f.a*D),g=(x,y)=>[p[0]+f.d*(x*C-y*S),p[1]+x*S+y*C],B="M"+P2(g(-5.6,-3.6))+" C"+J2([g(-7.6,0),g(-8.4,4),g(-7.6,8.2)])+" L"+P2(g(15.5,8.2))+" C"+J2([g(18.6,8),g(18.4,3.4),g(14,1.8)])+" C"+J2([g(10,.4),g(7.4,-2),g(5.6,-4.6)])+" Q"+P2(g(0,-2.6))+" "+P2(g(-5.6,-3.6))+"Z",id="sh"+(++uid);
+    return st("M"+P2(g(0,-8))+" L"+P2(g(0,-1)),INK,9.6)+st("M"+P2(g(0,-8))+" L"+P2(g(0,-1)),SKIN,7.4)+'<clipPath id="'+id+'"><path d="'+B+'"/></clipPath>'+fl(B,"#e9e1e3")+'<g clip-path="url(#'+id+')">'+
+      fl("M"+J2([g(-9,-4),g(-4,-4)]).replace(/^(\S+ \S+) /,"$1 L")+" L"+P2(g(-2.4,5))+" L"+P2(g(-9,5))+"Z",NAVY)+fl("M"+P2(g(10.4,9))+" Q"+P2(g(9.4,3.4))+" "+P2(g(13,.6))+" L"+P2(g(20,1))+" L"+P2(g(20,9))+"Z",NAVY)+
+      fl("M"+P2(g(-1,5.4))+" L"+P2(g(1.6,-.6))+" L"+P2(g(5.4,1.2))+" L"+P2(g(7.6,5.4))+"Z","#e3b7c1")+st("M"+P2(g(-9,6.9))+" L"+P2(g(20,6.9)),"#f7f3f1",2.4)+"</g>"+
+      [[3.4,-2],[5.8,-.2],[8.2,1.4]].map(q=>st("M"+P2(g(q[0],q[1]-1.4))+" L"+P2(g(q[0]-1.8,q[1]+1.4)),NAVY2,1)).join("")+st("M"+P2(g(-7.7,5.6))+" L"+P2(g(17,5.6)),INK,.6)+st(B,INK,LW); }
+  const leg=(l,f,s)=>{ const w=mix(l[1],l[2],.84),t=limb(l[0],l[1],w,[10.6,9,7]);
+    return shoe(l,f)+cuff(l[1],mix(l[1],l[2],.88),5.4,5.4)+t.fill(NAVY)+st(pts(t.side(-s*.78,0,1)),PINK,1.25)+st(pts(t.side(-s*.54,0,1)),PINK,1.25)+st(pts(t.side(-s,0,1).concat(t.side(s,.24,1).reverse())),INK,LW)+
+      st(pts(t.side(s*.95,.5,.54).concat(t.side(s*.4,.55,.55))),INK,.7,'opacity=".7"'); };
+  const pelvis=J=>{ const p=at(J.P,J.t1*.8); return fl("M"+P2(p(-19,4))+" L"+P2(p(19,4))+" L"+P2(p(18.6,-6))+" Q"+P2(p(9,-17))+" "+P2(p(0,-15))+" Q"+P2(p(-9,-17))+" "+P2(p(-18.6,-6))+"Z",NAVY)+st("M"+P2(p(0,-14.6))+" Q"+P2(p(-.4,-11))+" "+P2(p(-3,-9.6)),INK,.9); };
+  function torso(J){ const c=at(J.ch,J.t2+J.r.skew*1.1),m=at(J.mid,(J.t1+J.t2)/2),p=at(J.P,J.t1),k=1-J.r.tw*.45,A=J.SA,B=J.SB,zx=Math.max(-6,Math.min(6,J.r.turn*.6+J.r.tw*9));
+    const top=(S,s)=>[S[0]+(J.nk[0]-S[0])*.05-Math.sin(J.t2*D)*-1*6.6*0,S[1]-7.2];
+    const d="M"+P2(c(-8,4))+" Q"+P2(c(-12*k,2))+" "+P2(top(B,-1))+" L"+P2([B[0]-5,B[1]+2])+" C"+J2([c(-17*k,-12),m(-17*k,2),p(-20,5)])+" L"+P2(p(-19.6,-3))+" Q"+P2(p(0,-5))+" "+P2(p(19.6,-3))+" L"+P2(p(20,5))+" C"+J2([m(17*k,2),c(17*k,-12),[A[0]+5,A[1]+2]])+" L"+P2(top(A,1))+" Q"+P2(c(12*k,2))+" "+P2(c(8,4))+"Z";
+    return shp(d,NAVY)+st("M"+P2(p(-20,3.6))+" Q"+P2(p(0,1.4))+" "+P2(p(20,3.6)),INK,1)+
+      st("M"+P2(c(-8*k,2))+" Q"+P2(c(-10*k,-5))+" "+P2(c(-13.5*k,-9)),INK,.9)+st("M"+P2(c(8*k,2))+" Q"+P2(c(10*k,-5))+" "+P2(c(13.5*k,-9)),INK,.9)+
+      st("M"+P2(p(-9.5,14))+" L"+P2(p(-12.5,8)),INK,1)+st("M"+P2(p(9.5,14))+" L"+P2(p(12.5,8)),INK,1)+
+      st("M"+P2(c(zx*.5,-6))+" C"+J2([m(zx,8),m(zx,-4),p(zx*.8,-3.6)]),INK,2.3)+st("M"+P2(c(zx*.5,-6))+" C"+J2([m(zx,8),m(zx,-4),p(zx*.8,-3.6)]),"#8d93a3",1)+
+      fl("M"+P2(c(-7,7))+" L"+P2(c(7,7))+" L"+P2(c(zx*.5+.4,-8))+"Z",SKIN)+fl("M"+P2(c(-3.6,.6))+" Q"+P2(c(0,-1.6))+" "+P2(c(3.8,.6))+" L"+P2(c(zx*.5+.4,-8))+"Z","#fbf9f4",'stroke="'+INK+'" stroke-width=".7"'); }
+  const collar=J=>{ const c=at(J.ch,J.t2),n=at(J.nk,J.t2),zx=Math.max(-3,Math.min(3,J.r.turn*.3+J.r.tw*4)); return st("M"+P2(n(0,-3))+" L"+P2(mix(J.nk,J.H,.5)),INK,12.4)+st("M"+P2(n(0,-4))+" L"+P2(mix(J.nk,J.H,.5)),SKD,10)+
+    [-1,1].map(s=>shp("M"+P2(c(s*9.6,2))+" Q"+P2(c(s*10.4,7))+" "+P2(c(s*9,11))+" Q"+P2(c(s*6.4,11.4))+" "+P2(c(s*4.8,9.4))+" L"+P2(c(zx+.3*s,-7.6))+" Q"+P2(c(s*5,-3))+" "+P2(c(s*9.6,2))+"Z",NAVY,1.1)).join(""); };
+
+  /* ---- 머리 조각 ---- */
+  const tail=()=>shp("M15 -4 C24 -6 30 3 28.6 13 C28 18 30 23 32.5 26 C29 26.6 27 25.6 25.6 24.4 C25.6 27.4 23.4 29.6 20.4 30.4 C21.4 26 17 20 15.6 14Z",HAIR)+st("M23 1 C26 8 24 16 26 23",HAIR2,1)+st("M19.5 4 C22 12 19.6 18 21.6 25",HAIR2,1);
+  const FACE="M-16.8 -6 C-18.8 10 -11.6 21.4 .4 21.4 C12.6 21.4 19.6 10 17.4 -6 C17 -22 -16 -22 -16.8 -6Z";
+  const ears=()=>shp("M17 -1 C20.4 -3.4 22.4 .6 21.2 4 C20.4 7.4 18 8.8 16.4 7Z",SKIN,1.1)+st("M18 1.4 Q20 1.2 19 4.6",SKD,.9)+shp("M-16.4 -1 C-19.6 -3.4 -21.6 .6 -20.6 4 C-19.8 7.4 -17.4 8.8 -15.8 7Z",SKIN,1.1);
+  const hair=()=>shp("M17 -4 C18.6 4 18.8 9 16.6 14.6 C16 17 15.2 18.6 14.4 20 C18.6 17.4 20.6 9 19.8 -2Z",HAIR,1)+shp("M-16.4 -4 C-18 4 -18.4 9 -16.4 14.6 C-15.8 17 -15 18.6 -14.2 20 C-18.4 17.4 -20.4 9 -19.6 -2Z",HAIR,1)+
+    shp("M-20 1 C-22.6 -4 -21.8 -10 -19.6 -14 C-16 -23 -8.6 -27.4 0 -27.4 C9.6 -27.6 17.4 -22.6 20.2 -13.4 C22 -8.4 21.8 -3 20 1.4 C18.4 -1.6 17.8 -4 16.6 -6.6 C14.6 -11.4 12.2 -14 9.4 -16.2 C5 -17.4 0 -17 -3.2 -15.4 C-7.6 -11 -10.4 -5.6 -15 -3 C-17.4 -1.6 -19 -.6 -20 1Z",HAIR)+
+    st("M9.4 -16.2 C7 -20 2 -21.6 -3 -20.4 C-9.6 -19 -14.4 -14 -16.6 -8",HAIR2,1.1)+st("M9.4 -16.2 C10.8 -19 9 -22.6 5 -24.4",HAIR2,1.1)+st("M11 -17 C15.6 -14.6 18 -10 18.8 -5",HAIR2,1)+st("M-12 -21.4 C-6 -25 0 -25.4 4 -24.6","#6a5138",1.2,'opacity=".7"');
+  function face(r){
+    const g=[],L=(d,w,c,x)=>g.push(st(d,c||INK,w,x)),lim=(v,m)=>Math.max(-m,Math.min(m,v)),tx=lim(r.turn*.45+r.gx*.8,2.6)+.3,ty=lim((r.fy||0)*.35+r.gy*.6,2.2),mk=r.mark||"",A=r.amp>1?1.12:1;
+    if(mk==="pale"){ const id="pl"+(++uid); g.push('<linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8fae" stop-opacity=".85"/><stop offset=".62" stop-color="#8fa6b8" stop-opacity="0"/></linearGradient>'+fl(FACE,"url(#"+id+")")); }
+    if(mk==="red") g.push('<path d="'+FACE+'" fill="#d9442f" opacity=".3"/>');
+    if(mk==="flush"||mk==="red") [-1,1].forEach(s=>{ const x=tx+s*10.4; g.push('<ellipse cx="'+n1(x)+'" cy="'+n1(ty+8.4)+'" rx="4" ry="2.4" fill="#e0605c" opacity=".5"/>'); [-1.7,0,1.7].forEach(q=>L("M"+P2([x+q+.5,ty+7.3])+" l-1 2.2",.6,"#c04646")); });
+    [-1,1].forEach((s,i)=>{ const x=tx+s*7.8,y=ty+1.5; let e=r.eye; if(e==="wink") e=s>0?"smile":"dot"; if(e==="one") e=s>0?"dash":"dot"; if(e==="cry") e="shut";
+      if(e==="shut"){ L("M"+P2([x-4,y+.2])+" Q"+P2([x,y+3.6])+" "+P2([x+4,y+.2]),1.6); L("M"+P2([x+s*3.4,y+1.2])+" l"+s*1.4+" 1.2",1); }
+      else if(e==="smile") L("M"+P2([x-4,y+1.6])+" Q"+P2([x,y-4])+" "+P2([x+4,y+1.6]),1.8);
+      else if(e==="squeeze") L("M"+P2([x+s*3.4,y-2.8])+" L"+P2([x-s*2.8,y])+" L"+P2([x+s*3.4,y+2.8]),1.7);
+      else{ const o={wide:[4.7,4.3,2.1],blank:[4.6,4.2,1.1],half:[.9,2.9,2.7],sleepy:[-.5,2.7,2.6],dash:[1.2,1.5,2.3],spark:[4,3.6,3.3]}[e]||[3.2,3,2.75],W=e==="wide"||e==="blank"?4.3:4.4,T=y-o[0],B=y+o[1],id="ec"+(++uid),px=x+r.gx*1.75-s*.25,py=y+r.gy*1.45+(e==="half"||e==="sleepy"?.8:0);
+        const lid="M"+P2([x-W,y+(s<0?-.1:.9)])+" C"+J2([[x-W*.7,T-.7],[x+W*.7,T-.7],[x+W,y+(s<0?.9:-.1)]]), sh=lid+" C"+J2([[x+W*.65,B+.8],[x-W*.65,B+.8],[x-W,y+(s<0?-.1:.9)]])+"Z";
+        g.push('<clipPath id="'+id+'"><path d="'+sh+'"/></clipPath>'+fl(sh,"#fffdf9",'stroke="'+INK+'" stroke-width=".7"')+'<g clip-path="url(#'+id+')"><circle cx="'+n1(px)+'" cy="'+n1(py)+'" r="'+o[2]+'" fill="#5b4132"'+(o[2]>1.5?' stroke="'+INK+'" stroke-width=".6"':"")+'/><circle cx="'+n1(px)+'" cy="'+n1(py)+'" r="'+n1(o[2]*.55)+'" fill="#120d0d"/><circle cx="'+n1(px-o[2]*.34)+'" cy="'+n1(py-o[2]*.38)+'" r="'+n1(o[2]*(e==="spark"?.36:.26))+'" fill="#fff"/>'+(e==="spark"?'<circle cx="'+n1(px+1.1)+'" cy="'+n1(py+1.2)+'" r=".7" fill="#fff"/>':"")+(r.wet?'<ellipse cx="'+n1(x)+'" cy="'+n1(B)+'" rx="4" ry="1.5" fill="#a9d9f2"/>':"")+"</g>");
+        L(lid,e==="dash"||e==="half"||e==="sleepy"?1.9:1.6); L("M"+P2([x+s*W,y-.1])+" l"+s*1.3+" -1.2",1.2);
+        if(e==="half"||e==="sleepy") L("M"+P2([x-3.4,T-2.2])+" Q"+P2([x,T-3.4])+" "+P2([x+3.4,T-2.2]),.7,SKD); }
+      if(mk==="bags") L("M"+P2([x-3,y+4.8])+" Q"+P2([x,y+6.6])+" "+P2([x+3,y+4.8]),1.3,"#8d6a78",'opacity=".8"');
+      const drop=(a,b,k)=>g.push(fl("M"+P2([a,b])+" q"+n1(-2*k)+" "+n1(3.2*k)+" 0 "+n1(4*k)+" q"+n1(2*k)+" "+n1(-.8*k)+" 0 "+n1(-4*k)+"Z","#8fd0f0",'stroke="#2b6a90" stroke-width=".6"'));
+      if(r.wet) drop(x+s*2.6,y+3.4,1); if(r.joy) drop(x+s*5,y+1.4,1);
+      if(mk==="tears"||r.eye==="cry") g.push(fl("M"+P2([x-1.6,y+2.8])+" L"+P2([x+1.6,y+2.8])+" Q"+P2([x+2.4+s*.6,y+10])+" "+P2([x+1.4+s,y+14.6])+" Q"+P2([x+s,y+16.2])+" "+P2([x-1.4+s,y+14.6])+" Q"+P2([x-1.8,y+9])+" "+P2([x-1.6,y+2.8])+"Z","#a6dcf5",'stroke="#2b6a90" stroke-width=".55" opacity=".92"'));
+      /* 눈썹: 안쪽이 굵고 바깥이 가늘다 */
+      const b=r.br||[0,.6,.6,0],by=y-7.2-(r.eye==="wide"||r.eye==="blank"?1.2:0),l=b[i*2]*.52,q=b[i*2+1]*.52,a=[x-4.6,by-l],e2=[x+4.6,by-q],c=[x,by-(l+q)/2-1.1],hi=s<0?.6:1.25,ho=s<0?1.25:.6;
+      r._bw=(r._bw||"")+fl("M"+P2([a[0],a[1]-hi])+" Q"+P2([c[0],c[1]-1.2])+" "+P2([e2[0],e2[1]-ho])+" L"+P2([e2[0],e2[1]+ho])+" Q"+P2([c[0],c[1]+1.2])+" "+P2([a[0],a[1]+hi])+"Z",HAIR2,'stroke="'+HAIR2+'" stroke-width=".7" stroke-linejoin="round"'); });
+    if(r.br&&r.br[1]<=-4&&r.br[2]<=-4) L("M"+P2([tx-.9,ty-5])+" l.3 2.4 M"+P2([tx+1.3,ty-5])+" l-.3 2.4",.8,SKD);
+    L("M"+P2([tx-1.6,ty+7.6])+" Q"+P2([tx-.2,ty+9])+" "+P2([tx+1.6,ty+7.8]),1,"#a9674a"); if(mk==="wrinkle") L("M"+P2([tx-2.4,ty+5])+" l1.6 -1.2 M"+P2([tx+2.4,ty+5])+" l-1.6 -1.2 M"+P2([tx-1.4,ty+3])+" h2.8",.8,"#a9674a");
+    const mx=tx*.9,my=ty*.7+14.2,p=(x,y)=>P2([mx+x*A,my+y*A]),M=INK,IN="#7d2f33",TG="#dd7f83",lip=(w)=>L("M"+p(-w,4.6)+" Q"+p(0,5.6)+" "+p(w,4.6),.7,"#b9705a"), open=(d,teeth,tongue)=>{ const id="mo"+(++uid); g.push('<clipPath id="'+id+'"><path d="'+d+'"/></clipPath>'+fl(d,IN)+'<g clip-path="url(#'+id+')">'+(tongue?'<ellipse cx="'+n1(mx)+'" cy="'+n1(my+tongue*A)+'" rx="'+n1(3.4*A)+'" ry="2.4" fill="'+TG+'"/>':"")+(teeth?fl(teeth,"#fff"):"")+"</g>"+st(d,M,1.2)); }, m=r.mo;
+    if(m==="arc"){ L("M"+p(-4.6,-r.c*.3)+" Q"+p(0,r.c*.72)+" "+p(4.6,-r.c*.3),1.5); if(r.c>4) L("M"+p(-5.6,-r.c*.3-.7)+" l1.4 .3 M"+p(5.6,-r.c*.3-.7)+" l-1.4 .3",.9); if(Math.abs(r.c)>3) L("M"+p(-1.6,3.6)+" Q"+p(0,4.2)+" "+p(1.6,3.6),.7,"#b9705a"); }
+    else if(m==="crook"){ L("M"+p(-3.6,1)+" Q"+p(1.6,1.8)+" "+p(4.6,-2),1.5); L("M"+p(5.2,-3)+" q.9 1 .2 2.2",.8); }
+    else if(m==="laugh"){ open("M"+p(-6,-2)+" Q"+p(0,-.4)+" "+p(6,-2)+" C"+p(5.4,6.4)+" "+p(-5.4,6.4)+" "+p(-6,-2)+"Z","M"+p(-7,-3)+" L"+p(7,-3)+" L"+p(5.4,.6)+" Q"+p(0,1.8)+" "+p(-5.4,.6)+"Z",4.4); }
+    else if(m==="grin"){ open("M"+p(-6,-1.8)+" Q"+p(0,-.2)+" "+p(6,-1.8)+" C"+p(4.6,4.6)+" "+p(-4.6,4.6)+" "+p(-6,-1.8)+"Z","M"+p(-7,-3)+" h16 v9 h-16Z"); lip(1.8); }
+    else if(m==="grit") g.push('<rect x="'+n1(mx-5)+'" y="'+n1(my-2)+'" width="10" height="4.6" rx="1.5" fill="#fff" stroke="'+INK+'" stroke-width="1.2"/>'+st("M"+P2([mx-5,my+.3])+" h10 M"+P2([mx-2.5,my-1.8])+" v4.2 M"+P2([mx,my-1.8])+" v4.2 M"+P2([mx+2.5,my-1.8])+" v4.2",INK,.6));
+    else if(m==="o"){ const w=1.1+r.c*.5,h=Math.max(1.3,r.c*.95); open("M"+p(-w,.4)+" C"+p(-w,.4-h*1.25)+" "+p(w,.4-h*1.25)+" "+p(w,.4)+" C"+p(w,.4+h*1.25)+" "+p(-w,.4+h*1.25)+" "+p(-w,.4)+"Z","",r.c>3?3.4:0); }
+    else if(m==="yawn") open("M"+p(-3.6,.6)+" C"+p(-3.8,-4.6)+" "+p(3.8,-4.6)+" "+p(3.6,.6)+" C"+p(4,7)+" "+p(-4,7)+" "+p(-3.6,.6)+"Z","M"+p(-3,-5)+" h6 v2.4 h-6Z",5);
+    else if(m==="worry") open("M"+p(-3.4,-1.8)+" Q"+p(0,-3)+" "+p(3.4,-1.8)+" L"+p(5.2,2.4)+" Q"+p(0,.9+1.8)+" "+p(-5.2,2.4)+"Z","M"+p(-5,-4)+" h10 v2.8 h-10Z",2.8);
+    else if(m==="scream") open("M"+p(-4.4,-2.4)+" Q"+p(0,-4)+" "+p(4.4,-2.4)+" C"+p(6.6,3)+" "+p(5.4,5.4)+" "+p(0,5.4)+" C"+p(-5.4,5.4)+" "+p(-6.6,3)+" "+p(-4.4,-2.4)+"Z","M"+p(-6,-5)+" h12 v3.6 h-12Z",4.6);
+    else if(m==="wavy") L("M"+p(-5,.6)+" q1.3 -2.2 2.5 0 t2.5 0 t2.5 0 t2.5 0",1.5);
+    else if(m==="pout"){ g.push(fl("M"+p(-2.6,.4)+" Q"+p(-1.3,-1.8)+" "+p(0,-.7)+" Q"+p(1.3,-1.8)+" "+p(2.6,.4)+" Q"+p(0,3.4)+" "+p(-2.6,.4)+"Z","#d5786f",'stroke="'+INK+'" stroke-width=".9"')); L("M"+p(-2.2,.4)+" Q"+p(0,1)+" "+p(2.2,.4),.7); }
+    else if(m==="bite"){ L("M"+p(-4.2,-.6)+" Q"+p(0,.8)+" "+p(4.2,-.8),1.5); g.push(fl("M"+p(-2.2,.1)+" h4.2 v1.9 h-4.2Z","#fff",'stroke="'+INK+'" stroke-width=".7"')); L("M"+p(-3,2.6)+" Q"+p(0,3.8)+" "+p(3,2.6),.9,"#b9705a"); }
+    else if(m==="tongue"){ g.push(fl("M"+p(-.4,.4)+" L"+p(3.8,0)+" L"+p(3.8,3.2)+" Q"+p(1.7,6.8)+" "+p(-.4,3.4)+"Z",TG,'stroke="'+INK+'" stroke-width="1"')); L("M"+p(-5,-1)+" Q"+p(0,1.6)+" "+p(5,-1),1.5); L("M"+p(1.7,1.4)+" v2",.6); }
+    else L("M"+p(m==="press"?-3:-3.4,.3)+" Q"+p(0,m==="press"?0:1)+" "+p(m==="press"?3:3.4,.3),m==="press"?2.2:1.5);
+    if(m==="press") L("M"+p(-4,-.7)+" v1.8 M"+p(4,-.7)+" v1.8",.8);
+    const D1=(x,y,k)=>shp("M"+P2([x,y])+" c"+n1(-3*k)+" "+n1(4.4*k)+" "+n1(-2*k)+" "+n1(6.4*k)+" 0 "+n1(6.4*k)+" c"+n1(2*k)+" 0 "+n1(3*k)+" "+n1(-2*k)+" 0 "+n1(-6.4*k)+"Z","#8fd0f0",.8);
+    const fx=(mk==="sweat"||mk==="pale"?D1(14.4,-13,1.05)+D1(25,-19,.8):"")+(mk==="vein"||mk==="red"?st("M12 -14.6 q2.4 .4 2.4 -2.4 M20 -14.6 q-2.4 .4 -2.4 -2.4 M12 -11.4 q2.4 -.4 2.4 2.4 M20 -11.4 q-2.4 -.4 -2.4 2.4","#d63a34",1.6):"");
+    const bw=r._bw; delete r._bw; return [g.join(""),bw+fx]; }
+  const headIn=r=>{ const f=face(r); return ears()+shp(FACE,SKIN)+f[0]+hair()+f[1]; };
+  function body(sel){ const J=skel(sel),r=J.r,over=n=>["chin","mouth","cheek","clasp"].includes(n),back=n=>["behind","back","wind"].includes(n),late=n=>["skull"].includes(n);
+    const T='<g transform="translate('+P2(J.H)+') rotate('+n1(J.ha)+')">', aA=arm(J.aA,r.a,1), aB=arm(J.aB,r.b,-1), hb=n=>n==="nape", put=(n,a,z)=>(back(n)||hb(n)&&false?0:over(n)||late(n)?2:1)===z?a:"";
+    const fx=[J.lA[2][0],J.lB[2][0],J.P[0]],cx=(Math.min(...fx)+Math.max(...fx))/2,w=(Math.max(...fx)-Math.min(...fx))/2+20,seat=J.P[1]+13;
+    const lo=J.lB[2][1]>J.lA[2][1]+3||J.t1>=8||r.hip<0?J.lB:J.t1<=-6?J.lA:J.lB, q0=[J.nk,J.mid,J.P,lo[1],lo[2]];
+    let ln="M"+P2(q0[0]); for(let i=0;i<4;i++){ const a=q0[i-1]||q0[i],q=q0[i],e=q0[i+1],d=q0[i+2]||e; ln+=" C"+P2([q[0]+(e[0]-a[0])/6,q[1]+(e[1]-a[1])/6])+" "+P2([e[0]-(d[0]-q[0])/6,e[1]-(d[1]-q[1])/6])+" "+P2(e); }
+    return '<svg viewBox="8 -2 184 218" role="img" aria-label="'+esc(t("act.pv"))+'"><ellipse cx="'+n1(cx)+'" cy="208.5" rx="'+n1(w)+'" ry="4.6" fill="#4a4030" opacity=".16"/>'+(r.stool?shp("M"+n1(J.P[0]-22)+" "+n1(seat)+"h40v5h-40z M"+n1(J.P[0]-18)+" "+n1(seat+5)+"h4V208h-4z M"+n1(J.P[0]+10)+" "+n1(seat+5)+'h4V208h-4z',"#c9b08c",1):"")+
+      T+tail()+"</g>"+put(r.b,aB,0)+put(r.a,aA,0)+leg(J.lB,J.fB,-1)+leg(J.lA,J.fA,1)+(r.knee?"":pelvis(J))+torso(J)+collar(J)+put(r.b,aB,1)+put(r.a,aA,1)+(actLn?st(ln,"var(--act)",2,'stroke-dasharray="4.5 4"'):"")+T+headIn(r)+"</g>"+put(r.b,aB,2)+put(r.a,aA,2)+"</svg>"; }
+  const head=sel=>{ const r=actRig(sel); return '<svg viewBox="-27 -31 62 64" aria-hidden="true">'+tail()+headIn(r)+"</svg>"; };
   return {body,head};
 })();
 
@@ -2613,6 +2823,7 @@ function actPaint(){
     sel.disabled=own.disabled=!!off; note.textContent=off?t(off):""; w.classList.toggle("set",!off&&!!sel.value); });
   $$("#actPre .chip").forEach((b,i)=>b.setAttribute("aria-pressed",String(
     Object.keys(ACT_PRE[i][2]).every(k=>s.cur[k]===ACT_PRE[i][2][k]))));
+  $$("#actFaces button").forEach((b,i)=>b.setAttribute("aria-pressed",String(FACE_K().every(k=>(s.cur[k]||"")===(ACT_FACE[i][2][k]||"")))));
   if(document.activeElement!==$("#actName")) $("#actName").value=s.name;
   /* 담은 조합까지 모두 전송되므로 몇 장이 나가는지 버튼에 적습니다 */
   const n=actItems().length; $("#btnActBatch").textContent=n>1?t("act.genN").replace("#",n):t("act.gen");
@@ -2622,8 +2833,9 @@ function actPaint(){
 function actChange(s){ lsSet(LS_ACT,s); actPaint(); secRender("act",true); trSchedule(); }
 function actBuild(){
   const host=$("#actList"); if(!host) return;
-  $("#actPre").innerHTML=ACT_PRE.map((p,i)=>'<button type="button" class="chip" data-apre="'+i+'">'+esc(p[LI()])+"</button>").join("");
-  host.innerHTML=ACT_G.map(g=>'<div class="optgrp">'+esc(gl(g.slice(1)))+'</div>'+ACT.filter(p=>p.g===g[0]).map(p=>
+  const chip=(p,i)=>'<button type="button" class="chip" data-apre="'+i+'">'+esc(p[LI()])+(p[3]?" <small>"+esc([...new Set(p[3])].map(e=>ACT_EMO[e][LI()]).join("+"))+(p[3][0]===p[3][1]?" ×2":"")+"</small>":"")+"</button>";
+  $("#actPre").innerHTML=[["act.preA",p=>!p[3]&&!p[4]],["act.preB",p=>p[3]],["act.preC",p=>p[4]]].map(g=>'<div class="actGrp"><b>'+esc(t(g[0]))+'</b><div class="chips">'+ACT_PRE.map((p,i)=>g[1](p)?chip(p,i):"").join("")+"</div></div>").join("");
+  host.innerHTML=ACT_G.map(g=>'<div class="optgrp">'+esc(gl(g.slice(1)))+'</div>'+(g[0]==="face"?'<div class="actFaces"><b>'+esc(t("act.faces"))+'</b><div id="actFaces">'+ACT_FACE.map((f,i)=>'<button type="button" data-aface="'+i+'">'+ACTV.head(f[2])+"<span>"+esc(f[LI()])+"</span></button>").join("")+"</div></div>":"")+ACT.filter(p=>p.g===g[0]).map(p=>
     '<div class="actP" id="actP_'+p.k+'"><label class="f"><span class="lb">'+esc(p.l[LI()])+'</span><select data-ak="'+p.k+'">'+
       '<option value="">'+esc(t("opt.none"))+"</option>"+p.o.map(o=>'<option value="'+o[0]+'">'+esc(o[lang==="en"?3:2])+"</option>").join("")+
       '<option value="__custom__">'+esc(t("opt.custom"))+'</option></select></label>'+
@@ -2631,6 +2843,9 @@ function actBuild(){
   $("#actName").placeholder=t("act.namePh");
   actPaint();
 }
+/* 시작점을 눌러도 학생이 직접 쓴 부위는 지우지 않습니다 */
+function actKeep(cur,pre){ const own={}; Object.keys(cur).forEach(k=>{ if(actTxt(cur,k)) own[k]=cur[k]; });
+  if(Object.keys(own).length) say(t("act.kept")); return Object.assign({},pre,own); }
 function actInit(){
   if(!$("#actList")) return;
   $("#actList").addEventListener("change",e=>{ const k=e.target.dataset.ak; if(!k) return;
@@ -2641,7 +2856,11 @@ function actInit(){
     const s=actSt(); TR.miss.delete(actTxt(s.cur,k));           // 쓰다 만 말은 번역하지 않습니다
     s.cur[k]={c:e.target.value}; actChange(s); });
   $("#actPre").addEventListener("click",e=>{ const b=e.target.closest("[data-apre]"); if(!b) return;
-    const p=ACT_PRE[+b.dataset.apre], s=actSt(); s.cur=Object.assign({},p[2]); s.name=""; actChange(s); });
+    const p=ACT_PRE[+b.dataset.apre], s=actSt(); s.cur=actKeep(s.cur,p[2]); s.name=""; actChange(s); });
+  $("#actList").addEventListener("click",e=>{ const b=e.target.closest("[data-aface]"); if(!b) return;
+    const s=actSt(); const f=FACE_K(), rest={}; Object.keys(s.cur).forEach(k=>{ if(f.indexOf(k)<0) rest[k]=s.cur[k]; });
+    s.cur=Object.assign(rest,actKeep(Object.fromEntries(f.filter(k=>s.cur[k]).map(k=>[k,s.cur[k]])),ACT_FACE[+b.dataset.aface][2])); actChange(s); });
+  $("#actLn").addEventListener("change",e=>{ actLn=e.target.checked; actPaint(); });
   $("#actName").addEventListener("input",()=>{ const s=actSt(); s.name=$("#actName").value.trim(); actChange(s); });
   $("#btnActAdd").onclick=()=>{ const s=actSt();
     if(!actUsed(s.cur).length){ say(t("act.empty"),{err:true}); return; }
@@ -2679,7 +2898,7 @@ function aiGoRows(){
       b.type="button"; b.className="btn sm";
       b.textContent=a.t[LI()]; b.title=t("ai.tip");
       b.addEventListener("click",()=>{
-        if((btn.id==="btnCopy1"&&trPending())||secWaiting((btn.id.match(/^btn(View|Expr|Pose|Act|Sil|Cos)Copy$/)||["",""])[1].toLowerCase())){ say(t("tl.wait"),{err:true}); return; }
+        if((btn.id==="btnCopy1"&&trPending())||secWaiting((btn.id.match(/^btn(View|Expr|Pose|Act|Sil|Cos|Ref)Copy$/)||["",btn.id==="btnCopy2"?"fix":""])[1].toLowerCase())){ say(t("tl.wait"),{err:true}); return; }
         try{ btn.click(); }catch(e){}
         window.open(a.u,"_blank","noopener");
       });
@@ -2882,43 +3101,61 @@ function shapeKo(){
   return b.join(", ");
 }
 function pSil(p,ko){ return [["이 캐릭터의 바깥 형태를 그대로 유지합니다: "+shapeKo()+".","Keep this character's exact outer shape — "+shapeKeep()+"."],[ko,p],NEG2()]; }
-function pCos(p,ko){
+/* 날씨는 옷만 바뀌는 일이 아닙니다 — 머리와 자세가 함께 움직여도 된다고 적어 지시가 어긋나지 않게 합니다 */
+const isWeather=p=>[4,6,7,8,9].some(i=>COSTUMES[0][2][i][0]===p);
+function pCos(p,ko,it){
+  /* 직접 쓴 계절·날씨는 옷차림일 수도 날씨일 수도 있어 둘 다 허용합니다 */
+  const own=!!(it&&it.id==="cosSeasonFree");
+  if(own||isWeather(p)) return [KEEP(),own?["바뀌는 것은 계절과 날씨뿐입니다: "+ko+".","The ONLY thing that changes is the season or weather: "+p+"."]:["바뀌는 것은 날씨와 그 영향뿐입니다: "+ko+".","The ONLY thing that changes is the weather and what it does to the character: "+p+"."],
+    own?["옷은 같은 디자인을 바탕으로 합니다. 이 계절과 날씨에 맞는 겉옷과 소매, 그리고 젖거나 날리거나 움츠러드는 부분만 달라집니다.","The outfit keeps the same design. Only the layers and sleeves that suit this season, and what this weather would naturally wet, blow, loosen or tense, may shift."]:["옷은 같은 옷입니다. 이 날씨 때문에 젖거나 날리거나 움츠러드는 부분만 달라집니다.","The outfit is still the same outfit. Only what this weather would naturally wet, blow, loosen or tense may shift."],
+    ["그 밖에는 모두 같습니다: 얼굴, 머리 색과 길이, 비율, 화면 구도, 단색 배경."+styleKo(),
+     "Everything else still holds — same face, same hair colour and length, same proportions, same framing, same plain background"+styleTail()+"."],
+    ["고정 소품이 계속 보여야 합니다.","The signature prop must still be visible."],NEG2()];
   // "유지할 것"에 의상이 들어 있어도 모순되지 않도록, 바뀌는 것이 옷이라는 점을 명시적으로 덮어씁니다
   return [KEEP(),["바뀌는 것은 옷차림뿐입니다: "+ko+".","The ONLY thing that changes is the clothing: "+p+"."],
     ["그 밖에는 모두 같습니다: 얼굴, 머리, 비율, 화면 구도, 포즈, 단색 배경, 조명."+styleKo(),
      "Everything else still holds — same face, same hair, same proportions, same framing, same pose, same plain background, same lighting"+styleTail()+"."],
     ["고정 소품이 계속 보여야 합니다.","The signature prop must still be visible."],NEG2()]; }
 
+/* 수정 · 되돌리기 — b: 학생이 채울 빈칸 [국문, 영문, 예], x: 빈칸 값 [국문, 영문]을 받아 [국문 줄, 영문 문장]을 돌려줍니다 */
 const FIXTEXT={
- generic:()=>"The "+BR("무엇이 바뀌었는지","what changed")+" changed. Restore it to match the reference image exactly. Keep everything else as it is now.",
- only:()=>"Only change "+BR("바꿀 것 하나","the one thing to change")+". "+KEEP_ALL,
- face:()=>"The face is not the same person any more. Go back to the reference image: same eye shape and spacing, same nose, same jaw line, same face length. "+KEEP_ALL,
- hair:()=>"The hair changed. Restore the exact hair from the reference image — same length, same shape, same colour, same parting. "+KEEP_ALL,
- colour:()=>{ const c=cardEn(); return "The costume colour changed. Go back to the exact colour from the reference image"+(c.top?" ("+c.top+")":"")+". "+KEEP_ALL; },
- prop:()=>{ const c=cardEn(); return "The character is missing "+(c.prop||""+BR("고정 소품","the signature prop")+"")+". Add it back exactly as in the reference image, clearly visible and in the same place. "+KEEP_ALL; },
- age:()=>"The character reads as the wrong age. Go back to the reference image: same head-to-body ratio, same facial proportions, same build. "+KEEP_ALL,
- proportion:()=>"The proportions changed. Restore the reference image's head-to-body ratio, limb length and overall height. "+KEEP_ALL,
- style:()=>"The drawing style drifted. Go back to the reference image's exact rendering"+(pickEn("styleSel")?" ("+pickEn("styleSel")+")":"")+" — same line weight, same colour treatment, same level of detail. "+KEEP_ALL,
- bg:()=>"The background changed. Restore the plain background from the reference image, with nothing else in it. Keep the character exactly as it is now.",
- lightdir:()=>"The light is coming from the wrong direction. The key light must come from "+BR("빛이 오는 방향","the direction")+", exactly as in the reference image. Keep everything else identical.",
- flip:()=>"The image got mirrored. "+BR("기준점 문장","your fixed-reference sentence")+". This is a hard requirement — do not mirror or flip anything. Keep everything else identical.",
- crop:()=>"The frame is cropped wrong. Show "+BR("무엇까지 보여야 하는지 — 예: 머리부터 발끝까지","what must be visible, e.g. the full body from head to feet")+" completely inside the frame, with a small margin. Keep everything else identical.",
- scale:()=>"The character is the wrong size in the frame. Make the character "+BR("더 크게 또는 더 작게","larger or smaller")+" so that "+BR("무엇 기준으로 — 예: 머리부터 발끝까지","e.g. the head to the feet")+" fills the frame properly. Keep everything else identical.",
- hands:()=>"Fix the hands only: natural hands, five fingers, relaxed. Keep the face, costume, props, pose, background and lighting exactly as they are.",
- text:()=>"Remove all text, letters, numbers, watermarks, logos and signatures from the image. Keep everything else identical.",
- extra:()=>"Remove the details that were added but not asked for: "+BR("무엇이 추가됐는지","what was added")+". The character must match the reference image exactly, with nothing extra. Keep everything else identical.",
- messy:()=>"Clean up the line work: even line weight, closed outlines, no stray marks, no double lines. Do not change the design, the pose or the colours.",
- free:()=>"Keep this exact character — "+BR("유지할 것","what to keep")+". Only change "+BR("바꿀 것","what to change")+". Keep everything else identical."
+ generic:{b:[["무엇이 바뀌었는지","what changed","머리 색","the hair colour"]],x:b=>[["바뀐 것: "+b[0][0]+".","This changed: "+b[0][1]+"."],["그 부분을 기준 이미지와 똑같이 되돌립니다.","Restore it to match the reference image exactly."],["나머지는 지금 그대로 둡니다.","Keep everything else as it is now."]]},
+ only:{b:[["바꿀 것 하나","the one thing to change","신발을 빨간색으로","make the shoes red"]],x:b=>[["이것만 바꿉니다: "+b[0][0]+".","Only change this: "+b[0][1]+"."],KEEP_ALL2()]},
+ face:{x:()=>[["얼굴이 다른 사람이 되었습니다.","The face is not the same person any more."],["기준 이미지로 돌아갑니다: 같은 눈 모양과 간격, 같은 코, 같은 턱선, 같은 얼굴 길이.","Go back to the reference image: same eye shape and spacing, same nose, same jaw line, same face length."],KEEP_ALL2()]},
+ hair:{x:()=>[["머리가 바뀌었습니다.","The hair changed."],["기준 이미지의 머리로 되돌립니다: 같은 길이, 모양, 색, 가르마.","Restore the exact hair from the reference image — same length, same shape, same colour, same parting."],KEEP_ALL2()]},
+ colour:{x:()=>{ const c=cardEn(), k=card(); return [["의상 색이 바뀌었습니다.","The costume colour changed."],["기준 이미지의 정확한 색으로 돌아갑니다"+(k.top?" ("+dot(k.top)+")":"")+".","Go back to the exact colour from the reference image"+(c.top?" ("+c.top+")":"")+"."],KEEP_ALL2()]; }},
+ prop:{b:[["고정 소품","the signature prop","왼쪽 손목의 빨간 머리끈","the red hair tie on her left wrist"]],use:()=>card().prop?[[dot(card().prop),dot(cardEn().prop)]]:null,x:b=>[["사라진 소품: "+b[0][0]+".","The character is missing "+b[0][1]+"."],["기준 이미지와 똑같이, 잘 보이게 같은 자리에 되살립니다.","Add it back exactly as in the reference image, clearly visible and in the same place."],KEEP_ALL2()]},
+ age:{x:()=>[["나이가 다르게 보입니다.","The character reads as the wrong age."],["기준 이미지로 돌아갑니다: 같은 머리와 몸의 비율, 같은 얼굴 비율, 같은 체격.","Go back to the reference image: same head-to-body ratio, same facial proportions, same build."],KEEP_ALL2()]},
+ proportion:{x:()=>[["비율이 바뀌었습니다.","The proportions changed."],["기준 이미지의 머리와 몸의 비율, 팔다리 길이, 전체 키로 되돌립니다.","Restore the reference image's head-to-body ratio, limb length and overall height."],KEEP_ALL2()]},
+ style:{x:()=>{ const e=pickEn("styleSel"), k=pickKo("styleSel"); return [["그림체가 달라졌습니다.","The drawing style drifted."],["기준 이미지의 표현으로 돌아갑니다"+(k?" ("+k+")":"")+": 같은 선 굵기, 채색 방식, 디테일 정도.","Go back to the reference image's exact rendering"+(e?" ("+e+")":"")+" — same line weight, same colour treatment, same level of detail."],KEEP_ALL2()]; }},
+ bg:{x:()=>[["배경이 바뀌었습니다.","The background changed."],["기준 이미지의 단색 배경으로 되돌리고, 다른 것은 넣지 않습니다.","Restore the plain background from the reference image, with nothing else in it."],["캐릭터는 지금 그대로 둡니다.","Keep the character exactly as it is now."]]},
+ lightdir:{b:[["빛이 오는 방향","the direction","왼쪽 위","the upper left"]],x:b=>[["빛의 방향이 틀렸습니다.","The light is coming from the wrong direction."],["주광이 기준 이미지처럼 이 방향에서 와야 합니다: "+b[0][0]+".","The key light must come from "+b[0][1]+", exactly as in the reference image."],KEEP_ID()]},
+ flip:{b:[["좌우의 기준이 되는 것","what fixes left and right","가방은 언제나 캐릭터의 오른쪽 어깨에 있다","the bag is always on the character's right shoulder"]],x:b=>[["좌우가 뒤집혔습니다.","The image got mirrored."],["기준: "+b[0][0]+".","Fixed reference: "+b[0][1]+"."],["반드시 지킵니다. 아무것도 뒤집지 않습니다.","This is a hard requirement — do not mirror or flip anything."],KEEP_ID()]},
+ crop:{b:[["어디까지 보여야 하는지","what must be visible","머리부터 발끝까지","the full body from head to feet"]],x:b=>[["화면이 잘못 잘렸습니다.","The frame is cropped wrong."],["약간의 여백을 두고 화면 안에 모두 보여 줍니다: "+b[0][0]+".","Show this completely inside the frame, with a small margin: "+b[0][1]+"."],KEEP_ID()]},
+ scale:{b:[["더 크게 또는 더 작게","larger or smaller","더 크게","larger"],["무엇이 화면을 채워야 하는지","what should fill the frame","머리부터 발끝까지","head to feet"]],x:b=>[["화면 속 인물 크기가 맞지 않습니다.","The character is the wrong size in the frame."],["인물 크기를 바꿉니다: "+b[0][0]+".","Change the size of the character: "+b[0][1]+"."],["화면에 알맞게 채울 것: "+b[1][0]+".","This should fill the frame properly: "+b[1][1]+"."],KEEP_ID()]},
+ hands:{x:()=>[["손만 고칩니다: 자연스러운 손, 다섯 손가락, 힘을 뺀 상태.","Fix the hands only: natural hands, five fingers, relaxed."],["얼굴, 의상, 소품, 포즈, 배경, 조명은 지금 그대로 둡니다.","Keep the face, costume, props, pose, background and lighting exactly as they are."]]},
+ text:{x:()=>[["글자, 숫자, 워터마크, 로고, 서명을 모두 지웁니다.","Remove all text, letters, numbers, watermarks, logos and signatures from the image."],KEEP_ID()]},
+ extra:{b:[["무엇이 추가됐는지","what was added","모자에 달린 배지","a badge on the hat"]],x:b=>[["시키지 않은 디테일을 지웁니다: "+b[0][0]+".","Remove the details that were added but not asked for: "+b[0][1]+"."],["캐릭터가 기준 이미지와 똑같아야 하고, 더해진 것이 없어야 합니다.","The character must match the reference image exactly, with nothing extra."],KEEP_ID()]},
+ messy:{x:()=>[["선을 정리합니다: 고른 굵기, 닫힌 외곽선, 삐져나온 선과 겹선 없음.","Clean up the line work: even line weight, closed outlines, no stray marks, no double lines."],["디자인, 포즈, 색은 바꾸지 않습니다.","Do not change the design, the pose or the colours."]]},
+ free:{b:[["유지할 것","what to keep","얼굴과 옷","the face and the outfit"],["바꿀 것","what to change","고개를 왼쪽으로 돌린다","turn the head to the left"]],x:b=>[["유지할 것: "+b[0][0]+".","Keep this: "+b[0][1]+"."],["이것만 바꿉니다: "+b[1][0]+".","Only change this: "+b[1][1]+"."],KEEP_ID()]}
 };
-/* 수정 지시문 재생성 — 학생이 손대지 않았을 때만 덮어씁니다 */
-let fixLast="";
-function fixApply(force){
-  const ta=$("#editPrompt"); if(!ta) return;
-  if(!force && ta.value && ta.value!==fixLast) return;      // 직접 고친 내용은 지키기
-  const f=FIXTEXT[$("#fixSel").value]; if(!f) return;
-  fixLast="Keep this exact character — "+keepNow()+". "+f();
-  ta.value=fixLast;
+const KEEP_ID=()=>["나머지는 모두 그대로 둡니다.","Keep everything else identical."];
+/* 빈칸 — 채우면 국문과 영문에 함께 들어가고, 비어 있으면 [이름]으로 남아 전송이 막힙니다 */
+const BLANK={fix:{},ref:{}};
+const blankOf=(k,tbl)=>{ const id=$("#"+SECS[k].sel).value, d=tbl[id]; if(!d) return null; return {id,d,v:BLANK[k][id]||(BLANK[k][id]=[])}; };
+const blankFill=o=>(o.d.use&&o.d.use())||(o.d.b||[]).map((b,i)=>{ const x=dot(o.v[i]); return x?[x,dot(enOf(x))]:["["+b[0]+"]","["+b[1]+"]"]; });
+function blankPaint(k){
+  const host=$("#"+k+"Blanks"), o=blankOf(k,SECS[k].tbl); if(!host||!o) return;
+  host.innerHTML=(o.d.use&&o.d.use()?[]:o.d.b||[]).map((b,i)=>'<label class="f"><span class="lb">'+esc(cap(b[LI()]))+'</span><input type="text" data-bk="'+k+'" data-bi="'+i+'" value="'+esc(o.v[i]||"")+'" placeholder="'+esc((lang==="en"?"e.g. ":"예: ")+b[2+LI()])+'"></label>').join("");
 }
+/* 고칠 이미지 — 기준과 다르면 두 장을, 기준 자체를 고치면 한 장만 보냅니다 */
+function fixPaint(){
+  const host=$("#fixPick"); if(!host) return; if(S.fixId&&!shotById(S.fixId)) S.fixId=null;
+  host.innerHTML=S.shots.length?S.shots.slice().reverse().slice(0,24).map(x=>'<button type="button" data-fix="'+x.id+'" aria-pressed="'+(x.id===S.fixId)+'"><img src="'+x.url+'" alt=""><span>'+esc(x.id===S.anchorId?t("g.anchor"):x.file)+"</span></button>").join(""):"<p>"+esc(t("fx.none"))+"</p>";
+}
+const fixSelf=()=>!!S.fixId&&S.fixId===S.anchorId;
+const pFix=()=>{ const o=blankOf("fix",FIXTEXT); if(!o) return [];
+  return (fixSelf()?[]:[["1번은 내 캐릭터의 기준 이미지, 2번은 고칠 이미지입니다.","Image 1 is my character, the reference image. Image 2 is the picture to correct."],["2번을 고쳐서 고친 2번만 돌려줍니다.","Edit image 2 and return only the corrected image 2."]]).concat([KEEP()],o.d.x(blankFill(o))); };
 const SKETCHP={
  style:()=>"Use the drawing in this image as the design reference. Redraw it"+(styleTail()||" in a clean illustration style")+
    ", keeping the same character design — same hair, same costume, same proportions. Full body front view, standing straight, plain light grey background, soft even lighting. "+negS(),
@@ -3022,6 +3259,7 @@ function paintGallery(){
   $("#pickInfo").innerHTML=esc(t("g.pick"))+": <b>"+S.pickIds.length+"</b>";
   $("#sheetCnt").textContent=S.pickIds.length;
   if($("#abCnt")) $("#abCnt").textContent=S.pickIds.length;
+  fixPaint(); if(SECS.fix.rendered!==undefined){ secRender("fix",false); secRender("ref",false); }
   paintAnchorBox(); paintComboBox(); paintOrigin(); paintChecklist();
 }
 function paintAnchorBox(){ const host=$("#refsAnchor"); host.innerHTML="";
@@ -3524,19 +3762,21 @@ function refPrefixA(){
 }
 function refPrefixB(){ return "This image is my location reference. "; }
 const REFBODY={
- costume:()=>"Dress my character in the costume from the reference image — same garments, same colours, same details, same condition. Keep my character's face, hair, body proportions and drawing style exactly as in image 1. This is still the same person, only wearing different clothes. "+negS(),
- pose:()=>"Put my character into the pose from the reference image. Take ONLY the pose and the body angle from the reference — nothing else. Keep my character's face, hair, costume, props and drawing style exactly as in image 1. Full body, the whole pose inside the frame. "+negS(),
- expr:()=>"Give my character the facial expression from the reference image. Take ONLY the expression. Keep my character's face structure, hair, costume, props, framing and drawing style exactly as in image 1. "+negS(),
- hair:()=>"Give my character the hairstyle from the reference image — same length, same shape, same parting. Keep the hair colour and everything else from image 1: same face, same costume, same props, same drawing style. "+negS(),
- prop:()=>"Add the object from the reference image to my character, held or worn naturally and at the right scale. Keep my character exactly as in image 1 — same face, same hair, same costume, same existing props, same drawing style. "+negS(),
- technique:()=>"Redraw image 1 with the rendering of the reference image — same line weight, same colour treatment, same shading, same level of detail. Keep the character design, pose, costume and framing of image 1 completely unchanged. Take only the technique, never the subject. "+negS(),
- palette:()=>"Recolour image 1 using only the colour palette of the reference image. Keep the character design, pose, framing, line work and level of detail of image 1 unchanged. "+negS(),
- light:()=>"Relight my character to match the lighting in the reference image — same direction, same intensity, same colour temperature, same shadow softness. Keep the character design, pose, costume and framing of image 1 unchanged. "+negS(),
- grain:()=>"Match the surface texture of image 1 to the reference image — same grain, same paper or film texture, same edge softness. Keep the character design, colours, pose and framing of image 1 unchanged. "+negS(),
- lineup:()=>"Show both characters standing side by side in one image, full body, facing the camera, on a plain light grey background with a soft contact shadow under each. Keep each character exactly as drawn in their own image — same face, same hair, same costume, same props, same proportions. Their relative heights must be accurate and both must be drawn in the same style. "+negS(),
- twoshot:()=>"Put both characters into one scene together: "+BR("둘이 무엇을 하고 있는지","what the two of them are doing")+". Keep each character exactly as drawn in their own image — same face, same hair, same costume, same props. Both drawn in the same style, lit by the same light, standing on the same ground. "+negS(),
- free:()=>"The reference image is "+BR("참조가 무엇인지","what the reference is")+". Take only "+BR("가져올 것","what to take from it")+" from the reference. Keep everything else in image 1 exactly as it is."
+ costume:{x:()=>[["참조 이미지의 의상을 내 캐릭터에게 입힙니다: 같은 옷, 색, 디테일, 상태.","Dress my character in the costume from the reference image — same garments, same colours, same details, same condition."],["얼굴, 머리, 몸의 비율, 그림체는 1번과 똑같이 둡니다.","Keep my character's face, hair, body proportions and drawing style exactly as in image 1."],["옷만 다른 같은 인물입니다.","This is still the same person, only wearing different clothes."],NEG2()]},
+ pose:{x:()=>[["내 캐릭터를 참조 이미지의 포즈로 바꿉니다.","Put my character into the pose from the reference image."],["참조에서는 포즈와 몸의 각도만 가져옵니다.","Take ONLY the pose and the body angle from the reference — nothing else."],["얼굴, 머리, 의상, 소품, 그림체는 1번과 똑같이 둡니다.","Keep my character's face, hair, costume, props and drawing style exactly as in image 1."],FULL2(),NEG2()]},
+ expr:{x:()=>[["내 캐릭터에게 참조 이미지의 표정을 줍니다.","Give my character the facial expression from the reference image."],["표정만 가져옵니다.","Take ONLY the expression."],["얼굴 구조, 머리, 의상, 소품, 화면 구도, 그림체는 1번과 똑같이 둡니다.","Keep my character's face structure, hair, costume, props, framing and drawing style exactly as in image 1."],NEG2()]},
+ hair:{x:()=>[["내 캐릭터에게 참조 이미지의 머리 모양을 줍니다: 같은 길이, 모양, 가르마.","Give my character the hairstyle from the reference image — same length, same shape, same parting."],["머리 색과 나머지는 1번을 따릅니다: 같은 얼굴, 의상, 소품, 그림체.","Keep the hair colour and everything else from image 1: same face, same costume, same props, same drawing style."],NEG2()]},
+ prop:{x:()=>[["참조 이미지의 물건을 내 캐릭터가 알맞은 크기로 자연스럽게 들거나 걸치게 합니다.","Add the object from the reference image to my character, held or worn naturally and at the right scale."],["캐릭터는 1번과 똑같이 둡니다: 같은 얼굴, 머리, 의상, 원래 소품, 그림체.","Keep my character exactly as in image 1 — same face, same hair, same costume, same existing props, same drawing style."],NEG2()]},
+ technique:{x:()=>[["1번을 참조 이미지의 표현으로 다시 그립니다: 같은 선 굵기, 채색, 명암, 디테일 정도.","Redraw image 1 with the rendering of the reference image — same line weight, same colour treatment, same shading, same level of detail."],["1번의 캐릭터 디자인, 포즈, 의상, 화면 구도는 바꾸지 않습니다.","Keep the character design, pose, costume and framing of image 1 completely unchanged."],["기법만 가져오고 내용은 가져오지 않습니다.","Take only the technique, never the subject."],NEG2()]},
+ palette:{x:()=>[["참조 이미지의 색 팔레트만으로 1번을 다시 채색합니다.","Recolour image 1 using only the colour palette of the reference image."],["1번의 캐릭터 디자인, 포즈, 화면 구도, 선, 디테일 정도는 바꾸지 않습니다.","Keep the character design, pose, framing, line work and level of detail of image 1 unchanged."],NEG2()]},
+ light:{x:()=>[["참조 이미지의 조명에 맞춰 내 캐릭터의 빛을 바꿉니다: 같은 방향, 세기, 색온도, 그림자의 부드러움.","Relight my character to match the lighting in the reference image — same direction, same intensity, same colour temperature, same shadow softness."],["1번의 캐릭터 디자인, 포즈, 의상, 화면 구도는 바꾸지 않습니다.","Keep the character design, pose, costume and framing of image 1 unchanged."],NEG2()]},
+ grain:{x:()=>[["1번의 표면 질감을 참조 이미지에 맞춥니다: 같은 입자, 종이나 필름 질감, 가장자리의 부드러움.","Match the surface texture of image 1 to the reference image — same grain, same paper or film texture, same edge softness."],["1번의 캐릭터 디자인, 색, 포즈, 화면 구도는 바꾸지 않습니다.","Keep the character design, colours, pose and framing of image 1 unchanged."],NEG2()]},
+ lineup:{x:()=>[["두 캐릭터가 한 화면에 나란히 선 모습입니다. 전신, 정면, 밝은 회색 단색 배경, 발밑에 부드러운 그림자.","Show both characters standing side by side in one image, full body, facing the camera, on a plain light grey background with a soft contact shadow under each."],["각 캐릭터는 자기 이미지에 그려진 그대로 둡니다: 같은 얼굴, 머리, 의상, 소품, 비율.","Keep each character exactly as drawn in their own image — same face, same hair, same costume, same props, same proportions."],["서로의 키 차이가 정확하고, 둘 다 같은 그림체여야 합니다.","Their relative heights must be accurate and both must be drawn in the same style."],NEG2()]},
+ twoshot:{b:[["둘이 무엇을 하고 있는지","what the two of them are doing","식탁에 마주 앉아 말없이 밥을 먹는다","eating in silence across a table"]],x:b=>[["두 캐릭터를 한 장면에 넣습니다: "+b[0][0]+".","Put both characters into one scene together: "+b[0][1]+"."],["각 캐릭터는 자기 이미지에 그려진 그대로 둡니다: 같은 얼굴, 머리, 의상, 소품.","Keep each character exactly as drawn in their own image — same face, same hair, same costume, same props."],["둘 다 같은 그림체로, 같은 빛을 받으며 같은 바닥 위에 있습니다.","Both drawn in the same style, lit by the same light, standing on the same ground."],NEG2()]},
+ free:{b:[["참조가 무엇인지","what the reference is","내가 찍은 우산 사진","a photo I took of an umbrella"],["가져올 것","what to take from it","우산의 모양과 색","the shape and colour of the umbrella"]],x:b=>[["참조 이미지: "+b[0][0]+".","The reference image is "+b[0][1]+"."],["참조에서 이것만 가져옵니다: "+b[1][0]+".","Take only this from the reference: "+b[1][1]+"."],["1번의 나머지는 모두 그대로 둡니다.","Keep everything else in image 1 exactly as it is."]]}
 };
+const pRef=()=>{ const o=blankOf("ref",REFBODY), n=refList().length; if(!o) return [];
+  return [n<=1?["1번은 내 캐릭터, 2번은 참조 이미지입니다.",refPrefixA().trim()]:["1번은 내 캐릭터, 2번부터 "+(n+1)+"번까지는 참조 이미지입니다.",refPrefixA().trim()]].concat(o.d.x(blankFill(o))); };
 const BGBODY={
  stylize:()=>"Redraw this photograph as a background illustration"+(styleTail()||", in a clean illustration style")+". Keep the exact layout — same walls, same furniture and their positions, same window positions, same camera angle, same perspective. Change only the rendering. No people. "+negS(),
  plate:()=>"Use this image as my location reference. Redraw it as a clean background plate"+styleTail()+", with no people and nothing blocking the foreground, ready for a character to be placed into it later. Keep the layout, the window positions and the camera angle exactly. "+negS(),
@@ -3552,7 +3792,6 @@ const BGBODY={
  free:()=>"Keep this exact space — same layout, same furniture, same camera angle. Only change "+BR("바꿀 것","what to change")+". Keep everything else identical."
 };
 const PICKSECS={
- ref:{sel:"refSel", ta:"refPrompt", body:REFBODY, pre:refPrefixA, step:()=>t("st.ref"), kind:"C", anchor:true},
  bg: {sel:"bgSel2", ta:"bgPrompt",  body:BGBODY,  pre:refPrefixB, step:()=>t("st.bg"),  kind:"L", anchor:false}
 };
 function pickRender(k,force){
@@ -3625,6 +3864,13 @@ const SECS={
 };
 SECS.act={host:"actList",free:null,ta:"actPrompt",items:actItems,make:pAct,step:()=>t("st.act"),tag:actTag,
   clear:()=>{ const s=actSt(); s.cur={}; s.name=""; lsSet(LS_ACT,s); actPaint(); }};
+const one=k=>()=>{ const e=$("#"+SECS[k].sel), o=e&&e.selectedOptions[0]; return o?[{p:e.value,ko:"",n:o.textContent,e:e.value}]:[]; };
+const typedBlank=k=>()=>{ const o=blankOf(k,SECS[k].tbl); return !!o&&(o.d.b||[]).some((b,i)=>hasKo(o.v[i])); };
+/* plain = 항목이 하나뿐이라 ### 머리줄을 붙이지 않습니다 */
+SECS.fix={plain:true,sel:"fixSel",tbl:FIXTEXT,ta:"editPrompt",items:one("fix"),typed:typedBlank("fix"),make:pFix,step:()=>t("st.fix"),tag:()=>"fix",
+  imgs:a=>{ const x=shotById(S.fixId); if(!x){ say(t("fx.need"),{err:true}); return null; } return fixSelf()?[a]:[a,x]; }};
+SECS.ref={plain:true,sel:"refSel",tbl:REFBODY,ta:"refPrompt",items:one("ref"),typed:typedBlank("ref"),make:pRef,step:()=>t("st.ref"),tag:it=>"ref_"+it.p,
+  imgs:a=>{ const l=refList(); if(!l.length){ say(t("msg.noref"),{err:true}); return null; } return [a].concat(l); }};
 /* 선택 항목의 국문 — 각 목록과 같은 순서입니다 */
 const KO_TXT=[
  [()=>VIEWS.map(v=>v[1]),["정면, 카메라를 똑바로 마주 본다","앞쪽 3/4 방향, 몸을 카메라 쪽으로 45도 돌린다","옆면, 90도 돌아선 완전한 프로필","뒷모습, 카메라를 완전히 등진다","뒤쪽 3/4 방향, 몸을 카메라 반대쪽으로 45도 돌린다","바로 위에서 내려다본 모습"]],
@@ -3650,10 +3896,10 @@ function secItems(k){
   if(SECS[k].items) return SECS[k].items();
   let list=selOf(SECS[k].host).map(x=>Object.assign(x,{ko:koText(x.p)}));
   freeIds(k).forEach(id=>{ const el=$("#"+id); if(!el) return;
-    const x=(el.value||"").trim(); if(x) list=list.concat([{p:dot(enOf(x)),ko:dot(x),n:x,e:x,en:dot(enOf(x))}]); });
+    const x=(el.value||"").trim(); if(x) list=list.concat([{id,p:dot(enOf(x)),ko:dot(x),n:x,e:x,en:dot(enOf(x))}]); });
   return list;
 }
-const secText=(q,f)=>q.map((x,i)=>hdr(i+1,f==="ko"?x.label:x.labelEn)+"\n"+x[f]).join("\n\n");
+const secText=(q,f,plain)=>q.map((x,i)=>(plain?"":hdr(i+1,f==="ko"?x.label:x.labelEn)+"\n")+x[f]).join("\n\n");
 /* 국문 칸을 직접 고쳤을 때 — 그대로인 줄은 짝이 되는 영문을 쓰고, 바뀐 줄만 옮깁니다 */
 function secOwn(s,ko){
   s.moved=[]; const out=[]; let cur=null;
@@ -3668,29 +3914,39 @@ function secOwn(s,ko){
 /* force=true 면 덮어쓰기(선택이 바뀐 경우), false 면 학생이 고친 내용을 지킴(언어 전환 등) */
 function secRender(k,force){
   const s=SECS[k], ta=$("#"+s.ta), tk=$("#"+s.ta+"Ko"); if(!ta) return;
-  const q=secItems(k).map(it=>{ const prs=s.make(it.p,it.ko);
+  const q=secItems(k).map(it=>{ const prs=s.make(it.p,it.ko,it);
     return {tag:s.tag(it),label:it.n,labelEn:it.en||it.e||it.n,lines:prs,prompt:prs.map(x=>x[1]).join(" "),ko:prs.map(x=>x[0]).join("\n")}; });
   if(!s.lines) s.lines=new Map();
-  if(force||!tk.value||tk.value===s.renderedKo){ s.moved=[]; s.lines.clear(); tk.value=s.renderedKo=secText(q,"ko"); }
+  /* 손으로 고친 프롬프트를 덮어쓰기 전에 보관합니다 — [되살리기]로 돌아올 수 있습니다 */
+  if(force&&s.rendered!==undefined&&(ta.value.trim()&&ta.value!==s.rendered||tk.value.trim()&&tk.value!==s.renderedKo)) s.undo={en:ta.value,ko:tk.value};
+  if(force||!tk.value||tk.value===s.renderedKo){ s.moved=[]; s.lines.clear(); tk.value=s.renderedKo=secText(q,"ko",s.plain); }
   q.forEach((x,i)=>{ s.lines.set(hdr(i+1,x.label),hdr(i+1,x.labelEn)); x.lines.forEach(l=>s.lines.set(l[0],l[1])); });
-  const txt=tk.value===s.renderedKo?secText(q,"prompt"):secOwn(s,tk.value);
+  const txt=tk.value===s.renderedKo?secText(q,"prompt",s.plain):secOwn(s,tk.value);
   if(force || !ta.value || ta.value===s.rendered){ ta.value=txt; s.queue=q; s.rendered=txt; }
-  countSel(s.host,k); secTrPaint();
+  if(s.host) countSel(s.host,k);
+  const cd=ta.closest(".card"); if(cd) cd.classList.toggle("noq",!ta.value.trim()&&!tk.value.trim());
+  secTrPaint();
 }
+function secUndo(k){ const s=SECS[k], u=s.undo; if(!u) return;
+  $("#"+s.ta).value=u.en; $("#"+s.ta+"Ko").value=u.ko; s.undo=null;
+  $("#"+s.ta).closest(".card").classList.remove("noq"); secTrPaint(); say(t("p2.undone")); }
 function secKoInput(k){
   const s=SECS[k], ta=$("#"+s.ta), tk=$("#"+s.ta+"Ko");
   (s.moved||[]).forEach(x=>TR.miss.delete(x));                 // 쓰다 만 줄은 번역하지 않습니다
-  ta.value=s.rendered=tk.value===s.renderedKo?secText(s.queue||[],"prompt"):secOwn(s,tk.value);
+  ta.value=s.rendered=tk.value===s.renderedKo?secText(s.queue||[],"prompt",s.plain):secOwn(s,tk.value);
   trSchedule(); secTrPaint();
 }
 /* 영문에 아직 한국어가 남아 있는데 번역 중이면 보내지 않고 기다립니다 */
 const secWaiting=k=>!!SECS[k]&&trPending()&&secParse(k).some(x=>hasKo(x.prompt));
 function secTrPaint(){
   $$(".trSec").forEach(e=>{ const k=e.dataset.sec, s=SECS[k], left=secParse(k).some(x=>hasKo(x.prompt));
-    const typed=(s.moved||[]).length||freeIds(k).some(id=>hasKo($("#"+id).value))||
+    const typed=(s.moved||[]).length||(s.typed&&s.typed())||freeIds(k).some(id=>hasKo($("#"+id).value))||
       (k==="act"&&actItems().some(it=>actUsed(it.p).some(p=>hasKo(actTxt(it.p,p.k)))));
     const show=left?TR.key!=="tl.done":typed&&TR.key==="tl.done";
-    e.textContent=show?TR.msg||"":""; e.classList.toggle("bad",show&&(TR.key==="tl.fail"||TR.key==="tl.quota")); });
+    e.textContent=show?TR.msg||"":""; e.classList.toggle("bad",show&&(TR.key==="tl.fail"||TR.key==="tl.quota"));
+    /* 번역은 저절로 됩니다. 멈췄을 때만 다시 시도하는 버튼을 보여 줍니다 */
+    const b=$(".trNow",e.parentNode); if(b) b.hidden=!(left&&!trPending());
+    const u=$('[data-undo="'+k+'"]'); if(u) u.hidden=!s.undo; });
 }
 /* 미리보기를 다시 블록으로 읽음 — 보이는 그대로가 전송됩니다 */
 function secParse(k){
@@ -3710,10 +3966,11 @@ async function runSec(k){
   const q=secParse(k);
   if(!q.length){ say(t("msg.nosel"),{err:true}); return; }
   if(q.some(x=>/\[[^\]]*\]/.test(x.prompt))){ say(t("msg.brackets"),{err:true}); return; }
+  const im=s.imgs?s.imgs(a):[a]; if(!im) return;
   let total=0;
   for(let i=0;i<q.length;i++){
-    const n=await generate({prompt:q[i].prompt,imgs:[{b64:a.b64,mime:a.mime}],step:s.step(),
-      tag:q[i].tag,kind:"C",count:1,label:(i+1)+"/"+q.length+" "+q[i].label});
+    const n=await generate({prompt:q[i].prompt,imgs:im.map(x=>({b64:x.b64,mime:x.mime})),step:s.step(),
+      tag:q[i].tag,kind:"C",count:s.plain?0:1,label:s.plain?"":(i+1)+"/"+q.length+" "+q[i].label});
     total+=n; if(!n) break;
   }
   if(total) say(total+" "+t("msg.done"));
@@ -3722,7 +3979,7 @@ async function runSec(k){
 function secOnly(k,cbId){
   const s=SECS[k];
   $$("#"+s.host+" input").forEach(cb=>cb.checked=(cb.id===cbId));
-  if(s.free) $("#"+s.free).value="";
+  freeIds(k).forEach(id=>{ $("#"+id).value=""; });
   secRender(k,true); runSec(k);
 }
 /* 복사 — 키가 없는 무료 경로의 유일한 출구이므로, 복사한 것도 기록에 남깁니다 */
@@ -3734,7 +3991,7 @@ function secCopy(k){
   q.forEach(x=>addLog({at:stamp(),step:s.step()+" · "+t("b.copied"),file:"—",model:"—",prompt:x.prompt,copied:true}));
 }
 function secClear(k){ if(SECS[k].clear) SECS[k].clear();
-  clearSel(SECS[k].host,k);
+  if(SECS[k].host) clearSel(SECS[k].host,k);
   freeIds(k).forEach(id=>{ const el=$("#"+id); if(el) el.value=""; }); secRender(k,true); }
 function secRenderAll(force){ Object.keys(SECS).forEach(k=>secRender(k,force)); }
 
@@ -3849,7 +4106,18 @@ function applyLang(){
   $("#sheetTitle").placeholder=lang==="en"?"Character model sheet":"캐릭터 모델 시트";
   $("#keepIn").placeholder=keepAuto();
   $("#comboAction").placeholder="sitting at the dining table, turned slightly toward the window";
-  syncAll(); fixApply(); secRenderAll(false); pickRenderAll(false);
+  blankPaint("fix"); blankPaint("ref"); foldPaint();
+  syncAll(); secRenderAll(false); pickRenderAll(false);
+}
+/* 2번 탭 — 섹션 접기와 바로가기. 자주 쓰는 셋만 펼쳐 두고, 펼친 상태는 이 브라우저가 기억합니다 */
+const LS_FOLD="cm.fold", FOLD_OPEN={anchor:1,view:1,act:1};
+const foldOn=k=>{ const o=lsGet(LS_FOLD,{}); return o[k]===undefined?!!FOLD_OPEN[k]:!!o[k]; };
+function foldSet(k,on){ const o=lsGet(LS_FOLD,{}); o[k]=on?1:0; lsSet(LS_FOLD,o); foldPaint(); }
+function foldPaint(){
+  $$(".fold").forEach(c=>{ const on=foldOn(c.dataset.fold), b=$(".foldBtn",c); c.classList.toggle("shut",!on);
+    b.textContent=t(on?"p2.shut":"p2.open"); b.setAttribute("aria-expanded",String(on)); b.setAttribute("aria-label",$("h2",c).textContent+" "+b.textContent); });
+  [["keepIn","e.lockSec"],["actName","act.namePh"],["refSel","r.what"],["fixSel","fx.what"]].forEach(([id,k])=>{ const e=$("#"+id); if(e&&T[k]) e.setAttribute("aria-label",t(k)); });
+  $("#p2Jump").innerHTML=$$(".fold").map(c=>'<a href="#fold_'+c.dataset.fold+'" data-jump="'+c.dataset.fold+'">'+esc($("h2",c).textContent)+"</a>").join("");
 }
 function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){} applyLang(); }
 
@@ -3939,7 +4207,7 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
   $$(".cc,.lc").forEach(i=>i.addEventListener("input",syncAll));
   $("#poseIn").addEventListener("input",()=>{ saveCfg({pose:$("#poseIn").value}); syncAll(); });
   let keepWas=""; $("#keepIn").addEventListener("input",()=>{ TR.miss.delete(keepWas); keepWas=$("#keepIn").value.trim();
-    saveCfg({keep:$("#keepIn").value}); secRenderAll(false); fixApply(); trSchedule(); });
+    saveCfg({keep:$("#keepIn").value}); secRenderAll(false); trSchedule(); });
   $("#btnKeepFromCard").onclick=()=>{ $("#keepIn").value=keepAuto(); saveCfg({keep:keepAuto()}); };
   $("#noPeople").addEventListener("change",syncAll);
   $("#propFirst").addEventListener("change",()=>{ saveCfg({propFirst:$("#propFirst").checked}); syncAll(); });
@@ -3994,13 +4262,23 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
   });
 
   actInit();
-  $("#fixSel").onchange=()=>fixApply(true); fixApply(true);
-  $("#btnBlank").onclick=()=>{ $("#editPrompt").value=""; $("#editPrompt").focus(); };
-  $("#btnGen2").onclick=()=>{ const a=shotById(S.anchorId); if(!a){ say(t("msg.noanchor"),{err:true}); return; }
-    const p=$("#editPrompt").value;
-    if(/\[[^\]]*\]/.test(p)){ say(t("msg.brackets"),{err:true}); return; }
-    generate({prompt:p,imgs:[{b64:a.b64,mime:a.mime}],step:t("st.fix"),tag:"fix",kind:"C"}); };
-  $("#btnCopy2").onclick=()=>copy($("#editPrompt").value);
+  ["fix","ref"].forEach(k=>{
+    $("#"+SECS[k].sel).onchange=()=>{ blankPaint(k); secRender(k,true); trSchedule(); };
+    $("#"+k+"Blanks").addEventListener("input",e=>{ const o=blankOf(k,SECS[k].tbl), i=+e.target.dataset.bi;
+      TR.miss.delete(dot(o.v[i])); o.v[i]=e.target.value; secRender(k,true); trSchedule(); });
+    $("#"+SECS[k].ta+"Ko").addEventListener("input",()=>secKoInput(k)); });
+  $("#btnGen2").onclick=()=>runSec("fix"); $("#btnCopy2").onclick=()=>secCopy("fix");
+  $("#btnRefGen").onclick=()=>runSec("ref"); $("#btnRefCopy").onclick=()=>secCopy("ref");
+  $("#fixPick").addEventListener("click",e=>{ const b=e.target.closest("[data-fix]"); if(!b) return;
+    S.fixId=S.fixId===b.dataset.fix?null:b.dataset.fix; fixPaint(); secRender("fix",false); });
+  wireDrop("#dropFix","#fileFix",async files=>{ if(!files.length) return;
+    try{ const x=await readImageFile(files[0]);
+      const rec=await addShot({b64:x.b64,mime:x.mime,step:t("st.up"),prompt:"(upload: "+x.name+")",model:"—",tag:"upload",kind:"C",noAnchor:true,free:true});
+      S.fixId=rec.id; fixPaint(); secRender("fix",false); }catch(e){ say(e.message,{err:true}); } });
+  $$("[data-undo]").forEach(b=>b.onclick=()=>secUndo(b.dataset.undo));
+  $$(".fold").forEach(c=>{ const go=()=>foldSet(c.dataset.fold,c.classList.contains("shut")); $(".foldBtn",c).onclick=go; $("h2",c).onclick=go; });
+  $("#p2Jump").addEventListener("click",e=>{ const a=e.target.closest("[data-jump]"); if(!a) return; e.preventDefault();
+    foldSet(a.dataset.jump,true); $("#fold_"+a.dataset.jump).scrollIntoView({behavior:"smooth",block:"start"}); });
 
   $("#btnGen3").onclick=()=>generate({prompt:$("#locPrompt").value,step:t("st.loc"),tag:"empty_wide",kind:"L"});
   $("#btnCopy3").onclick=()=>copy($("#locPrompt").value);
@@ -4027,9 +4305,7 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
   wireDrop("#dropRef","#fileRef",f=>uploadAsRef(f,"C",t("st.upRef")));
   wireDrop("#dropBg","#fileBg",  async f=>{ await uploadAsRef(f,"L",t("st.upBg"));
     const last=refList()[refList().length-1]; if(last){ S.bgId=last.id; paintGallery(); } });
-  $("#refSel").onchange=()=>pickRender("ref",true);
   $("#bgSel2").onchange=()=>pickRender("bg",true);
-  $("#btnRefGen").onclick=()=>pickGen("ref");   $("#btnRefCopy").onclick=()=>pickCopy("ref");
   $("#btnBgGen").onclick=()=>pickGen("bg");     $("#btnBgCopy").onclick=()=>pickCopy("bg");
   $("#btnClearRef").onclick=()=>{ S.comboIds=[]; S.bgId=null; paintGallery(); };
   $("#btnClearBg").onclick=()=>{ S.comboIds=[]; S.bgId=null; paintGallery(); };
