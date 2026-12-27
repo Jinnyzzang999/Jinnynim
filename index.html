@@ -81,8 +81,8 @@ input:focus, textarea:focus, select:focus{border-color:var(--teal); box-shadow:0
 textarea{resize:vertical; min-height:72px}
 textarea.prompt{font-family:var(--mono); font-size:12.5px; line-height:1.55; min-height:130px}
 .bi textarea.prompt{min-height:240px}
-#trState.bad{color:#c2185b; font-weight:600}
-#basePromptKo{font-family:inherit; font-size:13px}
+#trState.bad,.trSec.bad{color:#c2185b; font-weight:600}
+#basePromptKo,textarea.promptKo{font-family:inherit; font-size:13px}
 textarea.prompt.multi{min-height:210px}
 .req-empty{border-color:var(--magenta) !important}
 .custom-in{margin-top:6px; display:none}
@@ -446,7 +446,7 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
   </div>
 
   <div class="card">
-    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-27 v5</small></h2>
+    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-28 v6</small></h2>
     <p class="hint tight" data-i18n="c.baseHint">카드 내용이 자동 조립됩니다. 직접 고치면 고친 내용이 전송됩니다.</p>
     <div class="grid g2 bi">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
@@ -510,16 +510,27 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <h2 data-i18n="e.turn">턴어라운드</h2>
     <div class="why" data-i18n-html="e.editWhy"></div>
     <div class="optlist" id="viewList"></div>
-    <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.viewFree">직접 쓰는 뷰</span> <em data-i18n="e.viewFreeE">영어로 — 예: turned 30 degrees, looking down at the floor</em></span>
+    <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.viewFree">직접 쓰는 뷰</span> <em data-i18n="e.viewFreeE">한글로 써도 됩니다 — 예: 30도 돌아서서 바닥을 내려다본다</em></span>
       <input type="text" id="viewFree"></label>
         <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">선택한 항목이 여기 그대로 조립됩니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <textarea class="prompt multi" id="viewPrompt" spellcheck="false"></textarea>
+    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt promptKo" id="viewPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="viewPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="view" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="view" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
 <div class="selbar">
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="viewCnt">0</b></span>
       <button class="btn pri sm" id="btnViewBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
       <button class="btn sm" id="btnViewAll" data-i18n="e.view4">4뷰 전체 선택</button>
-      <button class="btn sm" id="btnViewCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnViewCopy" data-i18n="tl.enCopy">영문 복사</button>
       <button class="btn sm" id="btnViewNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
@@ -548,11 +559,21 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <div class="chips" id="actSaved"></div>
     <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
     <p class="hint tight" data-i18n="act.prevHint"></p>
-    <textarea class="prompt multi" id="actPrompt" spellcheck="false"></textarea>
-    <p class="actKeyline" id="actTr"></p>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt promptKo" id="actPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="actPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="act" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="act" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
     <div class="selbar">
       <button class="btn pri sm" id="btnActBatch" data-i18n="act.gen">이 동작으로 생성</button>
-      <button class="btn sm" id="btnActCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnActCopy" data-i18n="tl.enCopy">영문 복사</button>
       <button class="btn sm" id="btnActNone" data-i18n="act.clear">부위 비우기</button>
     </div>
     <div class="why" style="margin-top:12px" data-i18n-html="act.why"></div>
@@ -562,15 +583,26 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <h2 data-i18n="e.expr">표정</h2>
     <p class="hint tight" data-i18n="e.exprHint">감정 단어가 아니라 몸의 상태로 적혀 있습니다. 그대로 쓰거나 아래에서 직접 쓰세요.</p>
     <div class="optlist" id="exprList"></div>
-    <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.exprFree">직접 쓰는 표정</span> <em data-i18n="e.exprFreeE">영어로, 몸의 상태로 — 예: one eyebrow twitching, trying not to smile</em></span>
+    <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.exprFree">직접 쓰는 표정</span> <em data-i18n="e.exprFreeE">한글로 써도 됩니다. 몸의 상태로 — 예: 웃음을 참느라 한쪽 눈썹이 떨린다</em></span>
       <input type="text" id="exprFree"></label>
         <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">선택한 항목이 여기 그대로 조립됩니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <textarea class="prompt multi" id="exprPrompt" spellcheck="false"></textarea>
+    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt promptKo" id="exprPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="exprPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="expr" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="expr" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
 <div class="selbar">
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="exprCnt">0</b></span>
       <button class="btn pri sm" id="btnExprBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
-      <button class="btn sm" id="btnExprCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnExprCopy" data-i18n="tl.enCopy">영문 복사</button>
       <button class="btn sm" id="btnExprNone" data-i18n="b.none">선택 해제</button>
     </div>
     <div class="why" style="margin-top:12px" data-i18n-html="e.exprWhy"></div>
@@ -580,15 +612,26 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <h2 data-i18n="e.pose">액션 포즈 시트</h2>
     <p class="hint tight" data-i18n="e.poseHint">의상·소품·그림체는 그대로 두고 포즈만 바꿉니다. 실루엣이 무너지는 지점이 여기서 드러납니다.</p>
     <div class="optlist" id="poseList"></div>
-    <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.poseFree">직접 쓰는 포즈</span> <em data-i18n="e.poseFreeE">영어로 — 예: kneeling down to tie a shoelace</em></span>
+    <label class="f" style="margin-top:10px"><span class="lb"><span data-i18n="e.poseFree">직접 쓰는 포즈</span> <em data-i18n="e.poseFreeE">한글로 써도 됩니다 — 예: 무릎을 꿇고 신발끈을 묶는다</em></span>
       <input type="text" id="poseFree"></label>
         <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">선택한 항목이 여기 그대로 조립됩니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <textarea class="prompt multi" id="posePrompt" spellcheck="false"></textarea>
+    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt promptKo" id="posePromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="posePrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="pose" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="pose" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
 <div class="selbar">
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="poseCnt">0</b></span>
       <button class="btn pri sm" id="btnPoseBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
-      <button class="btn sm" id="btnPoseCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnPoseCopy" data-i18n="tl.enCopy">영문 복사</button>
       <button class="btn sm" id="btnPoseNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
@@ -598,12 +641,23 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <div class="why" data-i18n-html="e.silWhy"></div>
     <div class="optlist" id="silList"></div>
         <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">선택한 항목이 여기 그대로 조립됩니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <textarea class="prompt multi" id="silPrompt" spellcheck="false"></textarea>
+    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt promptKo" id="silPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="silPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="sil" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="sil" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
 <div class="selbar">
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="silCnt">0</b></span>
       <button class="btn pri sm" id="btnSilBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
-      <button class="btn sm" id="btnSilCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnSilCopy" data-i18n="tl.enCopy">영문 복사</button>
       <button class="btn sm" id="btnSilNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
@@ -614,19 +668,30 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
     <div class="optlist" id="cosList"></div>
     <div class="grid g2" style="margin-top:10px">
       <label class="f"><span class="lb"><span data-i18n="e.cosFree">직접 쓰는 의상</span>
-        <em data-i18n="e.cosFreeE">영어로 — 예: in a borrowed jacket two sizes too big</em></span>
+        <em data-i18n="e.cosFreeE">한글로 써도 됩니다 — 예: 두 치수 큰 빌린 재킷을 입고 있다</em></span>
         <input type="text" id="cosFree"></label>
       <label class="f"><span class="lb"><span data-i18n="e.cosSeason">직접 쓰는 계절 · 날씨</span>
-        <em data-i18n="e.cosSeasonE">영어로 — 예: in the first warm day after a long winter</em></span>
+        <em data-i18n="e.cosSeasonE">한글로 써도 됩니다 — 예: 긴 겨울 뒤 처음으로 따뜻한 날이다</em></span>
         <input type="text" id="cosSeasonFree"></label>
     </div>
         <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
-    <p class="hint tight" data-i18n="e.previewHint">선택한 항목이 여기 그대로 조립됩니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
-    <textarea class="prompt multi" id="cosPrompt" spellcheck="false"></textarea>
+    <p class="hint tight" data-i18n="e.previewHint">고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.</p>
+    <div class="grid g2 bi">
+      <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
+        <textarea class="prompt promptKo" id="cosPromptKo" spellcheck="false"></textarea></label>
+      <label class="f"><span class="lb"><span data-i18n="tl.en">영문</span> <em data-i18n="tl.enE">AI에 보내는 프롬프트</em></span>
+        <textarea class="prompt" id="cosPrompt" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <span class="hint tight trSec" data-sec="cos" role="status" style="margin:0"></span>
+      <span class="spacer"></span>
+      <button class="btn sm" data-koc="cos" data-i18n="tl.koCopy">국문 복사</button>
+      <button class="btn sm trNow" data-i18n="tl.now">영어로 옮기기</button>
+    </div>
 <div class="selbar">
       <span class="cnt"><span data-i18n="b.selected">선택</span> <b id="cosCnt">0</b></span>
       <button class="btn pri sm" id="btnCosBatch" data-i18n="b.batch">선택한 것 한 번에 생성</button>
-      <button class="btn sm" id="btnCosCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnCosCopy" data-i18n="tl.enCopy">영문 복사</button>
       <button class="btn sm" id="btnCosNone" data-i18n="b.none">선택 해제</button>
     </div>
   </div>
@@ -1435,7 +1500,7 @@ const T={
 
 "b.copied":["복사함","copied"],
 "e.preview":["보낼 프롬프트","What will be sent"],
-"e.previewHint":["선택한 항목이 여기 그대로 조립됩니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.","Everything you ticked is assembled here. Edit it and the edit is what gets sent. With no API key, copy it into the free Gemini app."],"b.selected":["선택","Selected"],"b.drop":["클릭하거나 이미지를 끌어다 놓기","Click, or drop an image here"],
+"e.previewHint":["고른 항목이 국문과 영문으로 함께 조립됩니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 무료 Gemini 앱에 쓰세요.","Everything you chose is assembled in Korean and English. The English is what gets sent. No key? Copy it into the free Gemini app."],"b.selected":["선택","Selected"],"b.drop":["클릭하거나 이미지를 끌어다 놓기","Click, or drop an image here"],
 "opt.custom":["✏️ 직접 입력","✏️ Write my own"],
 "opt.none":["— 고르지 않음 —","— not chosen —"],
 "set.key":["API 키 연결","Connect your API key"],
@@ -1494,12 +1559,13 @@ const T={
 "c.baseHint":["한국어로 쓰면 국문과 영문 프롬프트가 함께 만들어집니다. 전송과 복사는 영문 칸의 내용으로 합니다.","Type in Korean and both versions are written together. The English box is what gets sent and copied."],
 "tl.ko":["국문","Korean"],"tl.koE":["확인용 · 고치면 영문도 바뀝니다","for checking · edits update the English"],
 "tl.en":["영문","English"],"tl.enE":["AI에 보내는 프롬프트","the prompt that is sent"],
+"tl.koCopy":["국문 복사","Copy Korean"],"tl.enCopy":["영문 복사","Copy English"],
 "tl.now":["영어로 옮기기","Translate to English"],
 "tl.busy":["영어로 옮기는 중…","Translating…"],
 "tl.load":["번역 기능을 내려받는 중입니다. 처음 한 번만 걸립니다.","Downloading the translator. This happens only once."],
 "tl.done":["영문을 확인하세요. 뜻이 다르면 영문 칸을 직접 고칠 수 있습니다.","Check the English. If the meaning is off, edit the English box directly."],
 "tl.web":["영문은 MyMemory 무료 번역으로 옮겼습니다. 입력한 글이 그 서비스로 전송되므로 실명이나 연락처는 쓰지 마세요.","Translated with the free MyMemory service. Your text is sent there, so leave out real names and contact details."],
-"tl.quota":["오늘 쓸 수 있는 무료 번역량을 다 썼습니다. 컴퓨터의 Chrome이나 Edge로 열거나, 0 설정에 API 키를 넣으세요.","Today's free translation limit is used up. Open this in desktop Chrome or Edge, or add an API key in 0 Setup."],
+"tl.quota":["오늘 쓸 수 있는 무료 번역량을 다 써서 영문으로 옮기지 못했습니다. 컴퓨터의 Chrome이나 Edge로 열거나, 0 설정에 API 키를 넣으세요. 국문 프롬프트를 복사해 써도 됩니다.","Today's free translation limit is used up, so this is not translated. Open the page in desktop Chrome or Edge, or add an API key in 0 Setup. You can also copy the Korean prompt."],
 "tl.fail":["번역하지 못했습니다. [영어로 옮기기]를 다시 눌러 주세요.","Translation failed. Press [Translate to English] again."],
 "tl.wait":["아직 영어로 옮기는 중입니다. 잠시 뒤 다시 눌러 주세요.","Still translating. Try again in a moment."],
 "c.l1done":["<b>Level 1 완료 기준.</b> 가장 잘 나온 정면 전신 1장을 골라 갤러리에서 <b>[기준]</b>으로 지정하세요. 얼굴·의상·소품이 가장 선명한 것을 고릅니다. 이 1장이 앞으로 모든 생성의 기준이 됩니다.","<b>To finish Level 1</b>, pick your best full-body front image and mark it <b>[Anchor]</b> in the gallery. Choose the one where the face, costume and prop read most clearly. Everything from here starts from that single image."],
@@ -1519,7 +1585,7 @@ const T={
 "e.turn":["턴어라운드","Turnaround"],
 "e.editWhy":["<b>이 단계의 핵심 한 가지.</b> \"새로 만들어 달라\"가 아니라 <b>\"이걸 고쳐 달라\"</b>고 말합니다.<br>❌ <code>Draw this character from the side</code> → 새 캐릭터를 만듭니다<br>✅ <code>Keep this exact character and turn her to show a side view</code> → 같은 인물을 돌려놓습니다","<b>The one thing that matters here.</b> Do not ask for something new — ask for <b>this one, edited</b>.<br>❌ <code>Draw this character from the side</code> → you get a new character<br>✅ <code>Keep this exact character and turn her to show a side view</code> → you get the same person, rotated"],
 "e.viewFree":["직접 쓰는 뷰","Write your own view"],
-"e.viewFreeE":["영어로 — 예: turned 30 degrees, looking down at the floor","in English — e.g. turned 30 degrees, looking down at the floor"],
+"e.viewFreeE":["한글로 써도 됩니다 — 예: 30도 돌아서서 바닥을 내려다본다","Korean or English — e.g. turned 30 degrees, looking down at the floor"],
 "e.view4":["4뷰 전체 선택","Select the 4 core views"],
 "act.title":["동작 · 표정 조합","Acting builder"],
 "act.hint":["캐릭터는 그대로 두고, 몸과 얼굴을 부위별로 골라 하나의 동작을 만듭니다. 4~5곳부터 시작하고, 더 고를수록 구체적인 연기가 됩니다.","The character stays the same. Choose the body and face part by part to build one pose. Start with four or five; the more you choose, the more specific the acting."],
@@ -1534,7 +1600,7 @@ const T={
 "act.added":["담았습니다. 부위를 바꿔 다른 동작을 만들어 보세요.","Kept. Change a part to build another one."],
 "act.dup":["이미 담은 조합입니다.","You already kept this one."],"act.full":["12개까지 담을 수 있습니다.","You can keep up to 12."],
 "act.gen":["이 동작으로 생성","Generate this pose"],"act.genN":["동작 #개 모두 생성","Generate all # poses"],"act.clear":["부위 비우기","Clear all parts"],
-"act.prevHint":["담아 둔 조합과 지금 만드는 조합이 여기 들어갑니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 기준 이미지와 함께 무료 Gemini 앱에 넣으세요.","The poses you kept and the one you are building appear here. Edits here are what gets sent. No key? Copy this and paste it into the free Gemini app with your anchor image."],
+"act.prevHint":["담아 둔 조합과 지금 만드는 조합이 국문과 영문으로 들어갑니다. AI에는 영문을 보냅니다. 키가 없으면 복사해서 기준 이미지와 함께 무료 Gemini 앱에 넣으세요.","The poses you kept and the one you are building appear here in Korean and English. The English is what gets sent. No key? Copy this and paste it into the free Gemini app with your anchor image."],
 "act.offHand":["두 손을 함께 쓰는 동작이라 쉽니다.","Off: both hands are already in use."],
 "act.offWt":["이 다리 자세에서는 따로 정하지 않습니다.","Off: this leg position already sets the weight."],
 "act.offGaze":["눈을 감아 시선이 보이지 않습니다.","Off: the eyes are shut."],
@@ -1542,20 +1608,20 @@ const T={
 "e.expr":["표정","Expressions"],
 "e.exprHint":["감정 단어가 아니라 몸의 상태로 적혀 있습니다. 그대로 쓰거나 아래에서 직접 쓰세요.","Each one is written as a body state, not an emotion word. Use them as they are, or write your own below."],
 "e.exprFree":["직접 쓰는 표정","Write your own expression"],
-"e.exprFreeE":["영어로, 몸의 상태로 — 예: one eyebrow twitching, trying not to smile","in English, as a body state — e.g. one eyebrow twitching, trying not to smile"],
+"e.exprFreeE":["한글로 써도 됩니다. 몸의 상태로 — 예: 웃음을 참느라 한쪽 눈썹이 떨린다","Korean or English, as a body state — e.g. one eyebrow twitching, trying not to smile"],
 "e.exprWhy":["<b>AI는 <code>sad</code>를 해석하지 못하지만 <code>eyes lowered</code>는 그릴 수 있습니다.</b> 이건 AI 기술이 아니라 애니메이션 연기 원리입니다 — 감정은 몸으로만 보입니다.","<b>The model cannot interpret <code>sad</code>, but it can draw <code>eyes lowered</code>.</b> That is not an AI trick — it is animation acting. Emotion is only ever visible as a body."],
 "e.pose":["액션 포즈 시트","Action pose sheet"],
 "e.poseHint":["의상·소품·그림체는 그대로 두고 포즈만 바꿉니다. 실루엣이 무너지는 지점이 여기서 드러납니다.","Costume, props and drawing style stay fixed; only the pose changes. This is where a weak silhouette shows itself."],
 "e.poseFree":["직접 쓰는 포즈","Write your own pose"],
-"e.poseFreeE":["영어로 — 예: kneeling down to tie a shoelace","in English — e.g. kneeling down to tie a shoelace"],
+"e.poseFreeE":["한글로 써도 됩니다 — 예: 무릎을 꿇고 신발끈을 묶는다","Korean or English — e.g. kneeling down to tie a shoelace"],
 "e.sil":["실루엣 테스트","Silhouette test"],
 "e.silWhy":["<b>캐릭터 디자인의 가장 오래된 검증법입니다.</b> 색과 디테일을 모두 지우고 바깥 형태만 남겼을 때도 누구인지 알아볼 수 있어야 합니다. 알아볼 수 없다면 문제는 채색이 아니라 <b>실루엣 설계</b>에 있습니다 — Level 1 카드로 돌아가세요.","<b>The oldest test in character design.</b> Strip the colour and the detail away; if the outer shape alone still reads as your character, the design holds. If it does not, the problem is not the rendering — it is the <b>silhouette</b>, and that sends you back to the Level 1 card."],
 "e.cos":["의상 · 소품 베리에이션","Costume & prop variations"],
 "e.cosHint":["옷이 바뀌어도 같은 사람으로 보이는지, 고정 소품이 살아남는지 확인합니다.","Check whether the character survives a change of clothes — and whether the signature prop survives with them."],
 "e.cosFree":["직접 쓰는 의상","Write your own costume"],
-"e.cosFreeE":["영어로 — 예: in a borrowed jacket two sizes too big","in English — e.g. in a borrowed jacket two sizes too big"],
+"e.cosFreeE":["한글로 써도 됩니다 — 예: 두 치수 큰 빌린 재킷을 입고 있다","Korean or English — e.g. in a borrowed jacket two sizes too big"],
 "e.cosSeason":["직접 쓰는 계절 · 날씨","Write your own season or weather"],
-"e.cosSeasonE":["영어로 — 예: in the first warm day after a long winter","in English — e.g. on the first warm day after a long winter"],
+"e.cosSeasonE":["한글로 써도 됩니다 — 예: 긴 겨울 뒤 처음으로 따뜻한 날이다","Korean or English — e.g. on the first warm day after a long winter"],
 "e.fix":["수정 · 되돌리기","Fixing & restoring"],
 "e.fixHint":["증상을 고르면 그 증상에 맞는 지시문이 들어갑니다. 대괄호는 내 내용으로 바꿔야 생성됩니다.","Pick the symptom and the matching instruction appears. Replace anything in [brackets] before generating."],
 "e.blank":["빈 양식","Blank form"],"e.patterns":["꼭 익혀 둘 영어 패턴 5개","Five sentence patterns worth memorising"],
@@ -1882,7 +1948,8 @@ function neg(){ return negRaw().split(/[,，、\n]/).map(x=>x.trim()).filter(Boo
 const LS_TR="cm.tr", TR_MAX=300, TR_WAIT=900;
 const TR_MODELS=["gemini-3.5-flash-lite","gemini-3.1-flash-lite"];
 const hasKo=v=>/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(String(v||""));
-const TR={map:new Map(lsGet(LS_TR,[])), miss:new Set(), timer:null, running:false, again:false, native:null, making:null, web:false, lastEn:"", lastKo:"", whole:""};
+/* 한국어가 그대로 남은 결과는 번역으로 치지 않습니다 */
+const TR={map:new Map(lsGet(LS_TR,[]).filter(x=>Array.isArray(x)&&!hasKo(x[1]))), miss:new Set(), timer:null, running:false, again:false, native:null, making:null, web:false, lastEn:"", lastKo:"", whole:""};
 /* 옮긴 말이 있으면 영어를, 없으면 원문을 돌려주고 번역 대기에 올립니다 */
 function enOf(v){
   const x=String(v||"").trim();
@@ -1896,9 +1963,7 @@ const trPending=()=>!!TR.timer||TR.running;
 function trState(k,extra){ const e=$("#trState"); if(!e) return;
   e.textContent=k?t(k)+(extra||"")+(k==="tl.done"&&TR.web?" "+t("tl.web"):""):"";
   e.classList.toggle("bad",k==="tl.fail"||k==="tl.quota");
-  /* 조합 카드에 직접 쓴 한국어가 있으면 같은 상태를 그 자리에서도 보여 줍니다 */
-  const a=$("#actTr"), own=actItems().some(it=>actUsed(it.p).some(p=>hasKo(actTxt(it.p,p.k))));
-  if(a) a.textContent=own?(k==="tl.done"&&TR.miss.size?"":e.textContent):""; }
+  TR.key=k; TR.msg=e.textContent; secTrPaint(); }
 function trTidy(x,whole){ x=String(x||"").trim(); if(whole) return x;
   x=x.replace(/[.。]+$/,""); return /^[A-Z][a-z]/.test(x)?x[0].toLowerCase()+x.slice(1):x; }
 
@@ -1985,7 +2050,9 @@ async function trRun(){
   let out=null, why="tl.fail";
   TR.web=false;
   if(apiKey()){ try{ out=await timeLimit(trGemini(list),20000); }catch(e){} }
-  if(!out){ try{ out=await trNative(list); }catch(e){} }
+  const bad=o=>o&&o.some(x=>hasKo(x));
+  if(bad(out)) out=null;
+  if(!out){ try{ out=await trNative(list); }catch(e){} if(bad(out)) out=null; }
   if(!out){ try{ out=await trWeb(list); TR.web=true; }catch(e){ if(e&&e.message==="quota") why="tl.quota"; } }
   TR.running=false;
   if(!out){ trState(why); if(TR.again){ TR.again=false; trSchedule(); } return; }
@@ -2370,25 +2437,25 @@ const actSay=(sel,p)=>{ const o=actOpt(sel,p.k); return o?o[lang==="en"?3:2]:act
 const actLine=sel=>actUsed(sel).map(p=>actSay(sel,p)).join(" · ");
 const actKey=sel=>JSON.stringify(ACT.map(p=>sel[p.k]||0));
 const actLabel=it=>(it.name||actUsed(it.sel).slice(0,3).map(p=>actSay(it.sel,p)).join(", ")).replace(/\s+/g," ");
+const actLabelEn=it=>it.name&&!hasKo(it.name)?it.name:actUsed(it.sel).slice(0,3).map(p=>{ const o=actOpt(it.sel,p.k); return o?o[3]:dot(enOf(actTxt(it.sel,p.k))); }).join(", ");
 function actItems(){
   const s=actSt(), list=s.list.slice();
   if(actUsed(s.cur).length&&!list.some(x=>actKey(x.sel)===actKey(s.cur)&&x.name===s.name)) list.push({name:s.name,sel:s.cur});
-  return list.map(x=>({p:x.sel,n:actLabel(x),name:x.name}));
+  return list.map(x=>({p:x.sel,n:actLabel(x),en:actLabelEn(x),name:x.name}));
 }
 const actTag=it=>"act_"+(it.name?tagOf({n:it.name}):tagOf({n:"조합"+actKey(it.p),e:"–"}));
 function pAct(sel){
   const used=actUsed(sel), of=g=>used.filter(p=>p.g===g);
-  const say1=p=>{ const o=actOpt(sel,p.k); return o?o[1]:enOf(actTxt(sel,p.k)).replace(/[.;]+$/,""); };
-  const body=of("body"), face=of("face"), tone=of("tone");
-  const what=body.length&&face.length?"the pose and the facial expression":face.length&&!tone.length?"the facial expression":"the pose";
-  const parts=body.concat(face).map(p=>cap(p.h)+": "+say1(p)).join(". ");
-  return "Keep this exact character — "+keepNow()+". Only change "+what+". "+
-    (!body.length&&face.length&&!tone.length?"Keep the same pose and the same framing. ":"")+
-    (body.length&&!face.length?"Keep the facial expression as it is. ":"")+
-    (parts?(body.length+face.length>1?"Combine all of these into one single, believable, physically balanced moment. ":"")+parts+". ":"")+
-    tone.map(p=>cap(p.h)+": "+say1(p)+". ").join("")+
-    "Show the character once, in one pose only. Same costume, same props, same drawing style, same plain background, same lighting"+styleTail()+
-    (body.length||tone.length?". Full body, the whole pose inside the frame. ":". ")+negS();
+  const line=p=>{ const o=actOpt(sel,p.k), x=actTxt(sel,p.k); return [p.l[0]+": "+dot(o?o[2]:x)+".",cap(p.h)+": "+(o?o[1]:dot(enOf(x)))+"."]; };
+  const body=of("body"), face=of("face"), tone=of("tone"), only=!body.length&&face.length&&!tone.length;
+  const what=body.length&&face.length?["포즈와 표정만","the pose and the facial expression"]:only?["표정만","the facial expression"]:["포즈만","the pose"];
+  return [KEEP(),[what[0]+" 바꿉니다.","Only change "+what[1]+"."],
+    only?["화면 구도와 포즈를 그대로 둡니다.","Keep the same pose and the same framing."]:null,
+    body.length&&!face.length?["표정은 그대로 둡니다.","Keep the facial expression as it is."]:null,
+    body.length+face.length>1?["아래 항목을 균형이 맞는 하나의 자연스러운 순간으로 합칩니다.","Combine all of these into one single, believable, physically balanced moment."]:null
+  ].concat(body.concat(face,tone).map(line),[
+    ["캐릭터는 한 번만, 한 가지 포즈로 보여 줍니다.","Show the character once, in one pose only."],SAME2(),
+    body.length||tone.length?FULL2():null,NEG2()]).filter(Boolean);
 }
 
 /* ---------- 미리보기 인형 (목각 관절 인형 + 이모티콘 얼굴) ----------
@@ -2585,8 +2652,7 @@ function actInit(){
     if(l){ const x=s.list[+l.dataset.aload]; s.cur=Object.assign({},x.sel); s.name=x.name; actChange(s); }
     else if(d){ s.list.splice(+d.dataset.adel,1); actChange(s); } });
 }
-/* 직접 쓴 한국어가 아직 영어로 안 바뀌었으면 보내지 않고 기다립니다 */
-const actWaiting=()=>trPending()&&secParse("act").some(x=>hasKo(x.prompt));
+
 
 /* ============================================================
    복사하고 바로 열기 — 복사 버튼 옆에 툴 바로가기를 답니다.
@@ -2613,7 +2679,7 @@ function aiGoRows(){
       b.type="button"; b.className="btn sm";
       b.textContent=a.t[LI()]; b.title=t("ai.tip");
       b.addEventListener("click",()=>{
-        if((btn.id==="btnCopy1"&&trPending())||(btn.id==="btnActCopy"&&actWaiting())){ say(t("tl.wait"),{err:true}); return; }
+        if((btn.id==="btnCopy1"&&trPending())||secWaiting((btn.id.match(/^btn(View|Expr|Pose|Act|Sil|Cos)Copy$/)||["",""])[1].toLowerCase())){ say(t("tl.wait"),{err:true}); return; }
         try{ btn.click(); }catch(e){}
         window.open(a.u,"_blank","noopener");
       });
@@ -2751,13 +2817,14 @@ function pickKo(id){
   return v;
 }
 const NEG_KO={text:"글자",watermark:"워터마크",logo:"로고"};
+const negKo=()=>negRaw().split(/[,，、\n]/).map(x=>x.trim().replace(/^(no|without|not)\s+/i,"")).filter(Boolean)
+  .map(x=>NEG_KO[x.toLowerCase()]||x).join(", ");
 function composeBaseKo(){
   const c=card(), pf=$("#propFirst").checked;
   const row=(name,id)=>{ const v=pickKo(id); return v?name+": "+v:null; };
   const looks=clause([pf?c.prop:null,c.who,c.build,c.hair,c.top,c.bottom,c.shoes,c.eyes,pf?null:c.prop]);
   const pose=($("#poseIn").value||"").trim();
-  const no=negRaw().split(/[,，、\n]/).map(x=>x.trim().replace(/^(no|without|not)\s+/i,"")).filter(Boolean)
-    .map(x=>NEG_KO[x.toLowerCase()]||x).join(", ");
+  const no=negKo();
   return [looks].concat(iqClausesKo()).concat([
     row("스타일","styleSel"),row("숏 크기","szSel"),row("방향","vwSel"),pose?"포즈: "+pose:null,
     row("앵글","agSel"),row("렌즈","lnSel"),row("심도","dfSel"),row("조명","ltSel"),row("배경","bgSel"),
@@ -2777,13 +2844,30 @@ const KEEP_ALL="Keep everything else identical — same costume, same props, sam
 const negS=()=>cap(neg())+".";                                  // 문장 끝에 붙을 때는 대문자로
 const BR=(ko,en)=>"["+(lang==="en"?en:ko)+"]";                   // 학생이 채울 빈칸 — 보는 언어로만
 
-function pView(p){ return "Keep this exact character — "+keepNow()+". Do not redesign anything. Only change the camera angle: "+
-  p+", standing in the same neutral pose, same plain background, same lighting"+styleTail()+". "+KEEP_ALL+" "+negS(); }
-function pExpr(p){
+/* 국문·영문 짝 — 섹션 프롬프트는 [국문 한 줄, 영문 한 문장]을 차례로 쌓습니다.
+   국문 칸에서 한 줄을 고치면 그 줄만 번역하고 나머지 영문은 그대로 둡니다. */
+const dot=v=>String(v||"").trim().replace(/[.。]+$/,"");
+function keepKo(){
+  const v=($("#keepIn").value||"").trim(); if(v) return v;
+  const c=card(), b=["같은 얼굴","같은 머리"], art=x=>dot(x).replace(/^(a|an|the)\s+/i,"");
+  if(c.top) b.push("같은 상의("+art(c.top)+")"); if(c.prop) b.push("같은 소품("+art(c.prop)+")");
+  const lk=iqOn()?(iq().lock||"").trim():""; if(lk) b.push(lk);
+  return b.join(", ");
+}
+const styleKo=()=>{ const v=pickKo("styleSel"); return v?" 그림 스타일은 "+v+"입니다.":""; };
+const KEEP=()=>["이 캐릭터를 그대로 유지합니다: "+dot(keepKo())+".","Keep this exact character — "+keepNow()+"."];
+const KEEP_ALL2=()=>["나머지는 모두 그대로 둡니다: 의상, 소품, 그림체, 배경, 조명.",KEEP_ALL];
+const NEG2=()=>{ const no=negKo(); return ["넣지 않을 것: "+(no||"없음")+".",negS()]; };
+function pView(p,ko){ return [KEEP(),["디자인을 새로 하지 않습니다.","Do not redesign anything."],
+  ["카메라 방향만 바꿉니다: "+ko+". 같은 중립 자세로 서 있고, 단색 배경과 조명도 같습니다."+styleKo(),
+   "Only change the camera angle: "+p+", standing in the same neutral pose, same plain background, same lighting"+styleTail()+"."],KEEP_ALL2(),NEG2()]; }
+function pExpr(p,ko){
   // 표정만 바꿀 때 소품이 가장 잘 사라집니다 — 유지 항목을 명시해 둡니다
-  return "Keep this exact character — "+keepNow()+". Keep the same framing and the same pose. Only change the expression: "+p+". "+KEEP_ALL+" "+negS(); }
-function pPose(p){ return "Keep this exact character — "+keepNow()+". Only change the pose: "+p+
-  ". Same costume, same props, same drawing style, same plain background, same lighting"+styleTail()+". Full body, the whole pose inside the frame. "+negS(); }
+  return [KEEP(),["화면 구도와 포즈를 그대로 둡니다.","Keep the same framing and the same pose."],
+    ["표정만 바꿉니다: "+ko+".","Only change the expression: "+p+"."],KEEP_ALL2(),NEG2()]; }
+const SAME2=()=>["의상, 소품, 그림체, 단색 배경, 조명은 같습니다."+styleKo(),"Same costume, same props, same drawing style, same plain background, same lighting"+styleTail()+"."];
+const FULL2=()=>["전신이 보이고, 포즈 전체가 화면 안에 들어옵니다.","Full body, the whole pose inside the frame."];
+function pPose(p,ko){ return [KEEP(),["포즈만 바꿉니다: "+ko+".","Only change the pose: "+p+"."],SAME2(),FULL2(),NEG2()]; }
 function shapeKeep(){
   const c=cardEn(), b=["same proportions and height"];
   if(c.hair) b.push("the same hair shape");
@@ -2791,12 +2875,19 @@ function shapeKeep(){
   if(c.prop) b.push("the same "+String(c.prop).replace(/^(a|an|the)\s+/i,"")+" readable in the outline");
   return b.join(", ");
 }
-function pSil(p){ return "Keep this character's exact outer shape — "+shapeKeep()+". "+p+" "+negS(); }
-function pCos(p){
+function shapeKo(){
+  const c=card(), b=["같은 비율과 키"];
+  if(c.hair) b.push("같은 머리 모양"); if(c.top||c.bottom) b.push("같은 옷 모양");
+  if(c.prop) b.push("윤곽에서 알아볼 수 있는 소품("+dot(c.prop)+")");
+  return b.join(", ");
+}
+function pSil(p,ko){ return [["이 캐릭터의 바깥 형태를 그대로 유지합니다: "+shapeKo()+".","Keep this character's exact outer shape — "+shapeKeep()+"."],[ko,p],NEG2()]; }
+function pCos(p,ko){
   // "유지할 것"에 의상이 들어 있어도 모순되지 않도록, 바뀌는 것이 옷이라는 점을 명시적으로 덮어씁니다
-  return "Keep this exact character — "+keepNow()+". The ONLY thing that changes is the clothing: "+p+
-  ". Everything else still holds — same face, same hair, same proportions, same framing, same pose, same plain background, same lighting"+styleTail()+
-  ". The signature prop must still be visible. "+negS(); }
+  return [KEEP(),["바뀌는 것은 옷차림뿐입니다: "+ko+".","The ONLY thing that changes is the clothing: "+p+"."],
+    ["그 밖에는 모두 같습니다: 얼굴, 머리, 비율, 화면 구도, 포즈, 단색 배경, 조명."+styleKo(),
+     "Everything else still holds — same face, same hair, same proportions, same framing, same pose, same plain background, same lighting"+styleTail()+"."],
+    ["고정 소품이 계속 보여야 합니다.","The signature prop must still be visible."],NEG2()]; }
 
 const FIXTEXT={
  generic:()=>"The "+BR("무엇이 바뀌었는지","what changed")+" changed. Restore it to match the reference image exactly. Keep everything else as it is now.",
@@ -3525,15 +3616,31 @@ function tagOf(it){
   return "x"+h.toString(36).slice(0,5);
 }
 const SECS={
- view:{host:"viewList",free:"viewFree",ta:"viewPrompt",make:p=>pView(p),step:()=>t("st.view"),
+ view:{host:"viewList",free:"viewFree",ta:"viewPrompt",make:pView,step:()=>t("st.view"),
        tag:it=>{ const v=VIEWS.find(v=>v[1]===it.p); return v?v[0]:slug(it.n); }},
- expr:{host:"exprList",free:"exprFree",ta:"exprPrompt",make:p=>pExpr(p),step:()=>t("st.expr"),tag:it=>"exp_"+tagOf(it)},
- pose:{host:"poseList",free:"poseFree",ta:"posePrompt",make:p=>pPose(p),step:()=>t("st.pose"),tag:it=>"pose_"+tagOf(it)},
- sil: {host:"silList", free:null,      ta:"silPrompt", make:p=>pSil(p), step:()=>t("st.sil"), tag:it=>"sil_"+tagOf(it)},
- cos: {host:"cosList", free:["cosFree","cosSeasonFree"], ta:"cosPrompt", make:p=>pCos(p), step:()=>t("st.cos"), tag:it=>"cos_"+tagOf(it)}
+ expr:{host:"exprList",free:"exprFree",ta:"exprPrompt",make:pExpr,step:()=>t("st.expr"),tag:it=>"exp_"+tagOf(it)},
+ pose:{host:"poseList",free:"poseFree",ta:"posePrompt",make:pPose,step:()=>t("st.pose"),tag:it=>"pose_"+tagOf(it)},
+ sil: {host:"silList", free:null,      ta:"silPrompt", make:pSil, step:()=>t("st.sil"), tag:it=>"sil_"+tagOf(it)},
+ cos: {host:"cosList", free:["cosFree","cosSeasonFree"], ta:"cosPrompt", make:pCos, step:()=>t("st.cos"), tag:it=>"cos_"+tagOf(it)}
 };
-SECS.act={host:"actList",free:null,ta:"actPrompt",items:actItems,make:actP=>pAct(actP),step:()=>t("st.act"),tag:actTag,
+SECS.act={host:"actList",free:null,ta:"actPrompt",items:actItems,make:pAct,step:()=>t("st.act"),tag:actTag,
   clear:()=>{ const s=actSt(); s.cur={}; s.name=""; lsSet(LS_ACT,s); actPaint(); }};
+/* 선택 항목의 국문 — 각 목록과 같은 순서입니다 */
+const KO_TXT=[
+ [()=>VIEWS.map(v=>v[1]),["정면, 카메라를 똑바로 마주 본다","앞쪽 3/4 방향, 몸을 카메라 쪽으로 45도 돌린다","옆면, 90도 돌아선 완전한 프로필","뒷모습, 카메라를 완전히 등진다","뒤쪽 3/4 방향, 몸을 카메라 반대쪽으로 45도 돌린다","바로 위에서 내려다본 모습"]],
+ [()=>EXPRESSIONS,["힘을 뺀 얼굴, 눈높이는 수평, 입은 편하게 다문다","입꼬리가 살짝 올라가고 눈은 차분하다","입을 벌려 크게 웃고, 눈은 가늘어지며 고개가 살짝 뒤로 젖혀진다","눈꺼풀이 내려오고, 한 손에 턱을 괴고, 눈은 옆을 본다","눈썹이 모이고, 입술을 살짝 오므리고, 눈은 한 점에 고정된다","눈꺼풀이 반쯤 감기고, 어깨가 처지고, 입이 조금 벌어진다","눈을 감고, 어깨가 내려가며, 입으로 길게 숨을 내쉰다","얼굴에 힘이 풀리고, 눈의 초점이 흐리고, 입이 조금 벌어진다",
+  "눈이 커지고, 입이 조금 벌어지고, 어깨가 올라간다","눈이 아주 커지고, 눈썹이 높이 올라가고, 입이 벌어지고, 고개가 뒤로 빠진다","눈을 내리깔고, 입술을 꾹 다물고, 턱이 살짝 떨린다","눈을 질끈 감고, 입을 크게 벌리고, 뺨에 눈물이 흐른다","이를 악물고, 눈썹을 내리고, 정면을 바라본다","입을 크게 벌리고, 눈썹을 세게 내리고, 목에 힘이 들어가고, 몸이 앞으로 쏠린다","커진 눈이 이리저리 움직이고, 어깨가 올라가고, 두 손이 가슴 가까이 있다","코를 찡그리고, 윗입술이 올라가고, 고개를 살짝 돌린다","눈썹 가운데가 올라가고, 눈을 내리깔고, 어깨가 처진다","눈길을 아래로 피하고, 뺨이 붉어지고, 어깨를 움츠린다","턱을 살짝 들고, 가슴을 펴고, 입을 다문 채 작게 웃는다","한쪽 눈썹을 올리고, 눈을 가늘게 뜨고, 고개를 갸웃한다",
+  "눈이 위쪽 옆으로 갔다가 정면에 멈추고 턱에 힘이 들어간다. 결심하는 순간이다","입은 일부러 평평하게 다물고 있지만 눈에서 감정이 새어 나온다","반응하는 도중에 포착된 순간, 몸은 이미 움직이는데 얼굴은 아직 따라오지 못했다","화면 밖의 무언가를 보고, 온몸이 시선을 따라간다"]],
+ [()=>POSES,["편하게 서서 한쪽 다리에 체중을 싣고 두 팔을 옆에 둔다","걷기의 컨택트 포즈, 한 발은 앞에 한 발은 뒤에 있고 팔은 반대로 흔든다","걷기의 패싱 포즈, 두 다리가 모이고 한쪽 무릎이 올라온다","전속력으로 달린다. 두 발이 모두 땅에서 떨어지고 팔을 힘차게 젓는다","몸은 앞을 향한 채 한쪽 어깨 너머로 돌아본다",
+  "점프의 최고점, 무릎을 끌어 올린다","점프에서 착지한다. 무릎을 깊이 굽히고 한 손으로 땅을 짚는다","까치발로 서서 높은 선반 위로 손을 뻗는다","두 팔로 무거운 것을 들고 균형을 잡으려 몸을 뒤로 젖힌다","무거운 물건에 온몸을 기대어 민다","균형을 잃고 두 팔을 벌린 채 뒤로 넘어진다",
+  "의자에 앉아 팔꿈치를 무릎에 대고 앞으로 숙인다","바닥에 앉아 무릎을 가슴까지 끌어안는다","쪼그려 앉아 땅 위의 작은 것을 들여다본다","무언가 뒤에 숨어 머리와 한 손만 보인다","엎드려 두 손으로 턱을 괸다"]],
+ [()=>SILHOUETTES,["이 캐릭터를 흰 배경 위의 검은 실루엣으로 그립니다. 안쪽 디테일, 얼굴, 외곽선 없이 바깥 형태만 남깁니다. 비율과 옷의 형태, 고정 소품이 윤곽에서 읽혀야 합니다.","이 캐릭터를 흰 배경 위의 검은 실루엣으로, 서로 다른 세 포즈로 나란히 그립니다. 안쪽 디테일은 없습니다. 세 포즈 모두에서 누구인지 알아볼 수 있어야 합니다.","캐릭터를 같은 크기로 두 번 나란히 보여 줍니다. 왼쪽은 색이 있는 원본, 오른쪽은 같은 포즈의 흰 배경 위 검은 실루엣입니다. 실루엣 안쪽에는 디테일이 없습니다.","이 캐릭터를 흰 배경 위의 검은 실루엣으로 그립니다. 그다음 윤곽에서 알아보기 어려운 부분만 빨간 선으로 표시합니다. 비율은 그대로 유지합니다."]],
+ [()=>COSTUMES,["같은 옷의 봄 차림, 얇은 겉옷 한 겹을 걸치고 소매를 걷어 올린다","같은 옷의 여름 차림, 짧은 소매에 얇고 가벼운 천","같은 옷의 가을 차림, 니트를 한 겹 더하고 소매가 길다","같은 옷의 한겨울 차림, 두꺼운 외투에 목도리를 두 번 감고 여러 겹 껴입는다","비에 흠뻑 젖어 머리가 납작해지고 옷이 몸에 달라붙는다","같은 옷 위에 우비를 입고 모자를 쓴다","눈을 맞으며 서 있고, 어깨와 머리에 눈이 쌓인다","강한 바람에 옷과 머리가 한쪽으로 날린다","찌는 더위에 옷깃을 풀고 소매를 걷고, 피부가 땀에 젖는다","추위에 떨며 어깨를 웅크리고 손을 소매 안으로 넣는다",
+  "평범한 평상복","집에서만 입는 편한 옷","잠자리에 들 준비가 된 잠옷","교복","운동복 한 벌과 운동화","몸에 맞춘 양복","이브닝드레스","결혼식 하객 차림","이 캐릭터가 속한 문화의 전통 의상","소매를 걷은 작업복","같은 옷 위에 요리사 앞치마를 두른다","같은 옷 위에 흰 가운을 입는다","이름표가 달린 근무복","수영복","등산복에 작은 배낭","평소보다 밝고 과장된 무대 의상",
+  "일이 잘못된 뒤라 더럽고 찢어진 옷","남에게 물려받아 한 치수 큰 옷","빳빳하고 주름 없는 새 옷","몇 년 동안 입은 같은 옷, 색이 바래고 부드러워졌으며 한 군데를 기웠다"]]
+];
+const koText=(m=>p=>{ if(!m) m=new Map(KO_TXT.flatMap(([src,ko])=>{ const a=src(), en=Array.isArray(a[0])?a.flatMap(g=>g[2].map(x=>x[0])):a; return en.map((x,i)=>[x,ko[i]||x]); }));
+  return m.get(p)||p; })(null);
 const HDR_RE=/^###[^\n]*$/mg, HDR_ONE=/^###[^\n]*$/m;
 const hdr=(i,label)=>"### "+i+" · "+label;
 
@@ -3541,19 +3648,49 @@ const hdr=(i,label)=>"### "+i+" · "+label;
 const freeIds=k=>{ const f=SECS[k].free; return !f?[]:(Array.isArray(f)?f:[f]); };
 function secItems(k){
   if(SECS[k].items) return SECS[k].items();
-  let list=selOf(SECS[k].host);
+  let list=selOf(SECS[k].host).map(x=>Object.assign(x,{ko:koText(x.p)}));
   freeIds(k).forEach(id=>{ const el=$("#"+id); if(!el) return;
-    const x=(el.value||"").trim(); if(x) list=list.concat([{p:x,n:x,e:x}]); });
+    const x=(el.value||"").trim(); if(x) list=list.concat([{p:dot(enOf(x)),ko:dot(x),n:x,e:x,en:dot(enOf(x))}]); });
   return list;
+}
+const secText=(q,f)=>q.map((x,i)=>hdr(i+1,f==="ko"?x.label:x.labelEn)+"\n"+x[f]).join("\n\n");
+/* 국문 칸을 직접 고쳤을 때 — 그대로인 줄은 짝이 되는 영문을 쓰고, 바뀐 줄만 옮깁니다 */
+function secOwn(s,ko){
+  s.moved=[]; const out=[]; let cur=null;
+  ko.split("\n").forEach(l=>{ const x=l.trim(); if(!x) return;
+    if(HDR_ONE.test(x)){ cur=[]; out.push([s.lines.get(x)||x,cur]); return; }
+    if(!cur){ cur=[]; out.push(["",cur]); }
+    if(s.lines.has(x)){ cur.push(s.lines.get(x)); return; }
+    if(hasKo(x)) s.moved.push(x);
+    cur.push(cap(enOf(x))+"."); });
+  return out.map(b=>(b[0]?b[0]+"\n":"")+b[1].join(" ")).join("\n\n");
 }
 /* force=true 면 덮어쓰기(선택이 바뀐 경우), false 면 학생이 고친 내용을 지킴(언어 전환 등) */
 function secRender(k,force){
-  const s=SECS[k], ta=$("#"+s.ta); if(!ta) return;
-  const items=secItems(k);
-  const q=items.map(it=>({tag:s.tag(it),label:it.n,prompt:s.make(it.p)}));
-  const txt=q.map((x,i)=>hdr(i+1,x.label)+"\n"+x.prompt).join("\n\n");
+  const s=SECS[k], ta=$("#"+s.ta), tk=$("#"+s.ta+"Ko"); if(!ta) return;
+  const q=secItems(k).map(it=>{ const prs=s.make(it.p,it.ko);
+    return {tag:s.tag(it),label:it.n,labelEn:it.en||it.e||it.n,lines:prs,prompt:prs.map(x=>x[1]).join(" "),ko:prs.map(x=>x[0]).join("\n")}; });
+  if(!s.lines) s.lines=new Map();
+  if(force||!tk.value||tk.value===s.renderedKo){ s.moved=[]; s.lines.clear(); tk.value=s.renderedKo=secText(q,"ko"); }
+  q.forEach((x,i)=>{ s.lines.set(hdr(i+1,x.label),hdr(i+1,x.labelEn)); x.lines.forEach(l=>s.lines.set(l[0],l[1])); });
+  const txt=tk.value===s.renderedKo?secText(q,"prompt"):secOwn(s,tk.value);
   if(force || !ta.value || ta.value===s.rendered){ ta.value=txt; s.queue=q; s.rendered=txt; }
-  countSel(s.host,k);
+  countSel(s.host,k); secTrPaint();
+}
+function secKoInput(k){
+  const s=SECS[k], ta=$("#"+s.ta), tk=$("#"+s.ta+"Ko");
+  (s.moved||[]).forEach(x=>TR.miss.delete(x));                 // 쓰다 만 줄은 번역하지 않습니다
+  ta.value=s.rendered=tk.value===s.renderedKo?secText(s.queue||[],"prompt"):secOwn(s,tk.value);
+  trSchedule(); secTrPaint();
+}
+/* 영문에 아직 한국어가 남아 있는데 번역 중이면 보내지 않고 기다립니다 */
+const secWaiting=k=>!!SECS[k]&&trPending()&&secParse(k).some(x=>hasKo(x.prompt));
+function secTrPaint(){
+  $$(".trSec").forEach(e=>{ const k=e.dataset.sec, s=SECS[k], left=secParse(k).some(x=>hasKo(x.prompt));
+    const typed=(s.moved||[]).length||freeIds(k).some(id=>hasKo($("#"+id).value))||
+      (k==="act"&&actItems().some(it=>actUsed(it.p).some(p=>hasKo(actTxt(it.p,p.k)))));
+    const show=left?TR.key!=="tl.done":typed&&TR.key==="tl.done";
+    e.textContent=show?TR.msg||"":""; e.classList.toggle("bad",show&&(TR.key==="tl.fail"||TR.key==="tl.quota")); });
 }
 /* 미리보기를 다시 블록으로 읽음 — 보이는 그대로가 전송됩니다 */
 function secParse(k){
@@ -3567,7 +3704,7 @@ function secParse(k){
     label:labels[i]||String(i+1)}));
 }
 async function runSec(k){
-  if(k==="act"&&actWaiting()){ say(t("tl.wait"),{err:true}); return; }
+  if(secWaiting(k)){ say(t("tl.wait"),{err:true}); return; }
   const s=SECS[k], a=shotById(S.anchorId);
   if(!a){ say(t("msg.noanchor"),{err:true}); return; }
   const q=secParse(k);
@@ -3590,7 +3727,7 @@ function secOnly(k,cbId){
 }
 /* 복사 — 키가 없는 무료 경로의 유일한 출구이므로, 복사한 것도 기록에 남깁니다 */
 function secCopy(k){
-  if(k==="act"&&actWaiting()){ say(t("tl.wait"),{err:true}); return; }
+  if(secWaiting(k)){ say(t("tl.wait"),{err:true}); return; }
   const s=SECS[k], q=secParse(k);
   if(!q.length){ say(t("msg.nosel"),{err:true}); return; }
   copy($("#"+s.ta).value);
@@ -3801,7 +3938,8 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
 
   $$(".cc,.lc").forEach(i=>i.addEventListener("input",syncAll));
   $("#poseIn").addEventListener("input",()=>{ saveCfg({pose:$("#poseIn").value}); syncAll(); });
-  $("#keepIn").addEventListener("input",()=>{ saveCfg({keep:$("#keepIn").value}); secRenderAll(false); fixApply(); });
+  let keepWas=""; $("#keepIn").addEventListener("input",()=>{ TR.miss.delete(keepWas); keepWas=$("#keepIn").value.trim();
+    saveCfg({keep:$("#keepIn").value}); secRenderAll(false); fixApply(); trSchedule(); });
   $("#btnKeepFromCard").onclick=()=>{ $("#keepIn").value=keepAuto(); saveCfg({keep:keepAuto()}); };
   $("#noPeople").addEventListener("change",syncAll);
   $("#propFirst").addEventListener("change",()=>{ saveCfg({propFirst:$("#propFirst").checked}); syncAll(); });
@@ -3824,6 +3962,8 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
     if(!TR.whole) $("#basePrompt").value=$("#basePromptKo").value;
     trSchedule(); });
   $("#btnTr").onclick=()=>{ if(!TR.miss.size&&!TR.whole){ trSchedule(); return; } trRun(); };
+  $$(".trNow").forEach(b=>b.onclick=$("#btnTr").onclick);
+  $$("[data-koc]").forEach(b=>b.onclick=()=>copy($("#"+SECS[b.dataset.koc].ta+"Ko").value));
   $("#btnGen1").onclick=()=>trPending()?say(t("tl.wait"),{err:true}):generate({prompt:$("#basePrompt").value,step:t("st.l1"),tag:"front",kind:"C"});
   $("#btnCopy1").onclick=()=>trPending()?say(t("tl.wait"),{err:true}):copy($("#basePrompt").value);
   $("#btnSaveTxt").onclick=()=>saveText("[국문]\n"+$("#basePromptKo").value+"\n\n[English]\n"+$("#basePrompt").value+"\n","character_base.txt");
@@ -3848,7 +3988,9 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
     $("#btn"+C+"Batch").onclick=()=>runSec(k);
     $("#btn"+C+"Copy").onclick=()=>secCopy(k);
     $("#btn"+C+"None").onclick=()=>secClear(k);
-    freeIds(k).forEach(id=>{ const el=$("#"+id); if(el) el.addEventListener("input",()=>secRender(k,true)); });
+    freeIds(k).forEach(id=>{ const el=$("#"+id); if(!el) return; let was="";
+      el.addEventListener("input",()=>{ TR.miss.delete(was); was=el.value.trim(); secRender(k,true); trSchedule(); }); });
+    $("#"+SECS[k].ta+"Ko").addEventListener("input",()=>secKoInput(k));
   });
 
   actInit();
