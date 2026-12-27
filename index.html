@@ -102,6 +102,30 @@ textarea.prompt.multi{min-height:210px}
 .chip:hover{border-color:var(--teal); color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff}
 
+/* ---- 동작·표정 조합 ---- */
+:root{--act:#7a35b0}
+@media (prefers-color-scheme:dark){ :root{--act:#c08cf0} }
+.actWrap{display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:18px; align-items:start; margin-top:14px}
+#actList{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px}
+#actList .optgrp{grid-column:1/-1}
+.actP{min-width:0}
+.actP select:disabled{opacity:.45}
+.actP.set select{border-color:var(--teal)}
+.actNote{display:block; font-size:12px; color:var(--ink-3)}
+.actSide{position:sticky; top:104px; border:1px solid var(--line); border-radius:10px; background:var(--bg); padding:10px 12px 12px}
+.actSide svg{display:block; width:100%; height:auto}
+#actFace{width:92px; margin:0 auto}
+#actSum{font-size:13px; margin:8px 0 0}
+.actKeyline{font-size:12px; color:var(--ink-3); margin:6px 0 0}
+.actKeyline i{display:inline-block; width:14px; height:4px; border-radius:2px; vertical-align:middle; margin-right:4px}
+.actItem{display:inline-flex}
+.actItem .chip:first-child{border-radius:999px 0 0 999px; border-right:0}
+.actItem .chip:last-child{border-radius:0 999px 999px 0}
+#actSaved:not(:empty){margin-top:10px}
+@media (max-width:660px){ .actWrap{grid-template-columns:minmax(0,1fr)}
+  .actSide{order:-1; position:static} #actPv{max-width:260px; margin:0 auto} }
+@media (max-width:430px){ #actList{grid-template-columns:minmax(0,1fr)} }
+
 /* ---- 확인 창 ---- */
 #ask{position:fixed; inset:0; z-index:420; background:rgba(16,22,24,.42); padding:20px;
   display:none; align-items:center; justify-content:center}
@@ -422,7 +446,7 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
   </div>
 
   <div class="card">
-    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-24 v2</small></h2>
+    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-27 v5</small></h2>
     <p class="hint tight" data-i18n="c.baseHint">카드 내용이 자동 조립됩니다. 직접 고치면 고친 내용이 전송됩니다.</p>
     <div class="grid g2 bi">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
@@ -498,6 +522,40 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
       <button class="btn sm" id="btnViewCopy" data-i18n="b.copyAll">프롬프트 복사</button>
       <button class="btn sm" id="btnViewNone" data-i18n="b.none">선택 해제</button>
     </div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="act.title">동작 · 표정 조합</h2>
+    <p class="hint tight" data-i18n="act.hint"></p>
+    <h3 class="sec" data-i18n="act.pre">성격에서 시작하기</h3>
+    <div class="chips" id="actPre"></div>
+    <div class="actWrap">
+      <div id="actList"></div>
+      <div class="actSide">
+        <div id="actPv"></div>
+        <div id="actFace"></div>
+        <p id="actSum" aria-live="polite"></p>
+        <p class="actKeyline"><i style="background:#e0ac70"></i><span data-i18n="act.kSet">내가 정한 부위</span> <b id="actNum">0</b><br>
+          <i style="background:#ddd5ca; outline:1px solid #aaa094"></i><span data-i18n="act.kFree">정하지 않은 부위</span><br>
+          <i style="background:var(--act)"></i><span data-i18n="act.kLine">동작선</span></p>
+        <p class="actKeyline" id="actOwn" data-i18n="act.own"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <input type="text" id="actName" style="flex:1 1 180px; width:auto; min-width:0">
+      <button class="btn sm" id="btnActAdd" data-i18n="act.add">이 조합 담기</button>
+    </div>
+    <div class="chips" id="actSaved"></div>
+    <h3 class="sec" data-i18n="e.preview">보낼 프롬프트</h3>
+    <p class="hint tight" data-i18n="act.prevHint"></p>
+    <textarea class="prompt multi" id="actPrompt" spellcheck="false"></textarea>
+    <p class="actKeyline" id="actTr"></p>
+    <div class="selbar">
+      <button class="btn pri sm" id="btnActBatch" data-i18n="act.gen">이 동작으로 생성</button>
+      <button class="btn sm" id="btnActCopy" data-i18n="b.copyAll">프롬프트 복사</button>
+      <button class="btn sm" id="btnActNone" data-i18n="act.clear">부위 비우기</button>
+    </div>
+    <div class="why" style="margin-top:12px" data-i18n-html="act.why"></div>
   </div>
 
   <div class="card">
@@ -730,7 +788,7 @@ footer.note{color:var(--ink-3); font-size:12px; text-align:center; margin-top:30
             <option value="side">옆면</option><option value="back">뒷면</option>
           </optgroup>
           <optgroup label="그 밖" id="inGrpEtc">
-            <option value="expr">표정</option><option value="pose">포즈</option>
+            <option value="expr">표정</option><option value="pose">포즈</option><option value="act">동작 조합</option>
             <option value="sil">실루엣</option><option value="cos">의상</option><option value="etc">기타</option>
           </optgroup>
         </select></label>
@@ -1463,6 +1521,24 @@ const T={
 "e.viewFree":["직접 쓰는 뷰","Write your own view"],
 "e.viewFreeE":["영어로 — 예: turned 30 degrees, looking down at the floor","in English — e.g. turned 30 degrees, looking down at the floor"],
 "e.view4":["4뷰 전체 선택","Select the 4 core views"],
+"act.title":["동작 · 표정 조합","Acting builder"],
+"act.hint":["캐릭터는 그대로 두고, 몸과 얼굴을 부위별로 골라 하나의 동작을 만듭니다. 4~5곳부터 시작하고, 더 고를수록 구체적인 연기가 됩니다.","The character stays the same. Choose the body and face part by part to build one pose. Start with four or five; the more you choose, the more specific the acting."],
+"act.pre":["성격에서 시작하기","Start from a personality"],
+"act.pv":["고른 부위로 만든 동작 미리보기","Preview of the pose you built"],
+"act.empty":["먼저 부위를 하나 이상 고르세요.","Choose at least one part first."],
+"act.kSet":["내가 정한 부위","Decided by you"],"act.kFree":["정하지 않은 부위","Left to the AI"],"act.kLine":["동작선","Line of action"],
+"act.own":["직접 쓴 부위는 이 그림에 나타나지 않지만 프롬프트에는 들어갑니다.","Parts you wrote yourself are not drawn here, but they are in the prompt."],
+"act.ownPh":["예: 소매 끝을 만지작거린다","e.g. fiddling with the cuff of the sleeve"],
+"act.namePh":["조합 이름 (선택)","Name this pose (optional)"],
+"act.add":["이 조합 담기","Keep this pose"],"act.del":["이 조합 빼기","Remove this pose"],
+"act.added":["담았습니다. 부위를 바꿔 다른 동작을 만들어 보세요.","Kept. Change a part to build another one."],
+"act.dup":["이미 담은 조합입니다.","You already kept this one."],"act.full":["12개까지 담을 수 있습니다.","You can keep up to 12."],
+"act.gen":["이 동작으로 생성","Generate this pose"],"act.genN":["동작 #개 모두 생성","Generate all # poses"],"act.clear":["부위 비우기","Clear all parts"],
+"act.prevHint":["담아 둔 조합과 지금 만드는 조합이 여기 들어갑니다. 고치면 고친 내용이 전송됩니다. 키가 없으면 복사해서 기준 이미지와 함께 무료 Gemini 앱에 넣으세요.","The poses you kept and the one you are building appear here. Edits here are what gets sent. No key? Copy this and paste it into the free Gemini app with your anchor image."],
+"act.offHand":["두 손을 함께 쓰는 동작이라 쉽니다.","Off: both hands are already in use."],
+"act.offWt":["이 다리 자세에서는 따로 정하지 않습니다.","Off: this leg position already sets the weight."],
+"act.offGaze":["눈을 감아 시선이 보이지 않습니다.","Off: the eyes are shut."],
+"act.why":["<b>성격은 단어가 아니라 몸에서 보입니다.</b> 성격 버튼은 네 부위만 채우는 시작점입니다. 한 부위만 반대로 바꿔 보세요. 가슴은 폈는데 발끝을 모으면, 자신 있는 척하는 사람이 됩니다.","<b>Personality shows in the body, not in the adjective.</b> The buttons fill only four parts to get you started. Now flip just one of them. Open the chest but turn the toes in, and you get someone who is only acting confident."],
 "e.expr":["표정","Expressions"],
 "e.exprHint":["감정 단어가 아니라 몸의 상태로 적혀 있습니다. 그대로 쓰거나 아래에서 직접 쓰세요.","Each one is written as a body state, not an emotion word. Use them as they are, or write your own below."],
 "e.exprFree":["직접 쓰는 표정","Write your own expression"],
@@ -1540,7 +1616,7 @@ const T={
 "ck.7":["자가 채점표를 채웠다","The self-assessment is complete"],
 "ck.8":["왜 이 버전을 골랐는지 적었다","You wrote down why you chose this version"],
 "st.l1":["L1 기준 이미지","L1 anchor"],"st.sketch":["L1 내 이미지 활용","L1 from my image"],"st.up":["L2 업로드한 기준","L2 uploaded anchor"],
-"st.view":["L2 턴어라운드","L2 turnaround"],"st.expr":["L2 표정","L2 expression"],"st.pose":["L2 액션 포즈","L2 action pose"],
+"st.view":["L2 턴어라운드","L2 turnaround"],"st.expr":["L2 표정","L2 expression"],"st.pose":["L2 액션 포즈","L2 action pose"],"st.act":["L2 동작 조합","L2 acting"],
 "st.sil":["L2 실루엣","L2 silhouette"],"st.cos":["L2 의상 베리에이션","L2 costume variation"],"st.fix":["L2 수정","L2 fix"],
 "st.loc":["L3 빈 공간","L3 empty space"],"st.lshot":["L3 공간 3샷","L3 space shots"],"st.combo":["L3 합성","L3 composite"],
 "msg.copied":["복사했습니다. 무료 Gemini 앱에 붙여 넣으세요.","Copied. Paste it into the free Gemini app."],
@@ -1601,7 +1677,7 @@ Object.assign(T,{
 "in.grpView":["턴어라운드","Turnaround"],"in.grpEtc":["그 밖","Other"],
 "in.name":["항목 이름","Item name"],
 "in.nameE":["표정·포즈처럼 여러 장일 때 — 앱에서 쓴 이름과 같게 적어야 A와 B가 짝이 됩니다","for expressions and poses — use the same name as in the app so A and B pair up"],
-"it.view":["턴어라운드","Turnaround"],"it.expr":["표정","Expression"],"it.pose":["포즈","Pose"],
+"it.view":["턴어라운드","Turnaround"],"it.expr":["표정","Expression"],"it.pose":["포즈","Pose"],"it.act":["동작 조합","Acting"],
 "it.front":["정면","Front"],"it.threeq":["3/4 측면","Three-quarter"],"it.side":["옆면","Side"],"it.back":["뒷면","Back"],
 "it.sil":["실루엣","Silhouette"],"it.cos":["의상","Costume"],"it.etc":["기타","Other"],
 "ab.title":["A / B 비교 시트","A / B comparison sheet"],
@@ -1819,7 +1895,10 @@ const pickEn=id=>enOf(pick(id));
 const trPending=()=>!!TR.timer||TR.running;
 function trState(k,extra){ const e=$("#trState"); if(!e) return;
   e.textContent=k?t(k)+(extra||"")+(k==="tl.done"&&TR.web?" "+t("tl.web"):""):"";
-  e.classList.toggle("bad",k==="tl.fail"||k==="tl.quota"); }
+  e.classList.toggle("bad",k==="tl.fail"||k==="tl.quota");
+  /* 조합 카드에 직접 쓴 한국어가 있으면 같은 상태를 그 자리에서도 보여 줍니다 */
+  const a=$("#actTr"), own=actItems().some(it=>actUsed(it.p).some(p=>hasKo(actTxt(it.p,p.k))));
+  if(a) a.textContent=own?(k==="tl.done"&&TR.miss.size?"":e.textContent):""; }
 function trTidy(x,whole){ x=String(x||"").trim(); if(whole) return x;
   x=x.replace(/[.。]+$/,""); return /^[A-Z][a-z]/.test(x)?x[0].toLowerCase()+x.slice(1):x; }
 
@@ -2138,6 +2217,378 @@ function iqClausesKo(){
 }
 
 /* ============================================================
+   동작·표정 조합 — 성격을 단어로 적지 않고 부위별로 나누어 정합니다.
+   고른 부위만 프롬프트에 들어가고, 미리보기 인형이 바로 따라 움직입니다.
+   항목 = [키, 영문 프롬프트, 국문, 영문 라벨, 인형 값, 표시]
+   표시: both 두 손을 함께 씀 · free 무게중심을 따로 정할 수 없음 · shut 시선이 안 보임
+   ============================================================ */
+const LS_ACT="cm.act", ACT_MAX=12;
+const ACT=[
+ {k:"back",g:"body",l:["어깨와 등","Shoulders & back"],h:"shoulders and back",o:[
+  ["open","back straight, shoulders pulled back, chest open","곧게 펴고 가슴을 연다","Straight, chest open",{lean:-3,curl:-6}],
+  ["hunch","shoulders rolled in, upper back hunched over","웅크리고 등을 굽힌다","Hunched, back rounded",{lean:6,curl:26,sh:5}],
+  ["lean","upper body leaning well forward","상체를 앞으로 기울인다","Leaning forward",{lean:26,curl:4}],
+  ["away","upper body leaning back, away from what is in front","상체를 뒤로 뺀다","Leaning away",{lean:-18,curl:4}],
+  ["slump","shoulders hanging low, chest sunken","어깨를 축 늘어뜨린다","Shoulders hanging low",{lean:3,curl:15,sh:-5}],
+  ["shrug","shoulders raised up toward the ears","어깨를 귀까지 올린다","Shoulders up to the ears",{sh:10}],
+  ["uneven","one shoulder clearly lower than the other","한쪽 어깨만 떨어뜨린다","One shoulder dropped",{skew:9,lean:-2}],
+  ["twist","upper body twisted to one side while the hips stay where they are","골반은 두고 상체만 튼다","Torso twisted, hips still",{tw:.45,lean:4}]]},
+ {k:"head",g:"body",l:["고개","Head"],h:"head",o:[
+  ["level","head held level","똑바로 든다","Held level",{}],
+  ["up","chin lifted","턱을 치켜든다","Chin lifted",{tilt:-14,fy:-4}],
+  ["down","chin tucked down toward the chest","턱을 당겨 숙인다","Chin tucked down",{tilt:20,fy:5}],
+  ["side","head tilted to one side","옆으로 갸웃한다","Tilted to one side",{roll:17}],
+  ["push","head pushed forward ahead of the shoulders","앞으로 쭉 내민다","Pushed forward",{push:11,tilt:8}],
+  ["pull","head pulled back, chin drawn in","뒤로 뺀다","Pulled back",{push:-9,fy:2}],
+  ["turn","head turned to look back over one shoulder","어깨 너머로 돌린다","Turned over one shoulder",{turn:-7}],
+  ["sink","head sunk down between the shoulders","어깨 사이로 움츠린다","Sunk between the shoulders",{sink:8}]]},
+ {k:"hand",g:"body",l:["손과 팔","Hands & arms"],h:"hands and arms",o:[
+  ["hip","one hand resting on the hip","한 손을 허리에 얹는다","One hand on the hip",{a:"hip"}],
+  ["clasp","both hands clasped together in front of the chest","가슴 앞에서 맞잡는다","Clasped at the chest",{a:"clasp",b:"clasp"},"both"],
+  ["reach","one hand reaching out ahead of the body","앞으로 먼저 뻗는다","Reaching out first",{a:"reach"}],
+  ["cross","arms crossed over the chest","팔짱을 낀다","Arms crossed",{a:"cross",b:"cross"},"both"],
+  ["pocket","one hand pushed deep into a pocket","한 손을 주머니에 넣는다","One hand in a pocket",{a:"pocket"}],
+  ["point","one arm raised, index finger pointing straight ahead","손가락으로 가리킨다","Pointing",{a:"point"}],
+  ["chin","one hand held to the chin","턱을 만진다","Hand to the chin",{a:"chin"}],
+  ["mouth","one hand covering the mouth","입을 가린다","Covering the mouth",{a:"mouth"}],
+  ["nape","one hand rubbing the back of the neck","뒷목을 만진다","Rubbing the neck",{a:"nape"}],
+  ["fist","one fist raised high above the head","주먹을 높이 든다","Fist raised high",{a:"high"}],
+  ["palms","both forearms out to the sides, palms turned up","두 손바닥을 펴 보인다","Both palms up",{a:"palm",b:"palm"},"both"],
+  ["self","both arms wrapped around their own body","두 팔로 몸을 감싼다","Arms around the body",{a:"self",b:"self"},"both"],
+  ["behind","both hands held behind the back","두 손을 등 뒤로 숨긴다","Both hands behind the back",{a:"behind",b:"behind"},"both"],
+  ["sides","both arms straight down at the sides, fists clenched","두 주먹을 꽉 쥐고 내린다","Fists clenched at the sides",{a:"stiff",b:"stiff"},"both"],
+  ["wind","both arms swung back behind the body, ready to swing forward","두 팔을 뒤로 당긴다","Both arms swung back",{a:"wind",b:"wind"},"both"],
+  ["headhold","both hands gripping the head","두 손으로 머리를 감싼다","Both hands on the head",{a:"skull",b:"skull"},"both"]]},
+ {k:"hand2",g:"body",l:["다른 손","The other hand"],h:"other hand",o:[
+  ["hang","the other arm hanging loose","힘을 빼고 늘어뜨린다","Hanging loose",{b:"hang"}],
+  ["hem","the other hand gripping the hem of the top","옷자락을 쥔다","Gripping the hem",{b:"hem"}],
+  ["fist2","the other hand clenched into a fist at the side","옆에서 주먹을 쥔다","Clenched at the side",{b:"stiff"}],
+  ["hip2","the other hand resting on the other hip","반대쪽 허리에 얹는다","On the other hip",{b:"hip"}],
+  ["pocket2","the other hand in a pocket","주머니에 넣는다","In a pocket",{b:"pocket"}],
+  ["swing","the other arm swung out behind the body","몸 뒤로 뻗는다","Swung out behind",{b:"back"}],
+  ["hold","the other hand holding the opposite upper arm","반대쪽 팔을 붙잡는다","Holding the opposite arm",{b:"self"}],
+  ["wide2","the other arm held out to the side for balance","옆으로 벌려 균형을 잡는다","Out to the side for balance",{b:"out"}]]},
+ {k:"legs",g:"body",l:["발과 다리","Feet & legs"],h:"feet and legs",o:[
+  ["wide","feet planted wider than the shoulders","어깨보다 넓게 딛는다","Wider than the shoulders",{A:[20,20],B:[-20,-20]}],
+  ["in","feet close together, toes turned in toward each other","발끝을 안으로 모은다","Toes turned in",{A:[9,-3],B:[-9,3],toe:-1}],
+  ["step","one foot already stepping out in front, the back heel lifting","한 발이 이미 나가 있다","One foot already out",{A:[38,8],B:[-20,-42],heel:1}],
+  ["close","feet together, legs straight","두 발을 붙이고 선다","Feet together",{A:[3,3],B:[-3,-3]}],
+  ["loose","one knee bent and relaxed, the other leg straight","한쪽 무릎에 힘을 뺀다","One knee relaxed",{A:[34,-12],B:[-3,-3],soft:1}],
+  ["ankle","standing with the ankles crossed","발목을 엇갈려 선다","Ankles crossed",{A:[-7,-11],B:[7,11]}],
+  ["retreat","one foot stepping back, the weight ready to follow","한 발을 뒤로 뺀다","One foot stepping back",{A:[5,3],B:[-34,-30]}],
+  ["tiptoe","up on tiptoes, heels off the ground","발끝으로 선다","On tiptoes",{A:[5,3],B:[-5,-3],tip:1}],
+  ["walk","mid-stride in a walk, one foot in front and one behind","걷는 중이다","Walking",{A:[24,14],B:[-18,-32],heel:1}],
+  ["run","running, one knee driving forward, the back leg kicked up behind","달리는 중이다","Running",{A:[62,-6],B:[-26,-78],air:7},"free"],
+  ["crouch","crouching low, both knees bent deeply","쪼그려 앉는다","Crouching low",{A:[104,-34],B:[84,-44]},"free"],
+  ["kneel","down on one knee","한쪽 무릎을 꿇는다","Down on one knee",{A:[88,0],B:[2,-86]},"free"],
+  ["sit","sitting on a plain stool, feet on the floor","의자에 앉는다","Sitting on a stool",{A:[86,4],B:[78,-10],stool:1},"free"],
+  ["floor","sitting on the floor with the knees pulled up","바닥에 무릎을 세우고 앉는다","On the floor, knees up",{A:[142,24],B:[132,16]},"free"],
+  ["jump","in mid-air, both feet off the ground, knees bent","공중에 떠 있다","In mid-air",{A:[62,-38],B:[18,-66],air:20},"free"]]},
+ {k:"wt",g:"body",l:["무게중심","Weight"],h:"weight",o:[
+  ["even","weight even on both feet","두 발에 똑같이 싣는다","Even on both feet",{}],
+  ["one","all the weight on one leg, the hips pushed out to that side","한쪽 다리에 싣고 골반을 뺀다","On one leg, hip out",{hip:-9,lean:6}],
+  ["fore","weight tipped forward over the toes","발가락 쪽으로 쏠린다","Forward over the toes",{rot:9}],
+  ["heel","weight rocked back on the heels","뒤꿈치 쪽으로 물러난다","Back on the heels",{rot:-9}],
+  ["low","weight sunk low, both knees soft and bent","무릎을 굽혀 낮춘다","Sunk low, knees bent",{bend:20}],
+  ["off","off balance, just about to tip over","막 넘어지려 한다","About to tip over",{rot:17}]]},
+ {k:"gaze",g:"face",l:["시선","Gaze"],h:"gaze",o:[
+  ["front","eyes looking straight at the camera","정면을 똑바로 본다","Straight ahead",{gx:0,gy:0}],
+  ["down","eyes looking down at the floor","바닥을 내려다본다","Down at the floor",{gx:.1,gy:1}],
+  ["goal","eyes locked on the place they are heading for","가려는 곳만 본다","Locked on where they are going",{gx:1,gy:0,turn:4}],
+  ["side","eyes sliding sideways while the head stays still","고개는 두고 곁눈질한다","Sideways glance",{gx:-1,gy:.1}],
+  ["up","eyes looking up","위를 올려다본다","Looking up",{gx:.2,gy:-1}],
+  ["hands","eyes looking at their own hands","자기 손을 본다","At their own hands",{gx:.6,gy:.9}],
+  ["far","eyes fixed on something far off-screen","화면 밖 먼 곳을 본다","Far off-screen",{gx:1,gy:-.45,turn:4}],
+  ["avoid","eyes turned away, avoiding contact","눈을 피한다","Avoiding eye contact",{gx:-.9,gy:.6,turn:-4}]]},
+ {k:"brow",g:"face",l:["눈썹","Eyebrows"],h:"eyebrows",o:[
+  ["calm","eyebrows relaxed","힘을 뺀다","Relaxed",{br:[0,0,0,0]}],
+  ["inner","inner ends of the eyebrows pulled up","안쪽 끝이 올라간다","Inner ends up",{br:[-2,5,5,-2]}],
+  ["knit","eyebrows pulled down and together","가운데로 모아 내린다","Down and together",{br:[3,-5,-5,3]}],
+  ["high","both eyebrows raised high","양쪽을 높이 올린다","Both raised high",{br:[7,8,8,7]}],
+  ["one","one eyebrow raised, the other low","한쪽만 올린다","One raised",{br:[-2,-3,6,8]}],
+  ["flat","eyebrows low and flat","낮고 평평하게 누른다","Low and flat",{br:[-3,-3,-3,-3]}]]},
+ {k:"lid",g:"face",l:["눈","Eyes"],h:"eyelids",o:[
+  ["wide","eyes opened wide","크게 뜬다","Wide open",{eye:"wide"}],
+  ["half","eyelids half lowered","반쯤 내려온다","Half lowered",{eye:"half"}],
+  ["narrow","eyes narrowed","가늘게 뜬다","Narrowed",{eye:"dash"}],
+  ["closed","eyes closed","감는다","Closed",{eye:"shut"},"shut"],
+  ["smile","eyes curved into crescents by a smile","웃어서 초승달이 된다","Smiling crescents",{eye:"smile"},"shut"],
+  ["wet","eyes wet, tears held in","눈물이 고인다","Wet with held-in tears",{wet:1}],
+  ["squeeze","eyes squeezed tightly shut","질끈 감는다","Squeezed tightly shut",{eye:"squeeze"},"shut"],
+  ["tears","eyes shut with laughter, tears at the corners","웃다가 눈물이 난다","Laughing to tears",{eye:"smile",joy:1},"shut"]]},
+ {k:"mouth",g:"face",l:["입","Mouth"],h:"mouth",o:[
+  ["soft","mouth closed and soft","편하게 다문다","Closed and soft",{mo:"line"}],
+  ["hint","corners of the mouth just barely raised","입꼬리만 살짝 올린다","Corners barely raised",{mo:"arc",c:3}],
+  ["smile","a clear closed-mouth smile","입을 다물고 활짝 웃는다","Closed-mouth smile",{mo:"arc",c:5.2}],
+  ["half","a smile on one side of the mouth only","한쪽 입꼬리만 올린다","One corner up",{mo:"crook"}],
+  ["laugh","laughing with the mouth wide open","입을 크게 벌리고 웃는다","Open-mouthed laugh",{mo:"laugh"}],
+  ["grin","a wide grin showing the teeth","이를 드러내고 웃는다","Wide toothy grin",{mo:"grin"}],
+  ["grit","teeth clenched and bared","이를 악문다","Teeth clenched",{mo:"grit"}],
+  ["press","lips pressed tightly together","입술을 꾹 다문다","Pressed tight",{mo:"press"}],
+  ["part","lips slightly parted","살짝 벌린다","Slightly parted",{mo:"o",c:1.7}],
+  ["open","mouth wide open","크게 벌린다","Wide open",{mo:"o",c:4}],
+  ["bite","biting the lower lip","아랫입술을 깨문다","Biting the lower lip",{mo:"bite"}],
+  ["tongue","tongue sticking out","혀를 내민다","Tongue out",{mo:"tongue"}],
+  ["down","corners of the mouth pulled down","입꼬리가 내려간다","Corners pulled down",{mo:"arc",c:-5}]]},
+ {k:"time",g:"tone",l:["순간","Moment"],h:"moment",o:[
+  ["before","the anticipation just before the action, the body winding up the opposite way","움직이기 직전 (예비 동작)","Just before (anticipation)",{lean:16,bend:20,pre:1}],
+  ["start","the first instant of the action, one part of the body leading and the rest still catching up","한 부위가 먼저 출발한 순간","One part leading",{lean:4}],
+  ["peak","the most extreme point of the action","동작의 정점","At the extreme",{}],
+  ["after","just after the action, the body settling, hair and clothes still following through","동작이 끝나고 가라앉는 중","Settling after",{bend:5}]]},
+ {k:"amp",g:"tone",l:["강도","Intensity"],h:"intensity",o:[
+  ["small","underplayed, small and held back","작게 억누른다","Underplayed",{amp:.6}],
+  ["clear","clear and natural","자연스럽고 분명하게","Clear and natural",{amp:1}],
+  ["big","pushed and exaggerated, a strong readable silhouette","과장해서 크게","Pushed and exaggerated",{amp:1.3}]]}
+];
+const ACT_G=[["body","몸","Body"],["face","얼굴","Face"],["tone","연기의 정도","How it is played"]];
+/* 시작점 — 강의 슬라이드처럼 앵커 넷만 채웁니다. 나머지는 학생이 정합니다. */
+const ACT_PRE=[
+ ["자신만만한","Confident",{back:"open",hand:"hip",gaze:"front",legs:"wide"}],
+ ["소심한","Timid",{back:"hunch",hand:"clasp",gaze:"down",legs:"in"}],
+ ["성급한","Impatient",{back:"lean",hand:"reach",gaze:"goal",legs:"step"}],
+ ["호기심 많은","Curious",{back:"lean",head:"side",gaze:"goal",legs:"tiptoe"}],
+ ["의심 많은","Suspicious",{back:"away",hand:"cross",gaze:"side",legs:"retreat"}],
+ ["느긋한","Easy-going",{back:"uneven",hand:"pocket",gaze:"far",legs:"loose"}],
+ ["지친","Worn out",{back:"slump",head:"down",lid:"half",legs:"sit"}],
+ ["들뜬","Overexcited",{back:"open",hand:"fist",gaze:"up",legs:"jump"}]
+];
+const actPart=k=>ACT.find(p=>p.k===k);
+/* 저장 모양: {cur:{부위:키 또는 {c:직접 쓴 말}}, name, list:[{name,sel}]} */
+function actSt(){ const o=lsGet(LS_ACT,null)||{}; return {cur:o.cur||{},name:o.name||"",list:Array.isArray(o.list)?o.list:[]}; }
+const actOpt=(sel,k)=>{ const v=sel[k]; return typeof v==="string"?actPart(k).o.find(o=>o[0]===v)||null:null; };
+const actTxt=(sel,k)=>{ const v=sel[k]; return v&&typeof v==="object"?String(v.c||"").trim():""; };
+const actFlag=(sel,k,f)=>{ const o=actOpt(sel,k); return !!o&&o[5]===f; };
+/* 함께 설 수 없는 부위는 지우지 않고 쉬게 합니다. 짝을 바꾸면 다시 살아납니다. */
+function actOff(sel,k){
+  if(k==="hand2"&&actFlag(sel,"hand","both")) return "act.offHand";
+  if(k==="wt"&&actFlag(sel,"legs","free")) return "act.offWt";
+  if(k==="gaze"&&actFlag(sel,"lid","shut")) return "act.offGaze";
+  return "";
+}
+const actUsed=sel=>ACT.filter(p=>!actOff(sel,p.k)&&(actOpt(sel,p.k)||actTxt(sel,p.k)));
+const actSay=(sel,p)=>{ const o=actOpt(sel,p.k); return o?o[lang==="en"?3:2]:actTxt(sel,p.k); };
+const actLine=sel=>actUsed(sel).map(p=>actSay(sel,p)).join(" · ");
+const actKey=sel=>JSON.stringify(ACT.map(p=>sel[p.k]||0));
+const actLabel=it=>(it.name||actUsed(it.sel).slice(0,3).map(p=>actSay(it.sel,p)).join(", ")).replace(/\s+/g," ");
+function actItems(){
+  const s=actSt(), list=s.list.slice();
+  if(actUsed(s.cur).length&&!list.some(x=>actKey(x.sel)===actKey(s.cur)&&x.name===s.name)) list.push({name:s.name,sel:s.cur});
+  return list.map(x=>({p:x.sel,n:actLabel(x),name:x.name}));
+}
+const actTag=it=>"act_"+(it.name?tagOf({n:it.name}):tagOf({n:"조합"+actKey(it.p),e:"–"}));
+function pAct(sel){
+  const used=actUsed(sel), of=g=>used.filter(p=>p.g===g);
+  const say1=p=>{ const o=actOpt(sel,p.k); return o?o[1]:enOf(actTxt(sel,p.k)).replace(/[.;]+$/,""); };
+  const body=of("body"), face=of("face"), tone=of("tone");
+  const what=body.length&&face.length?"the pose and the facial expression":face.length&&!tone.length?"the facial expression":"the pose";
+  const parts=body.concat(face).map(p=>cap(p.h)+": "+say1(p)).join(". ");
+  return "Keep this exact character — "+keepNow()+". Only change "+what+". "+
+    (!body.length&&face.length&&!tone.length?"Keep the same pose and the same framing. ":"")+
+    (body.length&&!face.length?"Keep the facial expression as it is. ":"")+
+    (parts?(body.length+face.length>1?"Combine all of these into one single, believable, physically balanced moment. ":"")+parts+". ":"")+
+    tone.map(p=>cap(p.h)+": "+say1(p)+". ").join("")+
+    "Show the character once, in one pose only. Same costume, same props, same drawing style, same plain background, same lighting"+styleTail()+
+    (body.length||tone.length?". Full body, the whole pose inside the frame. ":". ")+negS();
+}
+
+/* ---------- 미리보기 인형 (목각 관절 인형 + 이모티콘 얼굴) ----------
+   각도는 도(°), 0 = 아래, + = 앞(오른쪽). 팔은 손이 닿을 자리를 정하면 팔꿈치가 따라옵니다. */
+function actRig(sel){
+  const r={lean:0,curl:0,sh:0,skew:0,tw:0,tilt:0,roll:0,push:0,sink:0,turn:0,fy:0,hip:0,rot:0,bend:0,air:0,gx:0,gy:0,amp:1,
+    a:"rest",b:"rest",A:[7,4],B:[-7,-4],br:null,eye:"dot",mo:"line",c:0};
+  const sum=["lean","turn","bend"];
+  actUsed(sel).forEach(p=>{ const o=actOpt(sel,p.k); if(!o) return;
+    Object.keys(o[4]).forEach(k=>{ r[k]=sum.indexOf(k)>=0?r[k]+o[4][k]:o[4][k]; }); });
+  if(r.pre){ if(r.a==="rest") r.a="wind"; if(r.b==="rest") r.b="wind"; }     // 예비 동작: 팔도 뒤로
+  ["lean","curl","sh","skew","tilt","roll","push","hip","rot"].forEach(k=>r[k]*=r.amp);
+  if(r.br) r.br=r.br.map(v=>v*r.amp); r.c*=r.amp;
+  return r;
+}
+const ACTV=(()=>{
+  const D=Math.PI/180, n1=v=>Math.round(v*10)/10, P2=p=>n1(p[0])+" "+n1(p[1]), INK="#4a2f1c";
+  const mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t], len=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])||.01;
+  const up=(p,L,a)=>[p[0]+L*Math.sin(a*D),p[1]-L*Math.cos(a*D)], dn=(p,L,a)=>[p[0]+L*Math.sin(a*D),p[1]+L*Math.cos(a*D)];
+  /* 정한 부위는 나무색, 정하지 않은 부위는 옅은 색 [밝음, 중간, 어두움, 선] */
+  const WOOD=["#fbe3c0","#e9bd87","#c98f56","#a26c3a"], PALE=["#fbf8f4","#e6dfd6","#c9c0b5","#aaa094"];
+  let defs=[], uid=0;
+  const lin=(a,b,c)=>{ const id="aw"+(++uid); defs.push('<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="'+n1(a[0])+'" y1="'+n1(a[1])+'" x2="'+n1(b[0])+'" y2="'+n1(b[1])+
+    '"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".5" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient>'); return "url(#"+id+")"; };
+  const path=(d,f,c,w)=>'<path d="'+d+'" fill="'+f+'" stroke="'+c[3]+'" stroke-width="'+(w||.8)+'" stroke-linejoin="round"/>';
+  const line=(d,c,w,o)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(o?' opacity="'+o+'"':"")+'/>';
+  /* 모서리를 둥글린 다각형 */
+  const poly=(ps,R)=>ps.map((p,i)=>{ const a=ps[(i+ps.length-1)%ps.length],b=ps[(i+1)%ps.length],r=Array.isArray(R)?R[i]:R;
+    return (i?"L":"M")+P2(mix(p,a,Math.min(.5,r/len(p,a))))+" Q"+P2(p)+" "+P2(mix(p,b,Math.min(.5,r/len(p,b)))); }).join(" ")+"Z";
+  const at=(p,a)=>(x,y)=>[p[0]+Math.cos(a*D)*x+Math.sin(a*D)*y,p[1]+Math.sin(a*D)*x-Math.cos(a*D)*y];   // y = 위쪽
+  const ball=(p,r,c)=>{ const id="aw"+(++uid); defs.push('<radialGradient id="'+id+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></radialGradient>');
+    return '<circle cx="'+n1(p[0])+'" cy="'+n1(p[1])+'" r="'+r+'" fill="url(#'+id+')" stroke="'+c[3]+'" stroke-width=".8"/>'; };
+  /* 가운데가 도톰한 나무 토막: a 시작, m 배, b 끝의 반폭 */
+  function seg(p,q,a,m,b,c,s0,s1){ const L=len(p,q),u=[(q[0]-p[0])/L,(q[1]-p[1])/L]; let v=[-u[1],u[0]]; if(v[0]*1+v[1]*.6<0) v=[-v[0],-v[1]];
+    const g=(x,y)=>[p[0]+u[0]*x+v[0]*y,p[1]+u[1]*x+v[1]*y], s=s0,e=L-s1,l=e-s;
+    const d="M"+P2(g(s,-a))+" C"+[g(s+l*.25,-m),g(s+l*.55,-m),g(e,-b)].map(P2).join(" ")+" Q"+P2(g(e+b*.7,0))+" "+P2(g(e,b))+
+      " C"+[g(s+l*.55,m),g(s+l*.25,m),g(s,a)].map(P2).join(" ")+" Q"+P2(g(s-a*.6,0))+" "+P2(g(s,-a))+"Z";
+    return path(d,lin(g(L/2,-m),g(L/2,m),c),c)+line("M"+P2(g(s+l*.16,-m*.25))+" Q"+P2(g(s+l*.5,-m*.5))+" "+P2(g(s+l*.82,-b*.2)),c[3],.5,.35)+line("M"+P2(g(s+l*.3,m*.35))+" L"+P2(g(s+l*.7,m*.3)),c[3],.5,.3); }
+  const slot=(j,a,b,c)=>{ const x=(b[0]-a[0]),y=(b[1]-a[1]),L=Math.hypot(x,y)||1; return line("M"+P2([j[0]-x/L*2.6,j[1]-y/L*2.6])+" L"+P2([j[0]+x/L*2.6,j[1]+y/L*2.6]),c[3],1.3); };
+  function hand(a,c){ const e=a[1],h=a[2],L=len(e,h),u=[(h[0]-e[0])/L,(h[1]-e[1])/L],v=[-u[1],u[0]],g=(x,y)=>[h[0]+u[0]*x+v[0]*y,h[1]+u[1]*x+v[1]*y];
+    return path("M"+P2(g(1,-2))+" C"+[g(5,-6),g(11,-5.2),g(16,0)].map(P2).join(" ")+" C"+[g(11,4.6),g(5,5),g(1,2)].map(P2).join(" ")+"Z",lin(g(6,-6),g(8,6),c),c)+line("M"+P2(g(2.5,-.6))+" Q"+P2(g(9,-2.2))+" "+P2(g(14.5,0)),c[3],.6,.5); }
+  function foot(l,f,c){ const p=l[2],C=Math.cos(f.a*D),S=Math.sin(f.a*D),g=(x,y)=>[p[0]+f.d*(x*C-y*S),p[1]+x*S+y*C];
+    return path("M"+P2(g(-4.5,0))+" C"+[g(-7.5,3),g(-7,8),g(-3.5,8)].map(P2).join(" ")+" L"+P2(g(14,8))+" C"+[g(18.5,8),g(17.5,3.6),g(13,2.2)].map(P2).join(" ")+" C"+[g(8,.5),g(6,-1),g(4,-2.5)].map(P2).join(" ")+" Q"+P2(g(0,-3.5))+" "+P2(g(-4.5,0))+"Z",lin(g(0,-3),g(4,9),c),c)+ball(p,3.4,c); }
+  const arm=(a,c)=>ball(a[0],6,c)+hand(a,c)+ball(a[2],2.7,c)+seg(a[1],a[2],4.2,5.2,2.9,c,3.6,2.6)+ball(a[1],4,c)+slot(a[1],a[0],a[2],c)+seg(a[0],a[1],4.4,5.8,3.9,c,5,3.6);
+  const leg=(l,f,c)=>ball(l[0],5.8,c)+foot(l,f,c)+seg(l[1],l[2],5,6.8,3.4,c,4,3.2)+ball(l[1],4.9,c)+slot(l[1],l[0],l[2],c)+seg(l[0],l[1],5.8,7.9,4.9,c,5,4.2);
+  function ik(s,h,l1,l2,bend){ let dx=h[0]-s[0],dy=h[1]-s[1],d=Math.hypot(dx,dy)||1; const m=l1+l2-.6;
+    if(d>m){ h=[s[0]+dx/d*m,s[1]+dy/d*m]; dx=h[0]-s[0]; dy=h[1]-s[1]; d=m; }
+    const a=(l1*l1-l2*l2+d*d)/(2*d),e=Math.sqrt(Math.max(0,l1*l1-a*a)); return [[s[0]+dx/d*a-bend*dy/d*e,s[1]+dy/d*a+bend*dx/d*e],h]; }
+  const U=27,F=25,TH=39,SN=37;
+
+  function skel(sel){
+    const r=actRig(sel), t1=r.lean+r.rot, t2=t1+r.curl, P=[r.hip,0], mid=up(P,20,t1), ch=up(mid,28,t2), nk=up(ch,6,t2);
+    const sw=(18.5-Math.min(5,Math.abs(t2)*.14))*(1-r.tw), nx=Math.cos(t2*D*.4), ny=Math.sin(t2*D*.3), sy=3-r.sh*.8;
+    const SA=[ch[0]+nx*sw,ch[1]+ny*sw+sy+r.skew], SB=[ch[0]-nx*sw,ch[1]-ny*sw+sy-r.skew];
+    const ha=t1*.45+r.curl*.7+r.tilt, H=up(nk,20-r.sink,ha); H[0]+=r.push;
+    const S=s=>s>0?SA:SB, c=mix(mid,ch,.5);
+    const spot={ rest:s=>[S(s)[0]+s*6,S(s)[1]+50,-s],hang:s=>[S(s)[0]+s,S(s)[1]+51,-s],stiff:s=>[S(s)[0]+s*9,S(s)[1]+50,-s],
+      hip:s=>[P[0]+s*17,P[1]-9,-s],pocket:s=>[P[0]+s*15,P[1]+1,-s],hem:s=>[P[0]+s*10,P[1]-5,-s],
+      clasp:s=>[c[0]+4+s*6,c[1]+3,0,[S(s)[0]+s*6,S(s)[1]+24]],cross:s=>[c[0]-s*7+2,c[1]+4-s*2,-s],self:s=>[c[0]-s*9,c[1]+6+s*4,-s],
+      reach:s=>[S(s)[0]+49,S(s)[1]-6,-1],point:s=>[S(s)[0]+48,S(s)[1]-15,-1],back:s=>[S(s)[0]-42,S(s)[1]+22,-1],wind:s=>[S(s)[0]-46,S(s)[1]+(s>0?22:14),-1],out:s=>[S(s)[0]+s*47,S(s)[1]+8,-s],
+      chin:s=>[H[0]+s*9,H[1]+29,0,[S(s)[0]+s*6,S(s)[1]+25]],mouth:s=>[H[0]+s*9,H[1]+20,0,[S(s)[0]+s*8,S(s)[1]+21]],nape:s=>[H[0]+s*17,H[1]+6,0,[S(s)[0]+s*23,S(s)[1]-10]],high:s=>[S(s)[0]+s*12,S(s)[1]-49,-s],
+      palm:s=>[S(s)[0]+s*32,S(s)[1]+14,0,[S(s)[0]+s*9,S(s)[1]+24]],behind:s=>[P[0]+s*4,P[1]-14,-s],skull:s=>[H[0]+s*19,H[1]-2,s]};
+    const mk=(s,n)=>{ const q=spot[n](s); if(q[3]) return [S(s),q[3],[q[0],q[1]]];
+      const z=ik(S(s),[q[0],q[1]],U,F,q[2]); return [S(s),z[0],z[1]]; };
+    const mkL=(o,s)=>{ const h=dn(P,7,t1*.3); h[0]+=s*7.5; const k=dn(h,TH,o[0]-r.rot+r.bend*1.4); return [h,k,dn(k,SN,o[1]-r.rot-r.bend*1.4)]; };
+    const J={r,t1,t2,P,mid,ch,nk,H,SA,SB,ha:ha*.6+r.roll,aA:mk(1,r.a),aB:mk(-1,r.b),lA:mkL(r.A,1),lB:mkL(r.B,-1)};
+    const ft=(l,s)=>{ const sh=Math.atan2(l[2][0]-l[1][0],l[2][1]-l[1][1])/D;
+      return {d:r.toe?-s:!r.bend&&s<0&&(!sel.legs||["wide","close","ankle","loose"].indexOf(sel.legs)>=0)?-1:1, a:r.tip?50:r.soft&&s>0?38:r.heel&&s<0?46:sh<(r.bend?-80:-48)?76:0}; };
+    J.fA=ft(J.lA,1); J.fB=ft(J.lB,-1);
+    const toe=(l,f)=>Math.max(l[2][1]+8,l[2][1]+16*Math.sin(f.a*D)+5);
+    const low=Math.max(P[1]+13,J.lA[1][1]+6,J.lB[1][1]+6,toe(J.lA,J.fA),toe(J.lB,J.fB));
+    if(!r.air) [[J.lA,J.fA],[J.lB,J.fB]].forEach(([l,f])=>{ const g=low-toe(l,f);      // 두 발이 비슷한 높이면 바닥에 붙입니다
+      if(g>0&&g<(sel.legs==="kneel"?12:24)){ const y=[l[2][0],l[2][1]+g], z=[1,-1].map(b=>ik(l[0],y,TH,SN,b)).sort((m,n)=>len(m[0],l[1])-len(n[0],l[1]))[0]; l[1]=z[0]; l[2]=z[1]; } });
+    const xs=[H[0]-16,H[0]+16].concat(J.aA,J.aB,J.lA,J.lB).map(v=>Array.isArray(v)?v[0]:v), dx=100-(Math.min(...xs)+Math.max(...xs))/2, dy=208-low-r.air;
+    const T=p=>[p[0]+dx,p[1]+dy];
+    ["P","mid","ch","nk","SA","SB","H"].forEach(k=>J[k]=T(J[k])); ["aA","aB","lA","lB"].forEach(k=>J[k]=J[k].map(T));
+    return J;
+  }
+  /* 얼굴: 점과 선으로만 그린 이모티콘. 원점은 얼굴 가운데. 눈썹은 골랐을 때만 나옵니다 */
+  function emo(r,ink,W,paper){
+    const g=[], L=(d,w,f)=>'<path d="'+d+'" fill="'+(f||"none")+'" stroke="'+ink+'" stroke-width="'+(w||W)+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    const lim=(v,m)=>Math.max(-m,Math.min(m,v)), tx=lim(r.turn*.45,3), ty=(r.fy||0)*.6;         // 고개를 따라 얼굴 전체가,
+    const ex=lim(tx+r.gx*2.6,4.2), ey=ty+r.gy*2.8-3.5, mx=tx+r.gx*.8, my=ty+r.gy*.9+6.4;        // 시선을 따라 눈이 더 움직입니다
+    [-1,1].forEach((s,i)=>{ const x=ex+s*5.6, y=ey;
+      if(r.eye==="shut") g.push(L("M"+P2([x-2.8,y-.6])+" q2.8 3.8 5.6 0"));
+      else if(r.eye==="smile") g.push(L("M"+P2([x-2.8,y+1.2])+" q2.8 -4.6 5.6 0"));
+      else if(r.eye==="dash") g.push(L("M"+P2([x-2.4,y])+" h4.8"));
+      else if(r.eye==="squeeze") g.push(L("M"+P2([x+s*2.2,y-2.3])+" L"+P2([x-s*2,y])+" L"+P2([x+s*2.2,y+2.3])));
+      else if(r.eye==="half") g.push(L("M"+P2([x-3,y-.9])+" h6")+'<path d="M'+P2([x-1.8,y-.9])+' a1.8 2.3 0 0 0 3.6 0Z" fill="'+ink+'"/>');
+      else if(r.eye==="wide") g.push('<circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="3.7" fill="'+paper+'" stroke="'+ink+'" stroke-width="1.3"/><circle cx="'+n1(x+r.gx*1.4)+'" cy="'+n1(y+r.gy*1.4)+'" r="1.4" fill="'+ink+'"/>');
+      else g.push('<circle cx="'+n1(x)+'" cy="'+n1(y)+'" r="1.75" fill="'+ink+'"/>');
+      const drop=(a,b)=>L("M"+P2([a,b])+" q-2.5 3.9 0 4.8 q2.5 -.9 0 -4.8Z",1.1,"#8fd0f5");
+      if(r.wet) g.push(drop(x+s*1.2,y+3.2)); if(r.joy) g.push(drop(x+s*4.4,y+.8));
+      if(r.br){ const bx=x-ex*.4, by=Math.max(y-5.6,-12), l=r.br[i*2]*.36, q=r.br[i*2+1]*.36; g.push(L("M"+P2([bx-2.6,by-l])+" L"+P2([bx+2.6,by-q]))); } });
+    const k=r.amp>1?1.12:r.amp<1?.85:1, p=(x,y)=>P2([mx+x*k,my+y*k]);
+    const bowl="M"+p(-6.2,-2.4)+" H"+n1(mx+6.2*k)+" C"+p(6.2,6.6)+" "+p(-6.2,6.6)+" "+p(-6.2,-2.4)+"Z";
+    if(r.mo==="arc"){ const h=r.c>5?6.2:4.8, e=my-r.c*.35, f=my+r.c*.7; g.push(L("M"+P2([mx-h,e])+" C"+P2([mx-h*.55,f])+" "+P2([mx+h*.55,f])+" "+P2([mx+h,e]))); }
+    else if(r.mo==="crook") g.push(L("M"+p(-3.6,2.2)+" C"+p(-1,2.4)+" "+p(2.6,1.6)+" "+p(4.6,-2.4)));
+    else if(r.mo==="laugh") g.push(L(bowl,W,paper));
+    else if(r.mo==="grin") g.push(L(bowl,W,paper)+L("M"+p(-2.9,-2.2)+" V"+n1(my+3.2*k)+" M"+p(0,-2.2)+" V"+n1(my+4*k)+" M"+p(2.9,-2.2)+" V"+n1(my+3.2*k),1));
+    else if(r.mo==="grit") g.push(L("M"+p(-5.2,-2)+" H"+n1(mx+5.2*k)+" q1.2 0 1.2 1.2 V"+n1(my+1.4*k)+" q0 1.2 -1.2 1.2 H"+n1(mx-5.2*k)+" q-1.2 0 -1.2 -1.2 V"+n1(my-.8*k)+" q0 -1.2 1.2 -1.2Z",1.5,paper)+L([-3,0,3].map(x=>"M"+p(x,-1.8)+" V"+n1(my+2.3*k)).join(" "),1));
+    else if(r.mo==="press") g.push(L("M"+p(-2.6,0)+" H"+n1(mx+2.6*k),2.4));
+    else if(r.mo==="o") g.push('<ellipse cx="'+n1(mx)+'" cy="'+n1(my+.6)+'" rx="'+n1(1.2+r.c*.42)+'" ry="'+n1(Math.max(1.5,r.c))+'" fill="'+paper+'" stroke="'+ink+'" stroke-width="1.5"/>');
+    else if(r.mo==="bite") g.push(L("M"+p(-4.8,-.8)+" H"+n1(mx+4.8*k))+L("M"+p(-2.6,-.8)+" v2.6 h5.2 v-2.6 M"+p(0,-.8)+" v2.6",1.1,paper));
+    else if(r.mo==="tongue") g.push(L("M"+p(.2,-.8)+" V"+n1(my+2.6*k)+" a2.3 2.3 0 0 0 4.6 0 V"+n1(my-.8*k),1.5,"#f3a6a6")+L("M"+p(-5,-.8)+" H"+n1(mx+5.2*k)));
+    else g.push(L("M"+p(-4.6,0)+" H"+n1(mx+4.6*k)));
+    return g.join("");
+  }
+  /* 머리: 턱으로 좁아지는 달걀 모양 */
+  function skull(c){
+    return path("M-14.8 -5 C-14.8 -25.5 14.8 -25.5 14.8 -5 C14.8 5 10.5 19.5 0 19.5 C-10.5 19.5 -14.8 5 -14.8 -5Z",lin([-13,-14],[14,15],c),c)+
+      '<path d="M-12.6 -5 C-12.6 -18.5 12.6 -18.5 12.6 -5 C12.6 4 8.6 17 0 17 C-8.6 17 -12.6 4 -12.6 -5Z" fill="'+c[0]+'" opacity=".7"/>'+
+      line("M-5 -19 Q0 -21 6 -18.6",c[3],.5,.35); }
+  function body(sel){
+    defs=[]; const J=skel(sel), r=J.r, used=actUsed(sel).map(p=>p.k), on=k=>used.indexOf(k)>=0?WOOD:PALE;
+    const cA=on("hand"), cB=used.indexOf("hand2")>=0||actFlag(sel,"hand","both")?WOOD:PALE, cL=on("legs"), cT=on("back"), cW=on("wt");
+    const face=used.some(k=>["head","gaze","brow","lid","mouth"].indexOf(k)>=0)?WOOD:PALE;
+    const c=at(J.ch,J.t2+r.skew*1.6), p=at(J.P,J.t1), k=1-r.tw*.55, hd=r.sh*.5;
+    const chest=[c(-14*k,4+hd),c(14*k,4+hd),c(15*k,-3),c(10.5*k,-28),c(-10.5*k,-28),c(-15*k,-3)];
+    const trunk=ball(mix(J.nk,J.H,.12),5.2,cT)+seg(up(J.mid,6,J.t2),up(J.P,2,J.t1),8.4,8.8,8.4,cT,0,0)+
+      path(poly([p(-9.6,11),p(9.6,11),p(13,-7),p(10,-11.5),p(-10,-11.5),p(-13,-7)],[3,3,4,5,5,4]),lin(p(-12,6),p(13,-6),cW),cW)+line("M"+P2(p(-6,7))+" Q"+P2(p(-4,0))+" "+P2(p(-7,-6)),cW[3],.5,.35)+line("M"+P2(p(3,8))+" Q"+P2(p(5,0))+" "+P2(p(4,-8)),cW[3],.5,.3)+
+      path(poly(chest,[3,3,3,4,4,3]),lin(c(-14,0),c(14,-22),cT),cT)+path(poly([chest[0],chest[1],c(12.5*k,-4.5),c(-12.5*k,-4.5)],[2.5,2.5,2,2]),cT[0],cT,.5)+
+      line("M"+P2(c(-6*k,-8))+" Q"+P2(c(-4*k,-17))+" "+P2(c(-5*k,-25)),cT[3],.5,.35)+line("M"+P2(c(4*k,-7))+" Q"+P2(c(6*k,-16))+" "+P2(c(4*k,-25)),cT[3],.5,.3);
+    const head='<g transform="translate('+P2(J.H)+') rotate('+n1(J.ha)+')">'+skull(face)+emo(r,INK,1.7,"#fff")+"</g>";
+    const aA=arm(J.aA,cA), aB=arm(J.aB,cB), beh=r.a==="behind", over=n=>["chin","mouth","skull"].indexOf(n)>=0;
+    const front=["clasp","cross","self","skull","palm","hem","hip"].indexOf(r.b)>=0, winds=r.a==="wind";
+    const lo=J.lB[2][1]>J.lA[2][1]+3||J.t1>=8||r.hip<0?J.lB:J.t1<=-6?J.lA:J.lB;
+    const pts=[J.H,J.nk,J.mid,J.P,lo[1],lo[2]];
+    let ln="M"+P2(pts[0]); for(let i=0;i<5;i++){ const a=pts[i-1]||pts[i],q=pts[i],e=pts[i+1],d=pts[i+2]||e;
+      ln+=" C"+P2([q[0]+(e[0]-a[0])/6,q[1]+(e[1]-a[1])/6])+" "+P2([e[0]-(d[0]-q[0])/6,e[1]-(d[1]-q[1])/6])+" "+P2(e); }
+    const fx=[J.lA[2][0],J.lB[2][0],J.P[0]], cx=(Math.min(...fx)+Math.max(...fx))/2, w=(Math.max(...fx)-Math.min(...fx))/2+17, seat=J.P[1]+12;
+    const svg='<ellipse cx="'+n1(cx)+'" cy="209" rx="'+n1(w)+'" ry="4.5" fill="var(--ink)" opacity=".12"/>'+
+      (r.stool?'<path d="M'+n1(J.P[0]-20)+" "+n1(seat)+"h34v5h-34z M"+n1(J.P[0]-17)+" "+n1(seat+5)+"h4V208h-4z M"+n1(J.P[0]+7)+" "+n1(seat+5)+'h4V208h-4z" fill="#b9b2a8"/>':"")+
+      (beh?aA:"")+(front?"":aB)+leg(J.lB,J.fB,cL)+leg(J.lA,J.fA,cL)+trunk+line(ln,"var(--act)",1.8,.75)+(over(r.a)||over(r.b)?head:"")+(front?aB:"")+(beh?"":aA)+(over(r.a)||over(r.b)?"":head);
+    return '<svg viewBox="12 -8 176 224" role="img" aria-label="'+esc(t("act.pv"))+'"><defs>'+defs.join("")+"</defs>"+svg+"</svg>";
+  }
+  function head(sel){ const r=actRig(sel);
+    return '<svg viewBox="-22 -22 44 44" aria-hidden="true"><g transform="rotate('+n1(r.roll*.6)+')"><circle r="20" fill="none" stroke="var(--ink)" stroke-width="1.45"/>'+
+      '<g transform="scale(1.12) translate(0 -.8)">'+emo(r,"var(--ink)",1.35,"var(--bg)")+"</g></g></svg>"; }
+  return {body,head};
+})();
+
+function actPaint(){
+  if(!$("#actPv")) return;
+  const s=actSt(), used=actUsed(s.cur);
+  $("#actPv").innerHTML=ACTV.body(s.cur); $("#actFace").innerHTML=ACTV.head(s.cur);
+  $("#actSum").textContent=used.length?actLine(s.cur):t("act.empty");
+  $("#actNum").textContent=used.length+" / "+ACT.length;
+  $("#actOwn").style.display=used.some(p=>actTxt(s.cur,p.k))?"":"none";
+  ACT.forEach(p=>{ const w=$("#actP_"+p.k), off=actOff(s.cur,p.k), v=s.cur[p.k]; if(!w) return;
+    const sel=$("select",w), own=$("input",w), note=$(".actNote",w);
+    sel.value=v&&typeof v==="object"?"__custom__":actOpt(s.cur,p.k)?v:"";
+    own.classList.toggle("on",sel.value==="__custom__");
+    if(document.activeElement!==own) own.value=v&&typeof v==="object"?v.c||"":"";
+    sel.disabled=own.disabled=!!off; note.textContent=off?t(off):""; w.classList.toggle("set",!off&&!!sel.value); });
+  $$("#actPre .chip").forEach((b,i)=>b.setAttribute("aria-pressed",String(
+    Object.keys(ACT_PRE[i][2]).every(k=>s.cur[k]===ACT_PRE[i][2][k]))));
+  if(document.activeElement!==$("#actName")) $("#actName").value=s.name;
+  /* 담은 조합까지 모두 전송되므로 몇 장이 나가는지 버튼에 적습니다 */
+  const n=actItems().length; $("#btnActBatch").textContent=n>1?t("act.genN").replace("#",n):t("act.gen");
+  $("#actSaved").innerHTML=s.list.map((x,i)=>'<span class="actItem"><button type="button" class="chip" data-aload="'+i+'">'+esc(actLabel(x))+
+    '</button><button type="button" class="chip" data-adel="'+i+'" aria-label="'+esc(t("act.del"))+'">×</button></span>').join("");
+}
+function actChange(s){ lsSet(LS_ACT,s); actPaint(); secRender("act",true); trSchedule(); }
+function actBuild(){
+  const host=$("#actList"); if(!host) return;
+  $("#actPre").innerHTML=ACT_PRE.map((p,i)=>'<button type="button" class="chip" data-apre="'+i+'">'+esc(p[LI()])+"</button>").join("");
+  host.innerHTML=ACT_G.map(g=>'<div class="optgrp">'+esc(gl(g.slice(1)))+'</div>'+ACT.filter(p=>p.g===g[0]).map(p=>
+    '<div class="actP" id="actP_'+p.k+'"><label class="f"><span class="lb">'+esc(p.l[LI()])+'</span><select data-ak="'+p.k+'">'+
+      '<option value="">'+esc(t("opt.none"))+"</option>"+p.o.map(o=>'<option value="'+o[0]+'">'+esc(o[lang==="en"?3:2])+"</option>").join("")+
+      '<option value="__custom__">'+esc(t("opt.custom"))+'</option></select></label>'+
+      '<input type="text" class="custom-in" data-ac="'+p.k+'" aria-label="'+esc(p.l[LI()]+" "+t("opt.custom"))+'" placeholder="'+esc(t("act.ownPh"))+'"><span class="actNote"></span></div>').join("")).join("");
+  $("#actName").placeholder=t("act.namePh");
+  actPaint();
+}
+function actInit(){
+  if(!$("#actList")) return;
+  $("#actList").addEventListener("change",e=>{ const k=e.target.dataset.ak; if(!k) return;
+    const s=actSt(), v=e.target.value;
+    if(v==="__custom__") s.cur[k]={c:$('[data-ac="'+k+'"]').value}; else if(v) s.cur[k]=v; else delete s.cur[k];
+    actChange(s); if(v==="__custom__") $('[data-ac="'+k+'"]').focus(); });
+  $("#actList").addEventListener("input",e=>{ const k=e.target.dataset.ac; if(!k) return;
+    const s=actSt(); TR.miss.delete(actTxt(s.cur,k));           // 쓰다 만 말은 번역하지 않습니다
+    s.cur[k]={c:e.target.value}; actChange(s); });
+  $("#actPre").addEventListener("click",e=>{ const b=e.target.closest("[data-apre]"); if(!b) return;
+    const p=ACT_PRE[+b.dataset.apre], s=actSt(); s.cur=Object.assign({},p[2]); s.name=""; actChange(s); });
+  $("#actName").addEventListener("input",()=>{ const s=actSt(); s.name=$("#actName").value.trim(); actChange(s); });
+  $("#btnActAdd").onclick=()=>{ const s=actSt();
+    if(!actUsed(s.cur).length){ say(t("act.empty"),{err:true}); return; }
+    if(s.list.some(x=>actKey(x.sel)===actKey(s.cur)&&x.name===s.name)){ say(t("act.dup"),{err:true}); return; }
+    if(s.list.length>=ACT_MAX){ say(t("act.full"),{err:true}); return; }
+    s.list.push({name:s.name,sel:Object.assign({},s.cur)}); actChange(s); say(t("act.added")); };
+  $("#actSaved").addEventListener("click",e=>{ const l=e.target.closest("[data-aload]"), d=e.target.closest("[data-adel]"), s=actSt();
+    if(l){ const x=s.list[+l.dataset.aload]; s.cur=Object.assign({},x.sel); s.name=x.name; actChange(s); }
+    else if(d){ s.list.splice(+d.dataset.adel,1); actChange(s); } });
+}
+/* 직접 쓴 한국어가 아직 영어로 안 바뀌었으면 보내지 않고 기다립니다 */
+const actWaiting=()=>trPending()&&secParse("act").some(x=>hasKo(x.prompt));
+
+/* ============================================================
    복사하고 바로 열기 — 복사 버튼 옆에 툴 바로가기를 답니다.
    기존 복사 버튼을 그대로 눌러 주므로 어느 프롬프트가 복사되는지는
    원래 로직이 그대로 결정합니다. 여기서는 탭만 엽니다.
@@ -2162,7 +2613,7 @@ function aiGoRows(){
       b.type="button"; b.className="btn sm";
       b.textContent=a.t[LI()]; b.title=t("ai.tip");
       b.addEventListener("click",()=>{
-        if(btn.id==="btnCopy1"&&trPending()){ say(t("tl.wait"),{err:true}); return; }
+        if((btn.id==="btnCopy1"&&trPending())||(btn.id==="btnActCopy"&&actWaiting())){ say(t("tl.wait"),{err:true}); return; }
         try{ btn.click(); }catch(e){}
         window.open(a.u,"_blank","noopener");
       });
@@ -2678,10 +3129,10 @@ function openCompare(){
    9·11주차 — 외부 툴 결과 회수
    다른 툴에서 받은 그림도 같은 기록에 들어와야 비교가 성립합니다.
    ============================================================ */
-const ITEMS={view:"it.view",expr:"it.expr",pose:"it.pose",sil:"it.sil",cos:"it.cos",etc:"it.etc",
+const ITEMS={view:"it.view",expr:"it.expr",pose:"it.pose",act:"it.act",sil:"it.sil",cos:"it.cos",etc:"it.etc",
              front:"it.front",threeq:"it.threeq",side:"it.side",back:"it.back"};
 /* 앱 안에서 만든 결과와 같은 규칙으로 이름을 붙여야 A와 B가 한 줄에 놓입니다 */
-const ITEM_PREFIX={expr:"exp_",pose:"pose_",sil:"sil_",cos:"cos_",etc:""};
+const ITEM_PREFIX={expr:"exp_",pose:"pose_",act:"act_",sil:"sil_",cos:"cos_",etc:""};
 function intakeTag(){
   const item=$("#inItem").value, free=($("#inItemFree").value||"").trim();
   if(["front","threeq","side","back"].indexOf(item)>=0) return free?slug(free):item;
@@ -2730,7 +3181,7 @@ function prettyTag(k){
   const V={front:["정면","front"],threeq:["4분의 3","three-quarter"],side:["측면","side"],back:["뒷면","back"],
            origin:["원본","original"]};
   if(V[k]) return V[k][LI()];
-  return String(k).replace(/^(exp|pose|sil|cos)_/,"").replace(/_/g," ");
+  return String(k).replace(/^(exp|pose|act|sil|cos)_/,"").replace(/_/g," ");
 }
 /* 칸을 넘는 글자는 잘라 냅니다 — 옆 칸 캡션과 겹치면 둘 다 못 읽습니다 */
 function fitText(x,s,maxW){ s=String(s==null?"":s);
@@ -3081,12 +3532,15 @@ const SECS={
  sil: {host:"silList", free:null,      ta:"silPrompt", make:p=>pSil(p), step:()=>t("st.sil"), tag:it=>"sil_"+tagOf(it)},
  cos: {host:"cosList", free:["cosFree","cosSeasonFree"], ta:"cosPrompt", make:p=>pCos(p), step:()=>t("st.cos"), tag:it=>"cos_"+tagOf(it)}
 };
+SECS.act={host:"actList",free:null,ta:"actPrompt",items:actItems,make:actP=>pAct(actP),step:()=>t("st.act"),tag:actTag,
+  clear:()=>{ const s=actSt(); s.cur={}; s.name=""; lsSet(LS_ACT,s); actPaint(); }};
 const HDR_RE=/^###[^\n]*$/mg, HDR_ONE=/^###[^\n]*$/m;
 const hdr=(i,label)=>"### "+i+" · "+label;
 
 /* 직접 입력란은 한 섹션에 여러 개일 수 있습니다 (의상 = 의상 + 계절·날씨) */
 const freeIds=k=>{ const f=SECS[k].free; return !f?[]:(Array.isArray(f)?f:[f]); };
 function secItems(k){
+  if(SECS[k].items) return SECS[k].items();
   let list=selOf(SECS[k].host);
   freeIds(k).forEach(id=>{ const el=$("#"+id); if(!el) return;
     const x=(el.value||"").trim(); if(x) list=list.concat([{p:x,n:x,e:x}]); });
@@ -3113,6 +3567,7 @@ function secParse(k){
     label:labels[i]||String(i+1)}));
 }
 async function runSec(k){
+  if(k==="act"&&actWaiting()){ say(t("tl.wait"),{err:true}); return; }
   const s=SECS[k], a=shotById(S.anchorId);
   if(!a){ say(t("msg.noanchor"),{err:true}); return; }
   const q=secParse(k);
@@ -3135,12 +3590,14 @@ function secOnly(k,cbId){
 }
 /* 복사 — 키가 없는 무료 경로의 유일한 출구이므로, 복사한 것도 기록에 남깁니다 */
 function secCopy(k){
+  if(k==="act"&&actWaiting()){ say(t("tl.wait"),{err:true}); return; }
   const s=SECS[k], q=secParse(k);
   if(!q.length){ say(t("msg.nosel"),{err:true}); return; }
   copy($("#"+s.ta).value);
   q.forEach(x=>addLog({at:stamp(),step:s.step()+" · "+t("b.copied"),file:"—",model:"—",prompt:x.prompt,copied:true}));
 }
-function secClear(k){ clearSel(SECS[k].host,k);
+function secClear(k){ if(SECS[k].clear) SECS[k].clear();
+  clearSel(SECS[k].host,k);
   freeIds(k).forEach(id=>{ const el=$("#"+id); if(el) el.value=""; }); secRender(k,true); }
 function secRenderAll(force){ Object.keys(SECS).forEach(k=>secRender(k,force)); }
 
@@ -3246,6 +3703,7 @@ function applyLang(){
   buildViewList();
   buildOptList("exprList",EXPRESSIONS,"expr");
   buildOptList("poseList",POSES,"pose");
+  actBuild();
   buildOptList("silList",SILHOUETTES,"sil");
   buildOptList("cosList",COSTUMES,"cos");
   buildTabs(); buildRubric(); paintTrack(); paintGallery(); paintChecklist(); rfPaint();
@@ -3386,13 +3844,14 @@ function setLang(l){ lang=l; try{ localStorage.setItem("cm.lang",l); }catch(e){}
       S.anchorId=rec.id; paintGallery(); say(t("msg.anchorSet")); }catch(e){ say(e.message,{err:true}); } });
 
   $("#btnViewAll").onclick=()=>{ $$("#viewList input").forEach(cb=>cb.checked=cb.dataset.core==="1"); secRender("view",true); };
-  [["view","View"],["expr","Expr"],["pose","Pose"],["sil","Sil"],["cos","Cos"]].forEach(([k,C])=>{
+  [["view","View"],["expr","Expr"],["pose","Pose"],["act","Act"],["sil","Sil"],["cos","Cos"]].forEach(([k,C])=>{
     $("#btn"+C+"Batch").onclick=()=>runSec(k);
     $("#btn"+C+"Copy").onclick=()=>secCopy(k);
     $("#btn"+C+"None").onclick=()=>secClear(k);
     freeIds(k).forEach(id=>{ const el=$("#"+id); if(el) el.addEventListener("input",()=>secRender(k,true)); });
   });
 
+  actInit();
   $("#fixSel").onchange=()=>fixApply(true); fixApply(true);
   $("#btnBlank").onclick=()=>{ $("#editPrompt").value=""; $("#editPrompt").focus(); };
   $("#btnGen2").onclick=()=>{ const a=shotById(S.anchorId); if(!a){ say(t("msg.noanchor"),{err:true}); return; }
