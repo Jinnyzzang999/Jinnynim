@@ -529,6 +529,17 @@ nav.steps button[aria-selected="true"]{background:var(--deep); color:#fff; borde
   .chHead{padding:16px 18px; border-radius:12px} .chHead h2,#pm .chHead h2{font-size:20px}
   .card,#pm .card{padding:0 16px 16px} .card > h2,:is(#pm,#p3) .card > .mBar{margin:0 -16px 14px; padding:11px 16px}
 }
+
+.mTabs{flex-wrap:wrap; overflow:visible}
+@media (max-width:420px){ .mPos{flex-wrap:wrap} }
+#spTabs{grid-column:1/-1; margin-bottom:-8px}
+.spWork #spTabs button{flex:1 1 auto; padding:10px 12px 11px; font-size:14px}
+@media (max-width:900px){ nav.steps{gap:0} nav.steps button{flex:1 0 auto; padding:10px 6px; font-size:13px} nav.steps button .n{margin-right:3px} }
+@media (max-width:700px){ .brand .sub{display:none} nav.steps{flex-wrap:wrap; overflow:visible} nav.steps button{padding:5px 6px; font-size:12px; border-radius:7px} }
+@media (max-width:760px){ #spTabs{order:0; margin-bottom:0} .spWork>.spSide{order:1} .spWork>div:nth-child(2){order:2} .spWork #spTabs button{padding:8px 8px 9px; font-size:13px} }
+
+#spPic,#spPic svg{display:block; width:100%; height:auto} #spPic svg{aspect-ratio:16/9; border-radius:10px}
+.laySvg{display:block; width:100%} .laySvg svg{display:block; width:100%; height:auto}
 </style>
 </head>
 <body class="gated">
@@ -697,7 +708,7 @@ nav.steps button[aria-selected="true"]{background:var(--deep); color:#fff; borde
   </div>
 
   <div class="card">
-    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-28 v22</small></h2>
+    <h2><span data-i18n="c.base">기준 프롬프트</span> <small style="font-weight:400;font-size:11px;color:var(--ink-3)">12-30 v24</small></h2>
     <p class="hint tight" data-i18n="c.baseHint">카드 내용이 자동 조립됩니다. 직접 고치면 고친 내용이 전송됩니다.</p>
     <div class="grid g2 bi">
       <label class="f"><span class="lb"><span data-i18n="tl.ko">국문</span> <em data-i18n="tl.koE">확인용 · 고치면 영문도 바뀝니다</em></span>
@@ -1152,15 +1163,15 @@ nav.steps button[aria-selected="true"]{background:var(--deep); color:#fff; borde
     <div class="mBar"><h2 data-i18n="l.card"></h2><button type="button" class="mLink" id="btnSpNone" data-i18n="mt.clear"></button></div>
     <div class="why" data-i18n-html="l.why"></div>
     <div class="spWork">
+      <div class="mTabs" id="spTabs" role="tablist"></div>
       <div>
-        <div class="mTabs" id="spTabs" role="tablist"></div>
         <div class="mTheory" id="spTheory"></div>
         <div id="spList"></div>
       </div>
       <div class="spSide">
         <h3 class="mSub" data-i18n="sp.sketch"></h3>
+        <button type="button" id="spSketch"><span id="spPic" aria-hidden="true"></span></button>
         <div class="layBar"><div class="laySeg" role="group"><button type="button" data-lay="color" data-i18n="sp.vColor"></button><button type="button" data-lay="value" data-i18n="sp.vValue"></button><button type="button" data-lay="line" data-i18n="sp.vLine"></button></div><label class="kv"><input type="checkbox" id="layG"> <span data-i18n="sp.guide"></span></label><label class="kv"><input type="checkbox" id="layP"> <span data-i18n="sp.pets"></span></label></div>
-        <button type="button" id="spSketch"><img alt=""></button>
         <div class="layBar"><button type="button" class="btn sm" id="btnLayPng" data-i18n="sp.save"></button></div>
         <p class="mNote" data-i18n="sp.sketchTip"></p>
         <h3 class="mSub" data-i18n="mt.check"></h3>
@@ -1920,7 +1931,7 @@ const T={
 "app.sub":["AI 캐릭터·배경 개발 실습 도구 · Nano Banana","A studio tool for AI character & environment development · Nano Banana"],
 "app.foot":["AI는 제안을 하고, 결정은 내가 합니다. 무엇을 고정했고 무엇을 바꿨고 왜 이 버전을 골랐는지를 기록하세요.","The AI proposes. You decide. Record what you locked, what you changed, and why you chose this version."],
 "m.made":["생성","Made"],"m.cost":["예상 비용","Est. cost"],
-"nav.0":["설정","Setup"],"nav.1":["캐릭터 카드","Character"],"nav.2":["같은 인물 유지","Consistency"],"nav.3":["공간 · 합성","Environment"],"nav.4":["시트 · 기록","Sheet & log"],"nav.5":["영상","Video"],
+"nav.0":["설정","Setup"],"nav.1":["캐릭터 카드","Character"],"nav.2":["같은 인물 유지","Consistency"],"nav.3":["공간 · 레이아웃","Space & layout"],"nav.4":["시트 · 기록","Sheet & log"],"nav.5":["영상","Video"],
 "v.specT":["작품 사양","Film spec"],
 "v.specH":["영상을 만들기 전에 먼저 정해야 하는 것들입니다. 여기가 비어 있으면 아래 프롬프트가 열리지 않습니다.","Settle these before any video is generated. The prompt below stays locked until they are filled."],
 "v.why":["<b>왜 먼저 묻는가.</b> 영상 생성은 이미지보다 비싸고 느립니다. 한 번 돌리고 보는 방식으로는 학습도 작품도 남지 않습니다. 샷을 글로 먼저 확정하면, 틀렸을 때 무엇이 틀렸는지 알 수 있습니다.","<b>Why ask first.</b> Video is slower and costlier than stills. Generate-then-look leaves you with neither learning nor a film. Settle the shot in words first, and when it comes back wrong you can say what was wrong."],
@@ -4405,7 +4416,7 @@ const SKETCHP={
    (styleTail()||", in a children's book watercolor style")+". Full body front view, standing straight, arms relaxed at the sides, plain light grey background, soft even lighting. "+negS()
 };
 /* ============================================================
-   4 공간 · 합성 — 공간을 고르는 항목. 한 항목 = 질문 하나 = 문장 하나.
+   4 공간 · 레이아웃 — 공간을 고르는 항목. 한 항목 = 질문 하나 = 문장 하나.
    처음에는 모두 비어 있고, 고른 것만 프롬프트에 들어갑니다.
    o: [키, 영문 문장, 국문 문장]  장소만 [묶음 이름, 옵션들]로 나뉩니다
    ============================================================ */
@@ -4852,18 +4863,25 @@ function draw(v,o){
 }
 const memo=new Map();
 /* 같은 그림을 다시 그리지 않도록 주소로 보관합니다 */
-function url(v,o){ const k=JSON.stringify([v,o]); if(memo.has(k)) return memo.get(k); if(memo.size>80){ const a=memo.keys().next().value; URL.revokeObjectURL(memo.get(a)); memo.delete(a); } const u=URL.createObjectURL(new Blob([draw(v,o)],{type:"image/svg+xml"})); memo.set(k,u); return u; }
-return {draw,url,KIT};
+function url(v,o){ const k=JSON.stringify([v,o]); if(memo.has(k)) return memo.get(k); if(memo.size>80) memo.delete(memo.keys().next().value); const u="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(draw(v,o)); memo.set(k,u); return u; }
+/* 화면에 바로 넣는 그림. 이름이 겹치지 않게 앞에 표시를 붙입니다 */
+function inline(v,o,pre){ return draw(v,o).replace(/ id="/g,' id="'+pre).replace(/url\(#/g,"url(#"+pre); }
+return {draw,url,inline,KIT};
 })();
 
 /* 화면에 그림을 놓는 부분 */
 const layKeys=s=>{ const v={}; Object.keys(s.v).forEach(k=>{ if(typeof s.v[k]==="string"&&s.v[k]) v[k]=s.v[k]; }); return v; };
 const layOpt=()=>{ const c=cfgGet(); return {view:["value","line"].includes(c.layV)?c.layV:"color",guide:c.layG!==false,pets:c.layP!==false}; };
 function layPaint(s){
-  const o=layOpt(), b=$("#spSketch"), m=$("img",b); m.src=LAY.url(layKeys(s),o); m.alt=t("sp.sketch"); b.setAttribute("aria-label",t("sp.zoom"));
+  const o=layOpt(), b=$("#spSketch"), m=$("#spPic"); m.innerHTML=LAY.inline(layKeys(s),o,"sp_"); b.setAttribute("aria-label",t("sp.zoom"));
   $$("[data-lay]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.lay===o.view))); $("#layG").checked=o.guide; $("#layP").checked=o.pets;
 }
+let layN=0;
+document.addEventListener("error",e=>{ const m=e.target; if(!m||m.tagName!=="IMG"||!/^data:image\/svg/.test(m.src)) return;
+  const p="f"+(++layN)+"_", h=document.createElement("span"); h.className="laySvg "+m.className; h.innerHTML=decodeURIComponent(m.src.slice(m.src.indexOf(",")+1)).replace(/ id="/g,' id="'+p).replace(/url\(#/g,"url(#"+p);
+  if(m.id==="lbImg"){ $$(".laySvg",m.parentNode).forEach(x=>x.remove()); m.after(h); m.style.display="none"; } else m.replaceWith(h); },true);
 function layInit(){
+  $("#lbImg").addEventListener("load",e=>{ e.target.style.display=""; $$(".laySvg",e.target.parentNode).forEach(x=>x.remove()); });
   $$("[data-lay]").forEach(b=>b.onclick=()=>{ saveCfg({layV:b.dataset.lay}); layPaint(spSt()); });
   $("#layG").onchange=e=>{ saveCfg({layG:e.target.checked}); layPaint(spSt()); };
   $("#layP").onchange=e=>{ saveCfg({layP:e.target.checked}); layPaint(spSt()); };
@@ -4931,7 +4949,7 @@ const COMBO={
 };
 
 /* ============================================================
-   4 공간 · 합성 — 어떤 이미지를 함께 보내는가
+   4 공간 · 레이아웃 — 어떤 이미지를 함께 보내는가
    샷: 공간 이미지 한 장 / 합성: 캐릭터(1번) + 공간(2번) / 합성 고치기: 합성된 이미지 한 장
    ============================================================ */
 const isSpace=x=>!!x&&/^L/.test(x.file)&&x.tag!=="with_character";
